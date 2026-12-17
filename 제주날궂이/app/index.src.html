@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>날궂이 제주 — 앱 시안</title>
+<style>
+  :root{
+    --apricot:#FFD9B8; --apricot-d:#9A5214; --mint:#C4EBE2; --mint-d:#2F7F72;
+    --lav:#DDD5FF; --lav-d:#5B4BB0; --pink:#FFDCE6; --pink-d:#B03A62;
+    --ink:#1C2226; --soft:#4A555A; --paper:#FFFDF8; --sea:#E8F4F6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:#EFE8DA;color:var(--ink);font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:28px;padding:12px}
+  .side{max-width:250px;font-size:13px;color:var(--soft)}
+  .side h1{font-size:19px;margin:0 0 6px;color:var(--ink)}
+  .side p{margin:0 0 8px}
+  .side button{font:inherit;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;margin:2px 4px 2px 0}
+  .side .demo{background:#fff;border:2px dashed #8c969a;border-radius:12px;padding:8px 10px;font-size:12px}
+  .phone{position:relative;width:390px;height:min(844px,calc(100dvh - 24px));background:var(--paper);border:4px solid var(--ink);border-radius:38px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 0 rgba(28,34,38,.15)}
+  @media(max-width:700px){
+    body{padding:0;display:block;background:var(--paper)}
+    .side{display:none}
+    .phone{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}
+  }
+  .screen{display:none;flex:1;min-height:0;flex-direction:column}
+  .screen.on{display:flex}
+  .top{display:flex;align-items:center;gap:8px;padding:14px 14px 8px;flex:none}
+  .top h2{margin:0;font-size:17px;flex:1}
+  .iconbtn{width:42px;height:42px;border-radius:50%;border:3px solid var(--ink);background:#fff;font-size:18px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+  .body{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 20px}
+  .foot{flex:none;padding:10px 16px 16px;border-top:3px solid var(--ink);background:var(--paper)}
+  button{font:inherit;cursor:pointer}
+  .btn{border:3px solid var(--ink);border-radius:999px;padding:12px 20px;font-weight:700;font-size:16px;background:#fff;color:var(--ink);min-height:48px;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;width:100%}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+  .btn.main{background:var(--apricot)} .btn.mint{background:var(--mint)}
+  .btn.sm{width:auto;min-height:40px;padding:7px 14px;font-size:14px;box-shadow:0 3px 0 var(--ink)}
+  .btn.ghost{box-shadow:none;border-style:dashed;border-color:#8c969a;color:#5b676b;font-weight:600}
+  .btn+.btn{margin-top:10px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .say{display:flex;gap:8px;align-items:flex-end;margin:6px 0 14px}
+  .say svg{width:54px;height:46px;flex:none}
+  .bubble{background:#fff;border:3px solid var(--ink);border-radius:20px 20px 20px 6px;padding:9px 13px;font-size:14.5px;font-weight:600}
+  .bubble.calm{background:var(--lav)}
+  .bubble small{display:block;font-weight:400;color:var(--soft);font-size:12px;margin-top:2px}
+  .banner{background:var(--sea);border:3px solid var(--ink);border-radius:16px;padding:9px 13px;font-size:14px;font-weight:600;margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 12px}
+  .chip{border:2.5px solid var(--ink);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;background:#fff;cursor:pointer;min-height:36px}
+  .chip.on{background:var(--mint)}
+  .chip.dash{border-style:dashed;border-color:#8c969a;color:#5b676b;font-weight:500}
+  .card{border:3px solid var(--ink);border-radius:18px;padding:12px;background:#fff;margin-bottom:11px}
+  .card.sel{outline:4px solid var(--apricot-d);outline-offset:1px}
+  .card h3{margin:0 0 2px;font-size:17px}
+  .card p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;margin-right:5px;background:var(--apricot)}
+  .tag.m{background:var(--mint)}.tag.l{background:var(--lav)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .meta span{font-size:12.5px;background:#F3EFE6;border-radius:999px;padding:3px 10px}
+  .lock{background:var(--lav);border:3px solid var(--ink);border-radius:16px;padding:10px 13px;font-size:13.5px;margin:10px 0}
+  .lock b{display:block;margin-bottom:2px}
+  .lock ul{margin:0;padding-left:18px}
+  .pins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+  .pin{border:3px solid var(--ink);border-radius:20px;padding:14px 10px 12px;text-align:center;cursor:pointer;font-size:12.5px;color:var(--soft);box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+  .pin:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+  .pin b{display:block;font-size:16px;color:var(--ink);margin:3px 0 2px}
+  .pin i{font-style:normal;font-size:28px}
+  .pin.a{background:var(--apricot)}.pin.l{background:var(--lav)}.pin.p{background:var(--pink)}
+  .mapbox{border:3px solid var(--ink);border-radius:18px;overflow:hidden;margin-bottom:12px;background:var(--sea)}
+  .mapbox svg{display:block;width:100%;height:auto}
+  .mapnote{font-size:11.5px;color:var(--soft);margin:-6px 0 12px}
+  .maplegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink);margin:-4px 0 10px}
+  .maplegend span{display:inline-flex;align-items:center;gap:6px}
+  .lg{display:inline-block;width:11px;height:11px;border:2px solid #1C2226;box-sizing:border-box}
+  .lg.o{background:#E8913A;border-radius:50%}.lg.x{background:#9B87F5;border-radius:3px}
+  .lg.a{width:0;height:0;border:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid #9AA7A3}
+  .tag.x{background:#E7E1FB}
+  .stop{display:flex;gap:10px;align-items:flex-start;border:3px solid var(--ink);border-radius:16px;padding:10px;background:#fff;margin-bottom:6px}
+  .stop .tm{font-weight:700;font-size:13px;min-width:78px;color:var(--apricot-d)}
+  .stop .nm{flex:1}.stop .nm b{display:block;font-size:15px}.stop .nm span{font-size:12.5px;color:var(--soft)}
+  .stop{flex-wrap:wrap}
+  .stop .ctl{display:flex;flex-direction:row;gap:8px;width:100%;justify-content:flex-end}
+  .stop .ctl button{border:2.5px solid var(--ink);background:#fff;border-radius:12px;width:56px;height:44px;font-size:16px;padding:0}
+  .stop .ctl button[disabled]{opacity:.35}
+  .chips.fix{background:var(--paper);flex-wrap:wrap;margin:0 0 10px;padding:4px 0 8px;border-bottom:2px solid #EEE7D8}
+  .chips.fix::-webkit-scrollbar{display:none}
+  .chips.fix .chip{flex:none;white-space:nowrap;min-height:40px;padding:6px 11px}
+  .no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;margin-right:7px;vertical-align:2px}
+  .kg,.kw{font-size:12.5px;border-radius:999px;padding:3px 10px;font-weight:700}
+  .meta .kg{background:var(--mint)} .meta .kw{background:var(--pink)}
+  .lock.kid{background:var(--pink)}
+  .gap{font-size:12px;color:var(--soft);text-align:center;margin:0 0 6px}
+  .col2{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:8px}
+  .before{background:#F3EFE6;border:3px dashed #8c969a;border-radius:16px;padding:10px 13px;font-size:13.5px;color:#5b676b;margin-bottom:8px}
+  .before s{opacity:.8}
+  .setrow{display:flex;justify-content:space-between;align-items:center;border:3px solid var(--ink);border-radius:16px;padding:10px 13px;margin-bottom:10px;background:#fff;font-weight:600;font-size:14.5px}
+  .setrow small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+  .switch{width:54px;height:30px;border-radius:999px;border:3px solid var(--ink);background:#ddd;position:relative;cursor:pointer;flex:none}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);transition:left .15s}
+  .switch.on{background:var(--mint)}.switch.on::after{left:26px}
+  select{font:inherit;border:3px solid var(--ink);border-radius:12px;padding:5px 8px;background:#fff}
+  /* 알림(잠금 화면) */
+  .lockscr{flex:1;background:linear-gradient(#DDD5FF,#FFE3CC);display:flex;flex-direction:column;align-items:center;padding:60px 18px 20px}
+  .lockscr .clock{font-size:64px;font-weight:700;letter-spacing:-2px;margin:0}
+  .lockscr .wx{margin:0 0 26px;width:100%;background:rgba(255,255,255,.7)}
+  .lockscr .date{margin:0 0 14px;font-size:14px;color:var(--soft)}
+  .pushcard{width:100%;border:3px solid var(--ink);border-radius:20px;background:#fff;padding:12px 14px;display:flex;gap:10px;cursor:pointer;box-shadow:0 6px 0 rgba(28,34,38,.2);text-align:left;font:inherit}
+  .pushcard svg{width:46px;height:40px;flex:none}
+  .pushcard b{display:block;font-size:14.5px}.pushcard span{font-size:12.5px;color:var(--soft)}
+  .pushcard .mini{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+  .pushcard .mini i{font-style:normal;font-size:11.5px;border:2px solid var(--ink);border-radius:999px;padding:1px 8px;background:var(--apricot)}
+  .hint{margin:14px 0 0;font-size:12.5px;color:var(--soft);text-align:center}
+  .wx{display:flex;align-items:center;gap:14px;margin:0 0 10px;padding:8px 18px;border:3px solid var(--ink);border-radius:24px;background:var(--sea);flex:none}
+  .wx .wxl{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .wx .wxe{font-size:38px;line-height:1}
+  .wx .wxt{font-weight:800;font-size:17px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:0 10px}
+  .wx .wxr b{display:block;font-size:17px}
+  .wx small{display:block;font-size:11.5px;color:var(--soft);margin-top:2px}
+  .toast{position:absolute;left:16px;right:16px;top:64px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-size:13.5px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1;transform:none}
+  .toast{transform:translateY(-8px)}
+  /* 언어 고르는 창 (🌐) */
+  .langsheet{position:absolute;inset:0;background:rgba(28,34,38,.5);z-index:10;display:none;align-items:flex-end}
+  .langsheet.on{display:flex}
+  .langsheet .lp{width:100%;background:var(--paper);border-top:4px solid var(--ink);border-radius:26px 26px 0 0;padding:18px 18px 22px;display:grid;gap:10px}
+  .langsheet h3{margin:0 0 2px;font-size:17px}
+  .langsheet .btn{margin:0;text-align:left;display:flex;justify-content:space-between;align-items:center}
+  .langsheet .btn.on{background:var(--mint)} .langsheet .btn small{font-weight:500;color:var(--soft)}
+  .langsheet p.tiny{margin:2px 0 0}
+  .empty{text-align:center;padding:20px 10px}
+  .empty svg{width:96px;height:80px}
+  .done h1{font-size:23px;margin:4px 0 8px}
+  .sum{border:3px solid var(--ink);border-radius:18px;background:#fff;padding:10px 14px;margin:10px 0}
+  .sum div{display:flex;gap:10px;padding:6px 0;font-size:14px;border-top:2px solid #EEE7D8}
+  .sum div:first-child{border-top:0}
+  .sum b{min-width:78px;color:var(--apricot-d)}
+  .tiny{font-size:11.5px;color:var(--soft);margin-top:10px}
+  .lock.go{background:var(--mint)}
+  .lock.go li{margin-bottom:3px}
+  .lock.go li b{display:inline;margin:0 4px 0 0}
+  .lock small{display:block;margin-top:6px;font-size:11.5px;color:var(--soft)}
+  .mlinks{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .mlink{border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;box-shadow:0 3px 0 var(--ink)}
+  .mlinks.sm .mlink{font-size:12px;padding:4px 10px;min-height:30px;box-shadow:0 2px 0 var(--ink)}
+  /* ── 점검 반영: 누르기 쉬운 크기 · 읽기 쉬운 글자 ── */
+  :focus-visible{outline:4px solid var(--lav-d);outline-offset:2px}
+  .iconbtn{width:48px;height:48px}
+  .chip{min-height:44px;font-size:14px;padding:8px 14px}
+  .chips.fix .chip{min-height:44px}
+  .btn.sm{min-height:44px}
+  .mlink{min-height:44px}
+  .mlinks.sm .mlink{font-size:13px;padding:6px 12px;min-height:44px;box-shadow:0 3px 0 var(--ink)}
+  .switch{width:68px;height:44px}
+  .switch::after{top:5px;left:5px;width:28px;height:28px}
+  .switch.on::after{left:29px}
+  select{min-height:44px;font-size:15px}
+  .tag{font-size:13px}.meta span{font-size:13.5px}.mapnote{font-size:13px;margin:-4px 0 12px}.tiny{font-size:13px}
+  .bubble{font-size:15px}.bubble small{font-size:13px}.lock small{font-size:13px}.gap{font-size:13px}
+  .stop .nm span{font-size:13.5px}.setrow small{font-size:13px}.pushcard span{font-size:13.5px}.pushcard .mini i{font-size:13px}
+  .hint{font-size:13.5px}.kg,.kw{font-size:13.5px}.card p{font-size:13.5px}.before{font-size:14px}.sum div{font-size:15px}
+  .wx small{font-size:13px}.lockscr .date{font-size:15px}.pin{font-size:13.5px}
+  .demotag{flex:none;font-size:13px;color:var(--soft);border:2px dashed #8c969a;border-radius:999px;padding:1px 9px}
+  /* 홈: 첫 행동(지도)을 크게 */
+  .pins{display:block}
+  .pin.big{padding:22px 14px 20px;font-size:14px}.pin.big b{font-size:21px}.pin.big i{font-size:42px}
+  .tprog{display:flex;align-items:center;gap:10px;margin:2px 0 6px}.tprog b{font-size:16px}.tprog span{flex:1;height:10px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}.tprog i{display:block;height:100%;background:var(--apricot)}
+  .tq{font-size:20px;margin:12px 0 10px}.topts{display:grid;gap:10px}
+  .topt{display:flex;align-items:center;gap:12px;border:3px solid var(--ink);border-radius:18px;background:#fff;min-height:56px;padding:8px 16px;font:700 16px/1.3 inherit;color:var(--ink);text-align:left}.topt i{font-style:normal;font-size:26px}
+  .topt.on{background:var(--mint);box-shadow:0 3px 0 var(--ink)}
+  .tfoot{display:flex;gap:10px;align-items:center}.tfoot .btn.main{flex:1}.btn:disabled{opacity:.45;box-shadow:none}
+  .card.rec .why{color:var(--d);font-weight:600}
+  .ph.illu img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph.illu .feel{position:absolute;left:8px;top:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}
+  .ph.gen svg{width:100%;height:100%;display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+  .chips span{border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;background:#fff}
+  .chips .lv1{background:var(--mint)} .chips .lv2{background:var(--apricot)} .chips .lv3{background:var(--pink)}
+  .actrow{display:grid;gap:8px;margin:14px 0 4px}
+  .actrow .btn{margin:0}
+  .loadscr{display:grid;place-items:center;align-content:center;gap:10px;text-align:center;min-height:60%}
+  .loadscr svg{width:170px;height:130px}
+  .loadscr .lt{font-size:17px;font-weight:700;margin:0}
+  .loadscr .drop{animation:ldrop 1s linear infinite;stroke:#5FA8C8;stroke-width:4;stroke-linecap:round}
+  .loadscr .d2{animation-delay:.3s}.loadscr .d3{animation-delay:.6s}
+  .loadscr .cl{animation:lfloat 1.6s ease-in-out infinite}
+  .ldots{display:flex;gap:6px}.ldots i{width:9px;height:9px;border-radius:50%;background:var(--ink);animation:lblink 1s infinite}.ldots i:nth-child(2){animation-delay:.2s}.ldots i:nth-child(3){animation-delay:.4s}
+  @keyframes ldrop{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(18px);opacity:0}}
+  @keyframes lfloat{50%{transform:translateY(-5px)}}
+  @keyframes lblink{50%{opacity:.2}}
+  @media (prefers-reduced-motion:reduce){.loadscr .drop,.loadscr .cl,.ldots i{animation:none}}
+  .emptyres{border:3px solid var(--ink);border-radius:18px;background:#fff;padding:16px 14px;text-align:center;display:grid;gap:8px;margin:8px 0}
+  .emptyres svg{width:120px;height:92px;margin:0 auto}
+  .emptyres h3{margin:0;font-size:17px}.emptyres p{margin:0;font-size:14px;color:var(--soft)}
+  .emptyres .btn{margin:0}
+  .card.rec .course{color:var(--ink);margin-top:6px}
+  .card.rec .ttl{font-weight:700;color:var(--ink);margin:-2px 0 4px}
+  .card.rec .tip{background:#FFF4D6;border-radius:12px;padding:7px 10px;margin-top:6px;color:var(--ink)}
+  .card.rec .mission{background:#E3F5EE;border:2px dashed #7CC7AE;border-radius:12px;padding:7px 10px;margin-top:8px;color:var(--ink);font-weight:600}
+  /* 사진 (위키미디어 공용에서 바로 불러옴, 출처는 photos.json · experiences.json) */
+  .ph{position:relative;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:linear-gradient(135deg,var(--mint),var(--lav));aspect-ratio:16/10;margin:0 0 10px}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph.noimg img{display:none}
+  .ph .phx{position:absolute;inset:0;display:none;place-items:center;font-size:44px}
+  .ph.noimg .phx,.ph.none .phx{display:grid}
+  .ph .cr{position:absolute;right:6px;bottom:6px;max-width:78%;font-size:11px;line-height:1.3;color:#fff;background:rgba(20,24,26,.62);border-radius:8px;padding:2px 7px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ph .feel{position:absolute;left:6px;top:6px;font-size:11.5px;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:1px 8px}
+  .card .ph{margin:-12px -12px 10px;border:0;border-bottom:3px solid var(--ink);border-radius:15px 15px 0 0}
+  .ph.hero{aspect-ratio:4/3}
+  .rowh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px}
+  .rowh span{display:flex;gap:4px;flex:none}
+  .rowh b{font-size:16.5px}.rowh button{border:0;background:none;font:700 13.5px inherit;color:var(--apricot-d);cursor:pointer;min-height:44px;padding:0 4px}
+  .swipe{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+  .swipe{scrollbar-width:thin;scrollbar-color:var(--ink) var(--mint);cursor:grab}
+  .swipe.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+  .swipe::-webkit-scrollbar{height:8px}
+  .swipe::-webkit-scrollbar-track{background:var(--mint);border-radius:99px;margin:0 16px}
+  .swipe::-webkit-scrollbar-thumb{background:var(--ink);border-radius:99px}
+  .swnav{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 10px;font-size:12.5px;color:var(--soft)}
+  .swnav button{width:40px;height:40px;min-height:0;border:2.5px solid var(--ink);border-radius:50%;background:#fff;font-size:18px;font-weight:700;line-height:1;padding:0;color:var(--ink)}
+  .swnav button:disabled{opacity:.35}
+  .tile{flex:none;width:68%;scroll-snap-align:start;position:relative;border:3px solid var(--ink);border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(135deg,var(--mint),var(--lav));cursor:pointer;padding:0;text-align:left;color:#fff;box-shadow:0 4px 0 var(--ink)}
+  .tile.sm{width:46%;aspect-ratio:3/4}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tile .phx{position:absolute;inset:0;display:grid;place-items:center;font-size:48px}
+  .tile img+.phx{display:none}
+  .tile .tl{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(15,18,20,.78))}
+  .tile .tl b{display:block;font-size:17px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .tile .tl small{font-size:12.5px;opacity:.95}
+  .tile .tg{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:1px 8px}
+  .exp h3{margin:0 0 4px;font-size:18px}
+  .exp .real{background:var(--mint)}.exp .type{background:var(--lav)}
+  .exp .tag{margin-bottom:4px}
+  .xflow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+  .xflow div{background:#F6F2EA;border-radius:12px;padding:7px 10px}
+  .xflow dt{font-size:12px;font-weight:700;color:var(--soft)}
+  .xflow dd{margin:2px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink)}
+  .xflow dd small{color:var(--soft);font-size:12px}
+  .xflow .wide{grid-column:1 / -1}
+  .xstory{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#EEE8FB;font-size:14px;line-height:1.45;font-style:italic;color:var(--ink)}
+  .topt small{display:block;font-size:12px;font-weight:500;color:var(--soft);margin-top:2px;line-height:1.3}
+  .needs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:2px 0 4px}
+  .needs button{border:2.5px solid var(--ink);border-radius:14px;background:#fff;min-height:58px;font:700 13.5px/1.2 inherit;color:var(--ink);cursor:pointer;padding:6px 4px}
+  .needs button i{display:block;font-style:normal;font-size:20px}
+  .fb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:2px dashed #b9c2c4;font-size:13.5px}
+  .fb>span{font-weight:700;margin-right:2px}
+  .fbb{min-height:44px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;padding:0 14px;font:700 14px/1 inherit;color:var(--ink);cursor:pointer}
+  .fbb.on[data-fbv=up]{background:var(--mint)}.fbb.on[data-fbv=down]{background:var(--pink)}
+  .fbwhy{display:flex;flex-wrap:wrap;gap:6px;width:100%}.fbwhy .chip{min-height:44px}
+  .fb .tiny{width:100%;margin:2px 0 0}
+  .fbnote{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:8px 12px;margin:6px 0 10px;font-size:13.5px;display:grid;gap:6px}
+  .fbnote .row{display:flex;gap:8px;flex-wrap:wrap}
+  .aibox{border:3px dashed var(--ink);border-radius:16px;padding:10px 12px;margin:8px 0 12px;background:var(--lav);display:grid;gap:6px;font-size:14px}.aibox.ok{border-style:solid;background:var(--mint)}.aibox .btn{justify-self:start}
+  .pins3{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  .pins3 .pin{padding:10px 4px;font-size:13px}.pins3 .pin b{font-size:15px}.pins3 .pin i{font-size:24px}
+  .pin.dashp{border-style:dashed;border-color:#8c969a;box-shadow:none;background:#fff;color:#5b676b}
+  .wx .wxl{flex:none}.wx .wxt{white-space:nowrap}.wx .wxr{min-width:0}
+  .wx .wxm{display:block;font-size:14.5px;font-weight:600;margin-top:2px}
+  .wx.mini{padding:4px 14px;gap:8px;border-radius:999px;margin-bottom:8px}
+  .wx.mini .wxe{font-size:26px}.wx.mini .wxt{font-size:15px}.wx.mini small{margin-left:auto}
+  /* 상세: 접었다 펴는 칸 */
+  .fold summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;list-style:none}
+  .fold summary::-webkit-details-marker{display:none}
+  .fold summary::after{content:'▾';margin-left:auto;font-size:18px;transition:transform .15s}
+  .fold:not([open]) summary::after{transform:rotate(-90deg)}
+  .lock.soft{background:#F3EFE6}
+  /* 날씨 그림(몽이 그림체) */
+  .wx .wxe{display:block;line-height:0;font-size:0}
+  .wx .wxe svg{width:60px;height:51px;display:block}
+  .wx .wxt{display:inline-flex;align-items:center}
+  .wx .wxt svg{width:14px;height:24px;margin-right:4px}
+  .wx .wxfc{width:30px;height:30px;vertical-align:-9px;margin-left:2px}
+  .wx.mini .wxe svg{width:42px;height:36px}
+  .wx.mini .wxt svg{width:12px;height:21px}
+  .wx.mini .wxfc{width:26px;height:26px;vertical-align:-7px}
+  .pushcard .dropi{width:15px;height:18px;vertical-align:-4px}
+  
+  .card .one{color:var(--ink);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .glance{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:2px 12px;margin:0 0 10px}
+  .glance div{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:15px;line-height:1.45;border-bottom:2px dashed #E6DFD0}
+  .glance div:last-child{border-bottom:0}
+  .glance i{font-style:normal;font-size:18px;flex:none;width:24px;text-align:center}
+  .glance b{display:block;font-size:13px;color:var(--soft)}
+  .hint2{font-size:13px;color:var(--soft);margin:2px 2px 6px}
+  .fold summary .cnt{margin-left:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;font-size:12.5px;min-width:24px;text-align:center;padding:0 6px}
+  .linkbtn{background:none;border:0;padding:8px 4px;font:inherit;font-size:13px;color:var(--apricot-d);text-decoration:underline;cursor:pointer;min-height:44px}
+  .stop .nm .nmbtn{display:block;background:none;border:0;padding:0;margin:0;font:inherit;font-size:15px;font-weight:800;text-align:left;color:var(--ink);min-height:44px;margin-top:-8px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+  .before{padding:8px 12px}
+  /* 수익: 여행 패스 · 하단 제휴 칸 (docs/수익모델.md) */
+  .adslot{margin:20px 0 4px;border:2.5px dashed #8c969a;border-radius:16px;background:#FBF8F1;padding:10px 12px}
+  .adlabel{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft)}
+  .adlabel span:first-child{font-weight:800;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 9px;background:#fff}
+  .adrow{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+  .adrow i{font-style:normal;font-size:28px;line-height:1.1}
+  .adrow b{font-size:15px}.adrow p{margin:2px 0 0;font-size:13.5px;color:var(--soft)}
+  .adcoupon summary{min-height:44px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+  .adcoupon summary::-webkit-details-marker{display:none}
+  .adcoupon em{font-style:normal;color:var(--lav-d)}
+  .adcoupon p{margin:4px 0;font-size:14px}
+  .adcoupon code{font-weight:800;font-size:15px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:1px 6px}
+  .adcoupon small{display:block;color:var(--soft);font-size:13px}
+  .cmp{width:100%;border-collapse:separate;border-spacing:0;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff;font-size:14px;margin:4px 0 14px}
+  .cmp th,.cmp td{padding:8px 6px;border-bottom:2px solid #EEE7D8;text-align:center;vertical-align:middle}
+  .cmp tr:last-child td{border-bottom:0}
+  .cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:10px}
+  .cmp th{background:var(--apricot);font-size:13.5px}
+  .cmp.pass th:nth-child(3){background:var(--lav)}
+  .cmp.pass td:nth-child(3){background:#F4F1FF;font-weight:700}
+  .cmp.stats{font-size:13.5px}.cmp.stats td:first-child{font-size:13px}
+  .planopt{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;width:100%;text-align:left;border:3px solid var(--ink);border-radius:18px;background:#fff;padding:10px 14px;margin-bottom:10px;min-height:60px;font:inherit;color:var(--ink)}
+  .planopt b{font-size:16px;flex:1}.planopt strong{font-size:18px}.planopt strong small{font-size:13px;font-weight:500;color:var(--soft);margin-left:3px}
+  .planopt span{width:100%;order:3;font-size:13.5px;color:var(--soft)}
+  .planopt.on{background:var(--mint);box-shadow:0 3px 0 var(--ink)}
+  .planopt .best{font-size:13px;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:0 8px;background:var(--apricot)}
+  .trust{margin:6px 0 10px;padding-left:20px;font-size:14px}.trust li{margin-bottom:4px}.trust small{color:var(--soft)}
+  .aibox.lockai{background:var(--pink);border-style:solid}
+  .lock.passlock{background:var(--lav)}.lock.passlock .btn{margin-top:8px}
+  .lock.passon .mlinks .btn{width:auto}
+  .pin.passpin{grid-column:1/-1;background:#fff;border-style:dashed}
+</style>
+</head>
+<body>
+
+<div class="side">
+  <h1>날궂이 제주 · 앱 시안</h1>
+  <p>휴대폰 화면 크기(390px)로 만든 눌러 볼 수 있는 시안이야. 화면은 <b>알림 → 홈 → 지도 → 장소 상세 → 일정 바꾸기 → 완료</b> 순서로 이어져.</p>
+  <p class="demo">시연용이야. 오늘 비 소식, 이동 시간, 대기 시간은 가짜 예시이고, 장소 정보는 <b>places.json</b>(비 오는 날 장소 19곳)과 <b>oreums.json</b>(오름 20곳, 비 그친 뒤)이야. 숙소는 애월로 가정했고, 숙소·장소 사이 이동 시간은 어림값이야.</p>
+  <p>
+    <button data-go="push">처음(알림)</button><button data-go="home">홈</button><button data-go="map">지도</button><button data-go="plan">일정</button><button data-go="settings">설정</button><button data-go="pass">여행 패스</button><button data-go="stats">제휴 지표</button>
+  </p>
+  <p class="demo">수익 시안: 여행 패스(유료, 결제 없이 시연으로만 켜짐)와 장소·추천·완료 화면 맨 아래 제휴 카드 1장. 제휴 가게·가격·쿠폰은 모두 가상의 예시야. 설명은 docs/수익모델.md.</p>
+</div>
+
+<div class="phone" id="phone">
+  <!-- 알림(잠금 화면) -->
+  <div class="screen" id="s-push"></div>
+  <div class="screen" id="s-home"></div>
+  <div class="screen" id="s-map"></div>
+  <div class="screen" id="s-place"></div>
+  <div class="screen" id="s-plan"></div>
+  <div class="screen" id="s-done"></div>
+  <div class="screen" id="s-settings"></div>
+  <div class="screen" id="s-taste"></div>
+  <div class="screen" id="s-result"></div>
+  <div class="screen" id="s-pass"></div>
+  <div class="screen" id="s-stats"></div>
+  <div class="screen" id="s-exp"></div>
+  <div class="toast" id="toast"></div>
+  <div class="langsheet" id="langsheet" role="dialog" aria-modal="true" aria-label="언어 / 语言 / Language"></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+/* ───── 데이터: oreums.json (불러오지 못하면 아래 사본을 써) ───── */
+const FALLBACK_P = /*FALLBACK_P*/null;
+const FALLBACK_O = /*FALLBACK_O*/null;
+const FALLBACK_A = /*FALLBACK_A*/null;
+const FALLBACK_PH = /*FALLBACK_PH*/null;
+const FALLBACK_X = /*FALLBACK_X*/null;
+let META = {};
+let PHOTOS = {}, EXPS = [];
+
+/* ───── 사진: 위키미디어 공용에서 바로 불러와 (저장소에 사진 파일을 넣지 않음) ───── */
+const phUrl = (f, w=960) => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f) + '?width=' + w;
+const phPage = f => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(String(f).replace(/ /g,'_'));
+const phCredit = p => `📷 ${p.작가} · ${p.저작권}`;
+/* 큰 사진 칸: 사진이 없거나 못 불러오면 아이콘 그림으로 */
+function photoBox(p, icon='🌧️', alt='', cls=''){
+  if(!p) return `<div class="ph none ${cls}" aria-hidden="true"><span class="phx">${icon}</span></div>`;
+  return `<div class="ph ${cls}">
+    <img src="${phUrl(p.파일)}" alt="${esc(alt + (p.설명?' — '+p.설명:''))}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg')">
+    <span class="phx" aria-hidden="true">${icon}</span>
+    ${p.느낌?'<span class="feel">느낌 사진</span>':''}
+    <a class="cr" href="${phPage(p.파일)}" target="_blank" rel="noopener" title="${esc((p.설명?p.설명+' · ':'')+'원본과 저작권 보기')}">${esc(phCredit(p))}</a></div>`;
+}
+/* 넘겨 보는 사진 칸 (홈) */
+function tileHtml(p, icon, title, sub, go, arg, tag='', sm=false){
+  return `<button class="tile${sm?' sm':''}" data-go="${go}"${arg!=null?` data-arg="${esc(arg)}"`:''} aria-label="${esc(title)}">
+    ${p?`<img src="${phUrl(p.파일, 500)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="phx" aria-hidden="true">${icon}</span>
+    ${tag?`<span class="tg">${tag}</span>`:''}<span class="tl"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`;
+}
+
+
+/* ───── 도우미 ───── */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nums = v => (String(v).match(/\d+/g) || []).map(Number);
+const lo = v => Math.min(...nums(v)), hi = v => Math.max(...nums(v));
+const pad = n => String(n).padStart(2,'0');
+const hhmm = m => pad(Math.floor(m/60)%24) + ':' + pad(m%60);
+const state = { plan: [], filters: new Set(), kids: false, after: false, showAll: false, sel: null,
+                settings: { alarm: true, from: '07:00', who: 'kids' } };
+try { const s = JSON.parse(localStorage.getItem('nalguji-settings')||'null'); if (s) state.settings = Object.assign(state.settings, s); } catch(e){}
+function saveSettings(){ try{ localStorage.setItem('nalguji-settings', JSON.stringify(state.settings)); }catch(e){} }
+
+function mongiInner(kind='sun', fillOverride='', extra=''){
+  const fill = fillOverride || (kind==='rain' ? '#DDD5FF' : kind==='happy' ? '#FFD9B8' : '#DDD5FF');
+  const face = kind==='calm'
+    ? '<circle cx="40" cy="45" r="3.4" fill="#1C2226"/><circle cx="58" cy="45" r="3.4" fill="#1C2226"/><path d="M44 51 L54 51" stroke="#1C2226" stroke-width="3.5" stroke-linecap="round"/>'
+    : kind==='happy'
+    ? '<path d="M26 32 Q44 8 66 26" fill="none" stroke="#E8913A" stroke-width="7" stroke-linecap="round"/><circle cx="40" cy="44" r="3.4" fill="#1C2226"/><circle cx="58" cy="44" r="3.4" fill="#1C2226"/><path d="M42 50 Q49 59 56 50 Z" fill="#fff" stroke="#1C2226" stroke-width="2.5" stroke-linejoin="round"/>'
+    : '<circle cx="40" cy="45" r="3.4" fill="#1C2226"/><circle cx="58" cy="45" r="3.4" fill="#1C2226"/><path d="M44 52 Q49 58 54 52" fill="none" stroke="#1C2226" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="52" r="4" fill="#FFB5C8"/><circle cx="64" cy="52" r="4" fill="#FFB5C8"/>';
+  const drops = kind==='rain' ? '<g stroke="#6FB3AA" stroke-width="3.5" stroke-linecap="round"><line x1="30" y1="68" x2="27" y2="76"/><line x1="48" y1="70" x2="45" y2="78"/><line x1="66" y1="68" x2="63" y2="76"/></g>' : '';
+  return `<path d="M22 62 C8 62 6 40 24 38 C24 20 52 14 62 30 C80 26 92 44 78 58 C76 62 70 62 66 62 Z" fill="${fill}" stroke="#1C2226" stroke-width="4" stroke-linejoin="round"/>${face}${drops}${extra}`;
+}
+function mongi(kind='sun', cls='', fillOverride='', extra=''){
+  return `<svg class="${cls}" viewBox="0 0 96 82" aria-hidden="true">${mongiInner(kind, fillOverride, extra)}</svg>`;
+}
+const say = (text, sub='', kind='sun', calm=false) =>
+  `<div class="say">${mongi(kind)}<div class="bubble${calm?' calm':''}">${text}${sub?`<small>${sub}</small>`:''}</div></div>`;
+const bar = (title, back) =>
+  `<div class="top">${back?`<button class="iconbtn" data-go="${back}" aria-label="뒤로">‹</button>`:''}<h2>${title}</h2><span class="demotag">시연용</span></div>`;
+const lostHtml = (title, msg, btn='홈으로 갈래', to='home') =>
+  `${bar('길을 잃었어','home')}<div class="body"><div class="empty">${mongi('rain')}<p><b>${title}</b><br>${msg}</p><button class="btn main" ${to==='reload'?'data-reload':`data-go="${to}"`}>${btn}</button></div></div>`;
+
+/* ───── 날씨(제주시): 인터넷이 되면 무료 공개 API(Open-Meteo)에서, 안 되면 시연용 값 ───── */
+const WX = { t:14, code:63, live:false, feel:null };
+const wxInfo = c => c===0 ? ['☀️','맑음'] : c<=2 ? ['🌤️','구름 조금'] : c===3 ? ['☁️','흐림'] : c<=48 ? ['🌫️','안개']
+  : c<=57 ? ['🌦️','이슬비'] : c<=65 ? ['🌧️','비'] : c<=77 ? ['❄️','눈'] : c<=82 ? ['🌦️','소나기'] : c<=86 ? ['🌨️','눈'] : ['⛈️','천둥·번개'];
+const tempEmoji = t => t<=5 ? '🥶' : t<=12 ? '🧥' : t<=22 ? '🙂' : t<=28 ? '😎' : '🥵';
+function wxSun(cx, cy, r, face){
+  const rays = [0,45,90,135,180,225,270,315].map(a=>{ const d=a*Math.PI/180, f=(k)=>(cx+Math.cos(d)*(r+k)).toFixed(1), g=(k)=>(cy+Math.sin(d)*(r+k)).toFixed(1);
+    return `<line x1="${f(5)}" y1="${g(5)}" x2="${f(11)}" y2="${g(11)}"/>`; }).join('');
+  return `<g stroke="#1C2226" stroke-width="4" stroke-linecap="round">${rays}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFC978" stroke="#1C2226" stroke-width="4"/>`
+    + (face ? `<circle cx="${cx-6}" cy="${cy-2}" r="2.8" fill="#1C2226"/><circle cx="${cx+6}" cy="${cy-2}" r="2.8" fill="#1C2226"/><path d="M${cx-5} ${cy+5} Q${cx} ${cy+11} ${cx+5} ${cy+5}" fill="none" stroke="#1C2226" stroke-width="3" stroke-linecap="round"/>` : '');
+}
+function wxIcon(c){
+  const wrap = inner => `<svg class="wxsvg" viewBox="0 0 96 82" aria-hidden="true">${inner}</svg>`;
+  if(c===0) return wrap(wxSun(48,41,19,true));
+  if(c<=2)  return wrap(wxSun(68,24,11,false) + mongiInner('sun','#F3F0FF'));
+  if(c===3) return wrap(mongiInner('calm','#DAD6E8'));
+  if(c<=48) return wrap(mongiInner('calm','#E4E2EC','<g stroke="#9AA7A3" stroke-width="3.5" stroke-linecap="round"><line x1="22" y1="70" x2="74" y2="70"/><line x1="30" y1="77" x2="82" y2="77"/></g>'));
+  if(c<=65 || (c>=80 && c<=82)) return wrap(mongiInner('rain'));
+  if(c<=77 || c<=86) return wrap(mongiInner('calm','#E8F4F6','<g fill="#fff" stroke="#1C2226" stroke-width="2"><circle cx="30" cy="70" r="3.5"/><circle cx="48" cy="75" r="3.5"/><circle cx="66" cy="70" r="3.5"/></g>'));
+  return wrap(mongiInner('calm','#B9B3D6','<path d="M52 58 L40 74 L49 74 L44 82 L62 64 L53 64 L58 58 Z" fill="#FFD36E" stroke="#1C2226" stroke-width="2.5" stroke-linejoin="round"/>'));
+}
+function wxThermo(t){
+  const lv = Math.max(0, Math.min(1, (t+5)/40)), h = Math.round(5 + lv*20);
+  return `<svg class="wxth" viewBox="0 0 24 40" aria-hidden="true"><rect x="7.5" y="3" width="9" height="27" rx="4.5" fill="#fff" stroke="#1C2226" stroke-width="3"/><rect x="10" y="${29-h}" width="4" height="${h}" fill="#FF8FA8"/><circle cx="12" cy="31.5" r="6.5" fill="#FF8FA8" stroke="#1C2226" stroke-width="3"/><g stroke="#1C2226" stroke-width="2" stroke-linecap="round"><line x1="19.5" y1="9" x2="22" y2="9"/><line x1="19.5" y1="16" x2="22" y2="16"/><line x1="19.5" y1="23" x2="22" y2="23"/></g></svg>`;
+}
+function wxFace(t){
+  const ink='#1C2226', k = t<=8 ? 'c' : t<=22 ? 'm' : t<=28 ? 'w' : 'h';
+  const fill = { c:'#CFE6FF', m:'#FFD9B8', w:'#FFC978', h:'#FFB5A8' }[k];
+  const eyes = k==='c' ? `<path d="M11 17 Q14 14 17 17 M23 17 Q26 14 29 17" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`
+                       : `<circle cx="14" cy="17" r="2.6" fill="${ink}"/><circle cx="26" cy="17" r="2.6" fill="${ink}"/>`;
+  const mouth = { c:`<path d="M13 28 l3.5 -3 l3.5 3 l3.5 -3 l3.5 3" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+                  m:`<path d="M14 24 Q20 30 26 24" fill="none" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>`,
+                  w:`<path d="M13 23 Q20 33 27 23 Z" fill="#fff" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round"/>`,
+                  h:`<ellipse cx="20" cy="27" rx="3.5" ry="4" fill="#fff" stroke="${ink}" stroke-width="2.5"/>` }[k];
+  const cheeks = k==='c' ? '<circle cx="9" cy="23" r="3" fill="#9CC9FF"/><circle cx="31" cy="23" r="3" fill="#9CC9FF"/>' : '<circle cx="9" cy="23" r="3" fill="#FFB5C8"/><circle cx="31" cy="23" r="3" fill="#FFB5C8"/>';
+  const sweat = k==='h' ? `<path d="M34 6 Q37 11 34 14 Q31 11 34 6 Z" fill="#8FD3F4" stroke="${ink}" stroke-width="1.8"/>` : '';
+  return `<svg class="wxfc" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="${fill}" stroke="${ink}" stroke-width="3"/>${cheeks}${eyes}${mouth}${sweat}</svg>`;
+}
+function wxStrip(extra='', mini=false){
+  const [ic, nm] = wxInfo(WX.code), t = Math.round(WX.t), note = WX.live ? '제주시 지금' : '제주시 · 시연용';
+  const aria = `role="status" aria-label="제주시 날씨 ${nm} ${t}도"`;
+  if(mini) return `<div class="wx mini" ${aria}><span class="wxe">${wxIcon(WX.code)}</span><span class="wxt">${wxThermo(t)}${t}°</span><b>${nm} ${wxFace(t)}</b><small>${note}</small></div>`;
+  return `<div class="wx" ${aria}>
+    <div class="wxl"><span class="wxe">${wxIcon(WX.code)}</span><span class="wxt">${wxThermo(t)}${t}°</span></div>
+    <div class="wxr"><b>${nm} ${wxFace(t)}</b>${extra?`<span class="wxm">${extra}</span>`:''}<small>${note}</small></div></div>`;
+}
+async function loadWx(){
+  if(!/[?&]live=1/.test(location.search)) return;   // 기본은 시연용 "비 오는 날"로 고정, 주소 뒤에 ?live=1 을 붙이면 실제 날씨
+  try{
+    const ctl = new AbortController(); const tm = setTimeout(()=>ctl.abort(), 4000);
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=33.5&longitude=126.53&current=temperature_2m,weather_code&timezone=Asia%2FSeoul', { signal: ctl.signal });
+    clearTimeout(tm); if(!r.ok) throw 0;
+    const j = await r.json(); const c = j.current;
+    if(c && typeof c.temperature_2m==='number'){ WX.t=c.temperature_2m; WX.code=c.weather_code; WX.live=true; route(); }
+  }catch(e){ /* 실패하면 시연용 값을 그대로 써 */ }
+}
+
+/* ───── 언어: 한국어 / 简体中文 (English는 준비 중) ─────
+   화면은 한국어로 그려진 뒤, 중국어를 고르면 글자만 바꿔 끼워. 사전(ZH·NAMES_ZH)에 없는 글(장소 설명 등 자료에서 온 긴 글)은 한국어 그대로 남아.
+   번역은 AI가 했고 원어민 확인 전이야. 규칙은 docs/화면목록.md */
+let LANG = 'ko';
+try{ const sv = localStorage.getItem('nalguji-lang'); LANG = (sv==='zh' || sv==='en') ? sv : 'ko'; }catch(e){}
+const NAMES_ZH = {
+  '만장굴':'万丈窟', '협재굴·쌍용굴 (한림공원)':'挟才窟·双龙窟（翰林公园）', '한라수목원':'汉拿树木园', '절물자연휴양림':'绝物自然休养林',
+  '국립제주박물관':'国立济州博物馆', '천제연폭포':'天帝渊瀑布', '넥슨뮤지엄 (옛 넥슨컴퓨터박물관)':'NEXON博物馆（原NEXON电脑博物馆）',
+  '제주항공우주박물관':'济州航空宇宙博物馆', '지미봉':'地尾峰', '어승생악':'御乘生岳', '금오름':'金岳', '도두봉':'道头峰', '사라봉':'沙罗峰',
+  '비자림':'榧子林', '한라산':'汉拿山', '성산일출봉':'城山日出峰', '우도':'牛岛'
+};
+const ZH = {
+  /* 공통 */ '시연용':'演示用', '뒤로':'返回', '홈으로':'回首页', '처음으로':'回到开头', '제주시':'济州市', '제주시 지금':'济州市 现在', '비':'雨',
+  '맑음':'晴', '구름 조금':'少云', '흐림':'阴', '안개':'雾', '이슬비':'毛毛雨', '눈':'雪', '소나기':'阵雨', '천둥·번개':'雷电',
+  '휴식':'休息', '재미':'乐趣', '관계':'相处', '도전':'挑战', '자기성장':'自我成长', '공유':'分享',
+  '동굴':'洞窟', '숲':'森林', '폭포':'瀑布', '계곡':'溪谷', '박물관':'博物馆', '미술관':'美术馆', '실내':'室内', '실내 체험':'室内体验', '실제 장소':'真实地点', '이런 곳 찾기':'找这样的地方',
+  '동쪽':'东部', '서쪽':'西部', '남쪽':'南部', '북쪽':'北部', '중산간쪽':'中山间一带', '쉬움':'容易', '보통':'一般', '어려움':'较难', '좋아':'适合',
+  '아이와 가족':'带孩子的家庭', '연인·부부':'情侣·夫妻', '친구':'朋友', '혼자':'一个人', '부모님과':'和父母', '친구·연인':'朋友·情侣', '✓ 아이와 함께':'✓ 带孩子',
+  '비 오는 날':'雨天', '비 그친 뒤':'雨停之后', '좀 피곤해요':'有点累', '보통이에요':'一般', '가뿐해요':'很轻松',
+  '2~3시간':'2~3小时', '반나절':'半天', '하루 종일':'一整天', '바다 전망':'海景', '억새':'芒草', '숲길':'林间小路', '노을·일출':'晚霞·日出',
+  /* 알림 */ '여행 둘째 날':'旅行第二天', '비 오는 아침':'下雨的早晨', '비 시작! 숙소에서 가까운 곳 3개 골라 놨어':'下雨啦！已为你挑好离住处近的3个地方',
+  '눌러서 일정에 한 번에 담아 봐':'点一下就能一次加入行程', '알림을 눌러 봐 (하루 1회만 와)':'点点通知看看（每天只提醒1次）',
+  /* 홈 */ '오늘의 날궂이':'今日雨天游', '오늘 제주에 비 와. 더 좋은 곳으로 짜 놨어':'今天济州下雨。我已安排了更合适的去处',
+  '비 와도 괜찮아, 오늘 코스는 내가 짰어!':'下雨也没关系，今天的路线我来安排！', '오늘은 어떤 마음이야?':'今天想要什么心情？',
+  '취향까지 알려 주기 ›':'再告诉我你的口味 ›', '비 와서 더 좋은 곳':'因为下雨更值得去的地方', '지도 ›':'地图 ›',
+  '🕳️ 동굴·숲·박물관 같은 곳과 🏠 실내 체험을 섞어 놨어':'洞窟·森林·博物馆等地与室内体验混合推荐', '비 오는 날 OK':'雨天也可以',
+  '동네 책방에서 한 문장 줍기':'在社区书店里捡一句话', '미디어아트 전시':'媒体艺术展', '도자기·그릇 만들기':'制作陶瓷·碗盘', '실내 클라이밍':'室内攀岩',
+  '보드게임 카페':'桌游咖啡馆', '향수·캔들 공방':'香水·香薰蜡烛工坊', '창가 카페':'窗边咖啡馆', '찜질방':'汗蒸房',
+  '사진: 위키미디어 공용의 자유 이용 사진 · 작가와 저작권은 눌러서 들어가면 나와':'照片：维基共享资源的自由使用照片 · 点进去可看作者和版权',
+  '비 오는 날 지도 보기':'查看雨天地图', '안 젖고 놀 곳 한눈에':'不淋雨也能玩的地方一目了然', '취향 알려 주기':'告诉我你的口味',
+  '일정 바꾸기':'调整行程', '다시 짜기':'重新安排', '비 알림':'下雨提醒', '딱 한 번만':'只提醒一次', '여행 패스':'旅行通行证',
+  '여행 패스 쓰는 중':'正在使用旅行通行证', 'AI 맞춤 코스 · 비 그침 알림 · 오프라인 저장':'AI定制路线 · 雨停提醒 · 离线保存', 'AI 맞춤 코스 · 비 그침 알림 켜짐':'AI定制路线 · 雨停提醒已开启', '⚙ 설정':'⚙ 设置',
+  '오늘 채우고 싶은 마음':'今天想满足的心情', '아무것도 안 하고 싶어':'什么都不想做', '새롭고 웃긴 경험을 하고 싶어':'想要新鲜有趣的体验',
+  '누군가와 함께 기억을 만들고 싶어':'想和谁一起留下回忆', '조금 힘들어도 해냈다는 느낌':'虽然有点累，但有“做到了”的成就感',
+  '나를 정리하고 다시 시작하고 싶어':'想整理自己，重新开始', '사진과 이야기로 남기고 싶어':'想用照片和故事记录下来',
+  '비 와서 더 좋은 곳과 실내 체험, 옆으로 넘겨 보기':'下雨更好的地方和室内体验，左右滑动查看', '비 와서 더 좋은 곳과 실내 체험':'下雨更好的地方和室内体验',
+  /* 취향 질문 */ '오늘 여행에서 뭘 채우고 싶어요?':'今天的旅行想满足什么？', '지금 날씨는 어때요?':'现在天气怎么样？', '지금 밖은 어때?':'外面现在怎么样？',
+  '지금 비가 오고 있어':'现在正在下雨', '비가 그쳤거나 곧 그쳐':'雨已停或快停了', '누구와 가나요?':'和谁一起去？', '누구랑 가는지 알려 줘!':'告诉我和谁一起去！',
+  '오늘 컨디션은 어때요?':'今天身体状态如何？', '오늘 몸은 어때?':'今天身体怎么样？', '시간은 얼마나 있나요?':'有多少时间？', '오늘 시간은 얼마나 돼?':'今天有多少时间？',
+  '어떤 풍경을 보고 싶나요?':'想看什么样的风景？', '보고 싶은 풍경을 골라 봐!':'选一个想看的风景吧！', '다음 ›':'下一步 ›', '‹ 이전':'‹ 上一步', '추천 받기':'获取推荐',
+  /* 일정 바꾸기 · 완료 */ '깨진 계획, 내가 다시 짤게':'计划被打乱了，我来重新安排', '바꾸기 전':'调整前', '해안 산책 · 오름':'海岸散步 · 岳（oreum）', '→ 비 때문에 못 가':'→ 因下雨去不了', '바꾼 뒤':'调整后',
+  '어라, 아직 고른 곳이 없네.':'咦，还没选地方呢。', '알림에서 말한 3곳을 바로 담아 줄까?':'要不要把通知里的3个地方直接加进去？', '숙소 가까운 3곳 한 번에 담기':'一次加入离住处最近的3个地方',
+  '지도에서 내가 고를래':'我想在地图上自己选', '이대로 확정!':'就这样确定！', '이동 시간까지 넣어서 짰어':'连移动时间也算进去了', '이름을 누르면 자세히 볼 수 있어':'点名称可查看详情',
+  '시간은 시연용 어림값이야':'时间是演示用的估算值', '자세히':'详情', '갈 곳 더 넣기':'再加地点', '위로':'上移', '아래로':'下移', '빼기':'移除',
+  '10:00 도착 시작은 시연용이고, 이동 시간은 약도로 어림잡은 값이야':'10:00到达的起点只是演示，移动时间是按示意图估算的',
+  '오늘은 이렇게 놀자!':'今天就这样玩吧！', '우비 챙겼지?':'带雨衣了吗？', '폭우 특보 땐 가기 전에 꼭 확인!':'暴雨特报时，出发前一定要确认！', '🗺 길 찾기 · 지도 앱':'🗺 导航 · 地图应用',
+  'ℹ️ 시간 안내':'ℹ️ 时间说明', '시간 안내':'时间说明', '🔒 동굴·숲에선 데이터가 약할 수 있어':'🔒 洞窟·森林里网络信号可能较弱',
+  '일정을 폰에 저장해 두고, 비 그치면 알림 받아 오름으로 바꾸는 건 여행 패스 기능이야.':'把行程保存在手机里，雨停后收到提醒再改去岳（oreum），这是旅行通行证的功能。',
+  '여행 패스 알아보기':'了解旅行通行证', '(예시) 공항 근처 셀프 빨래방':'（示例）机场附近自助洗衣店', '젖은 옷·운동화, 숙소 가기 전에 말려 가':'湿衣服和运动鞋，回住处前先烘干', '🎟️ 건조기 1회 무료 · 쿠폰 보기 ▾':'🎟️ 烘干机免费1次 · 查看优惠券 ▾', '여행 패스가 있으면 + 세제 무료':'有旅行通行证 + 洗衣液免费',
+  /* 설정 */ '몽이가 알려 줄 때, 내가 정해':'몽이提醒你的时候，由我来决定', '비 시작할 때 딱 한 번만 말할게. 시끄럽게 안 해':'下雨时我只说一次，不会吵你', '비 시작 알림':'下雨提醒', '하루 최대 1회':'每天最多1次',
+  '알림 시작 시간':'提醒开始时间', '이 시간 이후에만 말할게':'只在这个时间之后提醒', '누구랑 와?':'和谁一起来？', '있으면 좋음':'有的话更好',
+  '동행 선택은 지금은 저장만 해. 지도 필터 반영은 준비 중이야.':'同行选择目前只会保存。地图筛选还在准备中。', '안 씀':'未使用', '알아보기':'了解一下', '제휴 지표':'合作指标', '운영자용 · 이 기기 안에만 저장':'运营者用 · 仅保存在此设备', '보기':'查看', '저장하고 홈으로':'保存并回首页', '설정':'设置', '일정':'行程',
+  /* 패스 */ '비 때문에 꼬인 하루, 끝까지 챙길게':'被雨打乱的一天，我会陪你到最后', '구독 아니야. 여행 동안만 한 번 내면 끝':'不是订阅。只在旅行期间付一次就结束', '할 수 있는 것':'可以做的事', '무료':'免费', '패스':'通行证',
+  '비 오는 날 지도 · 장소 상세':'雨天地图 · 地点详情', '취향 질문 → 추천 3곳':'口味问题 → 推荐3个地方', '일정 다시 짜기 · 길찾기':'重新安排行程 · 导航', '🤖 AI 맞춤 코스':'🤖 AI定制路线', '왜 맞는지 + 걷는 순서':'为什么适合 + 游览顺序',
+  '첫 1번':'前1次', '무제한':'不限次数', '☀️ 비 그치면 알림 → 오름으로':'☀️ 雨停时提醒 → 去岳（oreum）', '📴 일정 폰에 저장':'📴 行程保存到手机', '데이터 없어도 보기':'没有网络也能查看', '🎟️ 제휴 쿠폰':'🎟️ 合作优惠券',
+  '기본':'基础', '기본 + 더':'基础 + 更多', '하루 패스':'一日通行证', '(예시)':'（示例）', '비가 하루만 온다면':'如果只下一天雨', '여행 패스 (4일)':'旅行通行证（4天）', '추천':'推荐', '가장 많이 고를 것 같은 상품':'预计最多人会选的商品',
+  '자동 결제 없음 · 여행이 끝나면 끝':'没有自动扣费 · 旅行结束就结束', '무료 기능은 줄이지 않아':'免费功能不会减少', '여행 중 비가 한 번도 안 오면 환불':'旅行期间一次雨都没下就退款', '(예시 정책)':'（示例政策）',
+  '시연용 화면이야. 가격은 예시이고 실제 결제는 붙어 있지 않아. 아래 버튼은 이 기기에서만 패스를 켜.':'这是演示画面。价格仅为示例，没有接入真实支付。下面的按钮只会在此设备上开启通行证。',
+  '여행 패스 (4일) 시연으로 켜 보기':'以演示方式开启旅行通行证（4天）', '실제 결제 없음':'没有真实支付',
+  /* 지도 */ '비 오는 날 더 좋은 곳':'雨天更值得去的地方', '전체보기':'查看全部', '👶 아이와 함께':'👶 带孩子', '🕳️ 동굴':'🕳️ 洞窟', '🌳 숲':'🌳 森林', '💦 폭포':'💦 瀑布', '🌊 계곡':'🌊 溪谷', '🏛️ 박물관':'🏛️ 博物馆', '🖼️ 미술관':'🖼️ 美术馆', '🏠 실내 체험':'🏠 室内体验',
+  '비 그친 뒤(오름)':'雨停之后（岳）', '숙소(애월로 가정)에서 가까운 순이야. 폭우·호우특보 날엔 가기 전에 꼭 확인!':'按距住处（假设在涯月）从近到远排序。暴雨·大雨特报的日子出发前一定要确认！',
+  '비 오는 날엔 동굴·숲·폭포가 제일 좋아':'雨天最适合洞窟·森林·瀑布', '비 오는 날 장소':'雨天地点',
+  "약도라 실제 위치와 달라. 큰 핀 번호는 아래 카드고, 작은 점을 누르면 그곳이 보여. 실내 체험은 실제 장소 2곳만 지도에 있어 (나머지는 '이런 곳 찾기').":'这是示意图，与实际位置不同。大图钉的编号对应下面的卡片，点小圆点就能看到那个地方。室内体验只有2个真实地点在地图上（其余是“找这样的地方”）。',
+  '자세히 볼래':'查看详情', '👶 아이와 좋아':'👶 适合带孩子', '👶 아이와 보통':'👶 带孩子一般', '👶 아이와 주의':'👶 带孩子需注意', '시간은 어림값이고, 대기 시간 자료는 아직 없어':'时间是估算值，等待时间的资料还没有', '원본과 저작권 보기':'查看原图和版权',
+  '오름':'岳（oreum）', '체험 자세히 볼래':'查看体验详情', '🚗 숙소에서 걸리는 시간은 지도 앱에서 확인':'🚗 从住处出发的时间请在地图应用里确认',
+  /* 장소 */ '비 오는 날엔 여기가 더 좋아!':'下雨天来这里更棒！', '먼저 확인':'先确认', '주차':'停车', '아이와':'带孩子', '더 알고 싶으면 아래 칸을 눌러 펼쳐 봐':'想了解更多，点开下面的栏目', '🔒 알아 두면 좋은 것':'🔒 值得了解的事', '👶 아이와 갈 때':'👶 带孩子去的时候',
+  '🚗 가는 방법 · 주차':'🚗 交通方式 · 停车', '숙소에서':'从住处出发', '주소':'地址', '🟡 카카오맵':'🟡 Kakao Map', '🟢 네이버지도':'🟢 Naver Map',
+  '지도 앱에서 "길찾기"를 누르면 지금 위치에서 가는 길이 나와':'在地图应用里点“路线”，就能看到从当前位置出发的路线', 'ℹ️ 자료 안내':'ℹ️ 资料说明', '제휴 · 광고':'合作 · 广告', '가상의 예시':'虚构的示例',
+  '쿠폰 코드':'优惠码', '코드 복사':'复制代码', '오늘 일정에 담기':'加入今天的行程', '다른 곳 볼래':'看看别的地方', '가게에서 보여 주면 되는 방식이야. 가상의 예시라 실제로는 쓸 수 없어':'在店里出示即可。这是虚构示例，实际无法使用',
+  '(예시) 몽이네 우비·장화 대여':'（示例）몽이家雨衣·雨靴租借', '젖은 채로 다니지 말고, 우비랑 장화 하루 빌려 가':'别淋湿到处走，租一天雨衣和雨靴吧', '🎟️ 하루 대여 20% 할인 · 쿠폰 보기 ▾':'🎟️ 一日租借8折 · 查看优惠券 ▾', '여행 패스가 있으면 + 장화 건조 무료':'有旅行通行证 + 雨靴烘干免费',
+  '(예시) 오름 아래 트레킹화·스틱 대여':'（示例）岳（oreum）脚下徒步鞋·登山杖租借', '비 그친 오름 흙길은 미끄러워. 미끄럼 방지 신발 빌려 가':'雨后岳的土路很滑，租一双防滑鞋吧', '🎟️ 대여 15% 할인 · 쿠폰 보기 ▾':'🎟️ 租借85折 · 查看优惠券 ▾', '여행 패스가 있으면 + 스틱 무료':'有旅行通行证 + 登山杖免费',
+  /* 체험 */ '비 오는 날 실내 체험':'雨天室内体验', '오늘은 어떤 마음이야? 마음에 맞는 할 거리를 골라 줄게':'今天想要什么心情？我来挑适合的活动',
+  '사진에 "느낌 사진"이 붙은 건 그곳이 아니라 분위기만 보여 주는 사진이야':'标有“氛围照片”的照片，并不是那个地方，只是展示氛围的照片', '전체':'全部', '느낌 사진':'氛围照片',
+  '😌 휴식':'😌 休息', '🎉 재미':'🎉 乐趣', '🤝 관계':'🤝 相处', '🧗 도전':'🧗 挑战', '📖 자기성장':'📖 自我成长', '📸 공유':'📸 分享', '🔎 이런 곳 찾기':'🔎 找这样的地方',
+  '✋ 직접 하는 것':'✋ 亲手做的事', '🧗 난이도':'🧗 难度', '💓 감정이 생기는 장면':'💓 触动情感的场景', '🎁 가져가는 것':'🎁 带走的东西', '👀 끌리는 점 → 💛 남는 것':'👀 吸引点 → 💛 留下的东西', '💳 가격은 곳마다 달라':'💳 价格因地点而异',
+  /* 취향 결과 */ '오늘의 추천':'今日推荐', '더 보기 ›':'查看更多 ›', '실내 체험 ›':'室内体验 ›', '비 올 때':'下雨时', '비 올 땐':'下雨时', '누르면 AI가 3곳과 걷는 순서를 골라 줘':'点一下，AI会挑出3个地方和游览顺序', '패스 없이 1번 써 볼 수 있어':'没有通行证也可以试用1次',
+  '🤖 AI 맞춤 코스 (연습용)':'🤖 AI定制路线（练习用）', 'AI에게 물어보기':'问问AI', '규칙 추천':'规则推荐', '자세히 보기':'查看详情', '이 추천 어때?':'这个推荐怎么样？', '👍 좋아요':'👍 不错', '👎 별로예요':'👎 不太好', '다시 고르기':'重新选择',
+  '점수는 마음·동행·컨디션·시간·풍경이 맞을 때마다 더한 값이야 (시연용 규칙) · 👍👎 의견으로 점수가 조금씩 바뀌어':'分数是心情·同行者·状态·时间·风景每符合一项就加分的结果（演示用规则）· 👍👎意见会让分数略有变化',
+  '👍👎 의견은 이 기기에만 저장되고 밖으로 보내지 않아':'👍👎意见只保存在此设备，不会发送到外部',
+  'AI가 고른 3곳과 걷는 순서야. 오름 목록 안에서만 골랐는지 앱이 한 번 더 확인했어. 무료 맛보기를 썼어, 다음부터는 여행 패스로 쓸 수 있어':'这是AI挑选的3个地方和游览顺序。应用已再次确认只在岳（oreum）清单里挑选。已使用免费试用，之后可用旅行通行证。',
+  '규칙 추천 보기':'查看规则推荐', 'AI 추천':'AI推荐', '(연습용) 바다 전망 보러 가는 길':'（练习用）去看海景的路', '(연습용) 노을 보러 가는 길':'（练习用）去看晚霞的路', '(연습용) 한라산 조망 보러 가는 길':'（练习用）去眺望汉拿山的路',
+  '⛰️ 지금 오를 수 있는 오름':'⛰️ 现在可以爬的岳（oreum）', '비 오는 동안 오를 수 있는 오름은 없어':'下雨期间没有可以爬的岳', '🌤️ 비 그친 뒤 오름 보기':'🌤️ 查看雨停后的岳（oreum）', '☔ 지금':'☔ 现在',
+  '🍯 꿀팁':'🍯 小贴士', '🎯 미션':'🎯 任务', '제휴 광고':'合作广告', '📷 국가유산청 · 공공누리 제1유형':'📷 国家遗产厅 · 公共著作权第1类型', '🤖 AI 맞춤 코스 (연습용) 🔒':'🤖 AI定制路线（练习用）🔒',
+  '무료 맛보기를 다 썼어. 왜 맞는지, 어떤 순서로 걸을지까지 골라 주는 건 여행 패스 기능이야. 아래 규칙 추천 3곳은 그대로 무료야':'免费试用已用完。告诉你为什么适合、按什么顺序走，是旅行通行证的功能。下面规则推荐的3个地方依然免费。',
+  '추천 고르는 중':'正在挑选推荐', '몽이가 오늘 갈 곳을 고르는 중…':'몽이正在挑选今天要去的地方…', '마음·동행·컨디션·시간·풍경을 맞춰 보고 있어':'正在匹配心情·同行者·状态·时间·风景',
+  '📋 결과 복사하기':'📋 复制结果', '🔄 다시 받기':'🔄 重新推荐', '✏️ 입력 바꾸기':'✏️ 修改口味', '결과를 복사했어. 친구에게 붙여 넣어 봐':'已复制结果，粘贴发给朋友吧', '지금 조건에 맞는 결과가 없어':'没有符合当前条件的结果', '고른 답에 맞는 곳을 목록에서 못 찾았어. 마음이나 날씨를 조금 바꿔서 다시 골라 볼까?':'清单里没有符合所选答案的地方。稍微改一下心情或天气再选选看？', '복사가 안 됐어. 글을 직접 길게 눌러 복사해 줘':'复制失败了，请长按文字手动复制',
+  '느낌 그림':'氛围插画', '그림 준비 중':'插画准备中', '비 오는 동안 오를 수 있는 오름은 없어':'下雨期间没有可以爬的岳', '지금 조건에 맞는 오름을 못 찾았어':'没有找到符合当前条件的岳', '고른 답에 맞는 오름이 목록에 없어. 취향을 조금 바꿔서 다시 골라 볼까?':'清单里没有符合所选答案的岳。稍微改一下口味再选选看？', '남은 오름을 다 보여 줘서 처음 추천으로 돌아왔어':'剩下的岳都已展示完，已回到最初的推荐',
+  '옆으로 넘겨 보기':'左右滑动查看', '이전':'上一个', '다음':'下一个',
+  '지금':'现在'
+};
+const NEED_ZH = { '휴식':'休息', '재미':'乐趣', '관계':'相处', '도전':'挑战', '자기성장':'自我成长', '공유':'分享' };
+const WXN_ZH = { '맑음':'晴', '구름 조금':'少云', '흐림':'阴', '안개':'雾', '이슬비':'毛毛雨', '비':'雨', '눈':'雪', '소나기':'阵雨', '천둥·번개':'雷电' };
+const ZHRE = [
+  [/^대략 (\d+(?:~\d+)?)분$/, m=>`大约${m[1]}分钟`],
+  [/^약 (\d+(?:~\d+)?)분( ·)?$/, m=>`约${m[1]}分钟${m[2]||''}`],
+  [/^숙소에서 약 (\d+)분$/, m=>`距住处约${m[1]}分钟`],
+  [/^차로 약 (\d+)분 \(애월 숙소로 가정, 대략\)$/, m=>`开车约${m[1]}分钟（假设住在涯月，大致）`],
+  [/^왕복 (\d+(?:~\d+)?)분$/, m=>`往返${m[1]}分钟`],
+  [/^맞춤 점수 (\d+)점$/, m=>`匹配分数${m[1]}分`],
+  [/^난이도 (쉬움|보통|어려움)$/, m=>`难度${ZH[m[1]]}`],
+  [/^실내 체험 (\d+)개 ›$/, m=>`室内体验${m[1]}个 ›`],
+  [/^나머지 (\d+)곳도 볼래$/, m=>`其余${m[1]}个地方也看看`],
+  [/^질문 (\d+)개로 나한테 맞는 곳 찾기$/, m=>`回答${m[1]}个问题，找到适合我的地方`],
+  [/^오늘은 '(.+)'[을를] 채우는 날!$/, m=>`今天是满足“${NEED_ZH[m[1]]||m[1]}”的日子！`],
+  [/^“(.+)” — 비 올 땐 실내 체험, 그치면 오름으로 짜 봤어$/, m=>`“${trCore(m[1])}” — 下雨时去室内体验，雨停了就去岳（oreum），我这样安排了`],
+  [/^“(.+)” — 지금은 비가 오니까 실내부터 골라 봤어$/, m=>`“${trCore(m[1])}” — 现在在下雨，所以先挑了室内的地方`],
+  [/^“(.+)”$/, m=>`“${trCore(m[1])}”`],
+  [/^고른 답: (.+)$/, m=>`所选答案：${trCore(m[1])}`],
+  [/^(.+)에 맞는 실내 체험$/, m=>`适合“${trCore(m[1])}”的室内体验`],
+  [/^오름 (\d+)곳$/, m=>`岳（oreum） ${m[1]}处`],
+  [/^(.+)에 맞는 실내 체험 (\d+)곳 먼저, 그다음 🕳️ 동굴·숲 같은 곳 (\d+)곳$/, m=>`先看${m[2]}处适合“${NEED_ZH[m[1]]||m[1]}”的室内体验，然后是${m[3]}处洞窟·森林等地`],
+  [/^오름 (\d+)곳 중 비 오는 동안 가도 되는 곳이 자료에 없어 \(모두 '불가'나 '비 그친 뒤 가기'\)\. 젖은 흙길·계단은 미끄러우니까, 지금은 실내에서 놀고 비 그치면 오름으로 가자!$/, m=>`${m[1]}座岳（oreum）中，资料里没有下雨期间可以去的（全都是“不可”或“雨停后再去”）。湿的土路和台阶很滑，现在先在室内玩，雨停了再去岳！`],
+  [/^(\d\d:\d\d) 출발$/, m=>`${m[1]}出发`],
+  [/^남는 것: (.+)$/, m=>`留下的东西：${m[1]}`],
+  [/^근처 식당은 지도 앱에서 '(.+)'으로 찾아봐$/, m=>`附近的餐厅，在地图应用里搜“${m[1]}”吧`],
+  [/^(.+) 자세히$/, m=>`${trCore(m[1])} 详情`],
+  [/^첫 곳\((.+)\) 지도 열기$/, m=>`打开第一个地点（${trCore(m[1])}）的地图`],
+  [/^(\d\d:\d\d)쯤 숙소에서 출발해\. 이동·머무는 시간은 대략이고 시연용이야\. 대기 시간 자료는 아직 없어\. 우비 수령은 아직 준비 중이라 직접 챙겨 가자\.$/, m=>`大约${m[1]}从住处出发。移动和停留时间是估算值，仅供演示。等待时间的资料还没有。雨衣领取还在准备中，请自己带上。`],
+  [/^AI 무료 맛보기 (\d+)번 남음$/, m=>`还剩AI免费体验${m[1]}次`],
+  [/^(\d[\d,]*)원$/, m=>`${m[1]}韩元`],
+  [/^제주시 날씨 (.+) (-?\d+)도$/, m=>`济州市天气 ${WXN_ZH[m[1]]||m[1]} ${m[2]}度`],
+  [/^👥 (.+)$/, m=>`👥 ${m[1].split('·').map(x=>({'혼자':'一个人','커플':'情侣','친구':'朋友','가족':'家人'}[x]||x)).join('·')}`],
+  [/^(📖|😌|🎉|🤝|🧗|📸) (휴식|재미|관계|도전|자기성장|공유) \(핵심\)$/, m=>`${m[1]} ${NEED_ZH[m[2]]}（核心）`]
+];
+const EMOJI_LEAD = /^((?:\p{Extended_Pictographic}[\uFE0F\u200D\u20E3]*|[\s\u2713])+)([\s\S]+)$/u;
+const NAMES_EN = {
+  '만장굴':'Manjanggul Cave', '협재굴·쌍용굴 (한림공원)':'Hyeopjaegul & Ssangyonggul Caves (Hallim Park)', '한라수목원':'Halla Arboretum', '절물자연휴양림':'Jeolmul Recreational Forest',
+  '국립제주박물관':'National Jeju Museum', '천제연폭포':'Cheonjeyeon Falls', '넥슨뮤지엄 (옛 넥슨컴퓨터박물관)':'Nexon Museum (formerly Nexon Computer Museum)',
+  '제주항공우주박물관':'Jeju Aerospace Museum', '지미봉':'Jimibong', '어승생악':'Eoseungsaengak', '금오름':'Geumoreum', '도두봉':'Dodubong', '사라봉':'Sarabong',
+  '비자림':'Bijarim Forest', '한라산':'Hallasan', '성산일출봉':'Seongsan Ilchulbong', '우도':'Udo Island', '새별오름':'Saebyeol Oreum'
+};
+const EN = {
+  '시연용':'Demo', '뒤로':'Back', '홈으로':'To Home', '처음으로':'Back to start', '제주시':'Jeju City', '비':'Rain',
+  '맑음':'Clear', '구름 조금':'Partly cloudy', '흐림':'Cloudy', '안개':'Fog', '이슬비':'Drizzle', '눈':'Snow', '소나기':'Shower', '천둥·번개':'Thunderstorm',
+  '휴식':'Rest', '재미':'Fun', '관계':'Bonding', '도전':'Challenge', '자기성장':'Growth', '공유':'Sharing',
+  '동굴':'Cave', '숲':'Forest', '폭포':'Waterfall', '계곡':'Valley', '박물관':'Museum', '미술관':'Art museum', '실내':'Indoor', '실내 체험':'Indoor activity', '실제 장소':'Real place', '이런 곳 찾기':'Find a place like this',
+  '동쪽':'East', '서쪽':'West', '남쪽':'South', '북쪽':'North', '중산간쪽':'Midlands', '쉬움':'Easy', '보통':'Moderate', '어려움':'Hard', '좋아':'Good',
+  '아이와 가족':'Family with kids', '연인·부부':'Couple', '친구':'Friends', '혼자':'Solo', '부모님과':'With parents', '친구·연인':'Friends·Partner', '✓ 아이와 함께':'✓ With kids',
+  '비 오는 날':'Rainy day', '비 그친 뒤':'After the rain', '좀 피곤해요':'A bit tired', '보통이에요':'So-so', '가뿐해요':'Feeling light',
+  '2~3시간':'2–3 hours', '반나절':'Half a day', '하루 종일':'All day', '바다 전망':'Sea view', '억새':'Silvergrass', '숲길':'Forest trail', '노을·일출':'Sunset·Sunrise',
+  '여행 둘째 날':'Travel day 2', '비 오는 아침':'Rainy morning', '비 시작! 숙소에서 가까운 곳 3개 골라 놨어':'Rain started! I picked 3 spots near your stay',
+  '눌러서 일정에 한 번에 담아 봐':'Tap to add them all to your plan', '알림을 눌러 봐 (하루 1회만 와)':'Tap the notification (only once a day)',
+  '오늘의 날궂이':'Today’s Rainy Day', '오늘 제주에 비 와. 더 좋은 곳으로 짜 놨어':'It’s raining in Jeju. I planned better spots for today',
+  '비 와도 괜찮아, 오늘 코스는 내가 짰어!':'Rain is fine — I planned today’s route!', '오늘은 어떤 마음이야?':'How are you feeling today?',
+  '취향까지 알려 주기 ›':'Tell me your taste too ›', '비 와서 더 좋은 곳':'Better because it’s raining', '지도 ›':'Map ›',
+  '🕳️ 동굴·숲·박물관 같은 곳과 🏠 실내 체험을 섞어 놨어':'A mix of 🕳️ caves, forests, museums and 🏠 indoor activities', '비 오는 날 OK':'OK on rainy days',
+  '동네 책방에서 한 문장 줍기':'Pick up one sentence at a local bookshop', '미디어아트 전시':'Media art exhibition', '도자기·그릇 만들기':'Make pottery', '실내 클라이밍':'Indoor climbing',
+  '보드게임 카페':'Board game café', '향수·캔들 공방':'Perfume & candle workshop', '창가 카페':'Window-side café', '찜질방':'Jjimjilbang (sauna)',
+  '사진: 위키미디어 공용의 자유 이용 사진 · 작가와 저작권은 눌러서 들어가면 나와':'Photos: freely licensed from Wikimedia Commons · tap for author and license',
+  '비 오는 날 지도 보기':'See the rainy-day map', '안 젖고 놀 곳 한눈에':'Dry places at a glance', '취향 알려 주기':'Tell me your taste',
+  '일정 바꾸기':'Change plan', '다시 짜기':'Re-plan', '비 알림':'Rain alert', '딱 한 번만':'Just once', '여행 패스':'Travel Pass',
+  '여행 패스 쓰는 중':'Using Travel Pass', 'AI 맞춤 코스 · 비 그침 알림 · 오프라인 저장':'AI custom route · rain-stop alert · offline save', 'AI 맞춤 코스 · 비 그침 알림 켜짐':'AI custom route · rain-stop alert on', '⚙ 설정':'⚙ Settings',
+  '오늘 채우고 싶은 마음':'What you want to fill today', '아무것도 안 하고 싶어':'I want to do nothing', '새롭고 웃긴 경험을 하고 싶어':'I want something new and funny',
+  '누군가와 함께 기억을 만들고 싶어':'I want to make memories with someone', '조금 힘들어도 해냈다는 느낌':'A bit hard, but I did it!',
+  '나를 정리하고 다시 시작하고 싶어':'I want to reset and start again', '사진과 이야기로 남기고 싶어':'I want to keep it in photos and stories',
+  '비 와서 더 좋은 곳과 실내 체험, 옆으로 넘겨 보기':'Rainy-day spots and indoor activities — swipe sideways', '비 와서 더 좋은 곳과 실내 체험':'Rainy-day spots and indoor activities',
+  '오늘 여행에서 뭘 채우고 싶어요?':'What do you want to get from today’s trip?', '지금 날씨는 어때요?':'How’s the weather now?', '지금 밖은 어때?':'How is it outside?',
+  '지금 비가 오고 있어':'It’s raining now', '비가 그쳤거나 곧 그쳐':'Rain has stopped or will soon', '누구와 가나요?':'Who are you going with?', '누구랑 가는지 알려 줘!':'Tell me who’s coming!',
+  '오늘 컨디션은 어때요?':'How do you feel today?', '오늘 몸은 어때?':'How’s your body today?', '시간은 얼마나 있나요?':'How much time do you have?', '오늘 시간은 얼마나 돼?':'How much time today?',
+  '어떤 풍경을 보고 싶나요?':'What view do you want?', '보고 싶은 풍경을 골라 봐!':'Pick a view you’d like!', '다음 ›':'Next ›', '‹ 이전':'‹ Back', '추천 받기':'Get picks',
+  '깨진 계획, 내가 다시 짤게':'Plan broken — I’ll redo it', '바꾸기 전':'Before', '해안 산책 · 오름':'Coastal walk · Oreum', '→ 비 때문에 못 가':'→ Can’t go because of rain', '바꾼 뒤':'After',
+  '어라, 아직 고른 곳이 없네.':'Oops, nothing picked yet.', '알림에서 말한 3곳을 바로 담아 줄까?':'Add the 3 spots from the alert right away?', '숙소 가까운 3곳 한 번에 담기':'Add 3 spots near your stay at once',
+  '지도에서 내가 고를래':'I’ll pick on the map', '이대로 확정!':'Confirm as is!', '이동 시간까지 넣어서 짰어':'Planned with travel time included', '이름을 누르면 자세히 볼 수 있어':'Tap a name for details',
+  '시간은 시연용 어림값이야':'Times are rough demo values', '자세히':'Details', '갈 곳 더 넣기':'Add more places', '위로':'Up', '아래로':'Down', '빼기':'Remove',
+  '10:00 도착 시작은 시연용이고, 이동 시간은 약도로 어림잡은 값이야':'The 10:00 start is a demo, and travel times are rough estimates from a sketch map',
+  '오늘은 이렇게 놀자!':'Here’s today’s plan!', '우비 챙겼지?':'Got your raincoat?', '폭우 특보 땐 가기 전에 꼭 확인!':'During heavy-rain warnings, check before you go!', '🗺 길 찾기 · 지도 앱':'🗺 Directions · map app',
+  'ℹ️ 시간 안내':'ℹ️ About the times', '시간 안내':'About the times', '📷 국가유산청 · 공공누리 제1유형':'📷 Korea Heritage Service · KOGL Type 1', '🔒 동굴·숲에선 데이터가 약할 수 있어':'🔒 Signal can be weak in caves and forests',
+  '일정을 폰에 저장해 두고, 비 그치면 알림 받아 오름으로 바꾸는 건 여행 패스 기능이야.':'Saving your plan on the phone and switching to an oreum when the rain stops is a Travel Pass feature.',
+  '여행 패스 알아보기':'Learn about Travel Pass', '(예시) 공항 근처 셀프 빨래방':'(Example) Self-laundry near the airport', '젖은 옷·운동화, 숙소 가기 전에 말려 가':'Dry your wet clothes and shoes before heading to your stay', '🎟️ 건조기 1회 무료 · 쿠폰 보기 ▾':'🎟️ 1 free dryer cycle · View coupon ▾', '여행 패스가 있으면 + 세제 무료':'With Travel Pass: + free detergent',
+  '몽이가 알려 줄 때, 내가 정해':'You decide when Mongi tells you', '비 시작할 때 딱 한 번만 말할게. 시끄럽게 안 해':'I’ll tell you just once when rain starts. No nagging', '비 시작 알림':'Rain-start alert', '하루 최대 1회':'Max once a day',
+  '알림 시작 시간':'Alert start time', '이 시간 이후에만 말할게':'I’ll only tell you after this time', '누구랑 와?':'Who’s coming?', '있으면 좋음':'Nice to have',
+  '동행 선택은 지금은 저장만 해. 지도 필터 반영은 준비 중이야.':'Companion choice is only saved for now. Map filtering is coming.', '안 씀':'Not used', '알아보기':'Learn more', '제휴 지표':'Partner metrics', '운영자용 · 이 기기 안에만 저장':'For operators · saved on this device only', '보기':'View', '저장하고 홈으로':'Save and go Home', '설정':'Settings', '일정':'Plan',
+  '비 때문에 꼬인 하루, 끝까지 챙길게':'A day thrown off by rain — I’ve got you to the end', '구독 아니야. 여행 동안만 한 번 내면 끝':'Not a subscription. Pay once for your trip, that’s it', '할 수 있는 것':'What you can do', '무료':'Free', '패스':'Pass',
+  '비 오는 날 지도 · 장소 상세':'Rainy-day map · place details', '취향 질문 → 추천 3곳':'Taste questions → 3 picks', '일정 다시 짜기 · 길찾기':'Re-plan · directions', '🤖 AI 맞춤 코스':'🤖 AI custom route', '왜 맞는지 + 걷는 순서':'Why it fits + walking order',
+  '첫 1번':'First time free', '무제한':'Unlimited', '☀️ 비 그치면 알림 → 오름으로':'☀️ Alert when rain stops → go to an oreum', '📴 일정 폰에 저장':'📴 Save plan on phone', '데이터 없어도 보기':'View without data', '🎟️ 제휴 쿠폰':'🎟️ Partner coupons',
+  '기본':'Basic', '기본 + 더':'Basic + more', '하루 패스':'Day Pass', '(예시)':'(Example)', '비가 하루만 온다면':'If it rains for just one day', '여행 패스 (4일)':'Travel Pass (4 days)', '추천':'Recommended', '가장 많이 고를 것 같은 상품':'Likely the most popular',
+  '자동 결제 없음 · 여행이 끝나면 끝':'No auto-billing · ends when your trip ends', '무료 기능은 줄이지 않아':'Free features won’t shrink', '여행 중 비가 한 번도 안 오면 환불':'Refund if it never rains during your trip', '(예시 정책)':'(Example policy)',
+  '시연용 화면이야. 가격은 예시이고 실제 결제는 붙어 있지 않아. 아래 버튼은 이 기기에서만 패스를 켜.':'This is a demo screen. Prices are examples and no real payment is connected. The button below turns the pass on only on this device.',
+  '여행 패스 (4일) 시연으로 켜 보기':'Try Travel Pass (4 days) as a demo', '실제 결제 없음':'No real payment',
+  '비 오는 날 더 좋은 곳':'Better on rainy days', '전체보기':'Show all', '👶 아이와 함께':'👶 With kids', '🕳️ 동굴':'🕳️ Caves', '🌳 숲':'🌳 Forests', '💦 폭포':'💦 Waterfalls', '🌊 계곡':'🌊 Valleys', '🏛️ 박물관':'🏛️ Museums', '🖼️ 미술관':'🖼️ Art museums', '🏠 실내 체험':'🏠 Indoor activities',
+  '비 그친 뒤(오름)':'After rain (oreum)', '숙소(애월로 가정)에서 가까운 순이야. 폭우·호우특보 날엔 가기 전에 꼭 확인!':'Sorted by distance from your stay (assumed Aewol). On heavy-rain warning days, check before you go!',
+  '비 오는 날엔 동굴·숲·폭포가 제일 좋아':'On rainy days, caves, forests and waterfalls are best', '비 오는 날 장소':'Rainy-day places',
+  "약도라 실제 위치와 달라. 큰 핀 번호는 아래 카드고, 작은 점을 누르면 그곳이 보여. 실내 체험은 실제 장소 2곳만 지도에 있어 (나머지는 '이런 곳 찾기').":'This is a sketch map, so positions are approximate. Big pin numbers match the cards below; tap a small dot to see that place. Only 2 real indoor places are on the map (the rest are “find a place like this”).',
+  '자세히 볼래':'See details', '👶 아이와 좋아':'👶 Good with kids', '👶 아이와 보통':'👶 OK with kids', '👶 아이와 주의':'👶 Use caution with kids', '시간은 어림값이고, 대기 시간 자료는 아직 없어':'Times are rough, and there’s no wait-time data yet', '원본과 저작권 보기':'See original and license',
+  '오름':'Oreum', '체험 자세히 볼래':'See activity details', '🚗 숙소에서 걸리는 시간은 지도 앱에서 확인':'🚗 Check travel time from your stay in a map app',
+  '비 오는 날엔 여기가 더 좋아!':'Even better on a rainy day!', '먼저 확인':'Check first', '주차':'Parking', '아이와':'With kids', '더 알고 싶으면 아래 칸을 눌러 펼쳐 봐':'Tap the sections below to read more', '🔒 알아 두면 좋은 것':'🔒 Good to know', '👶 아이와 갈 때':'👶 Going with kids',
+  '🚗 가는 방법 · 주차':'🚗 Getting there · Parking', '숙소에서':'From your stay', '주소':'Address', '지도 앱에서 "길찾기"를 누르면 지금 위치에서 가는 길이 나와':'Tap “Directions” in a map app to get the route from where you are', 'ℹ️ 자료 안내':'ℹ️ About the data', '제휴 · 광고':'Partner · Ad', '제휴 광고':'Partner ad', '가상의 예시':'Fictional example',
+  '쿠폰 코드':'Coupon code', '코드 복사':'Copy code', '오늘 일정에 담기':'Add to today’s plan', '다른 곳 볼래':'See other places', '가게에서 보여 주면 되는 방식이야. 가상의 예시라 실제로는 쓸 수 없어':'Just show it at the shop. It’s a fictional example, so it can’t really be used',
+  '(예시) 몽이네 우비·장화 대여':'(Example) Mongi’s raincoat & boot rental', '젖은 채로 다니지 말고, 우비랑 장화 하루 빌려 가':'Don’t walk around wet — rent a raincoat and boots for the day', '🎟️ 하루 대여 20% 할인 · 쿠폰 보기 ▾':'🎟️ 20% off day rental · View coupon ▾', '여행 패스가 있으면 + 장화 건조 무료':'With Travel Pass: + free boot drying',
+  '(예시) 오름 아래 트레킹화·스틱 대여':'(Example) Trekking shoe & pole rental below the oreum', '비 그친 오름 흙길은 미끄러워. 미끄럼 방지 신발 빌려 가':'Oreum dirt trails are slippery after rain. Rent non-slip shoes', '🎟️ 대여 15% 할인 · 쿠폰 보기 ▾':'🎟️ 15% off rental · View coupon ▾', '여행 패스가 있으면 + 스틱 무료':'With Travel Pass: + free poles',
+  '비 오는 날 실내 체험':'Indoor activities for rainy days', '오늘은 어떤 마음이야? 마음에 맞는 할 거리를 골라 줄게':'How are you feeling? I’ll pick something that fits',
+  '사진에 "느낌 사진"이 붙은 건 그곳이 아니라 분위기만 보여 주는 사진이야':'Photos marked “mood photo” don’t show that place, just the atmosphere', '전체':'All', '느낌 사진':'Mood photo',
+  '😌 휴식':'😌 Rest', '🎉 재미':'🎉 Fun', '🤝 관계':'🤝 Bonding', '🧗 도전':'🧗 Challenge', '📖 자기성장':'📖 Growth', '📸 공유':'📸 Sharing', '🔎 이런 곳 찾기':'🔎 Find a place like this',
+  '✋ 직접 하는 것':'✋ What you do', '🧗 난이도':'🧗 Difficulty', '💓 감정이 생기는 장면':'💓 The moment it clicks', '🎁 가져가는 것':'🎁 What you take home', '👀 끌리는 점 → 💛 남는 것':'👀 The pull → 💛 What stays', '💳 가격은 곳마다 달라':'💳 Prices vary by place',
+  '오늘의 추천':'Today’s picks', '더 보기 ›':'See more ›', '실내 체험 ›':'Indoor activities ›', '비 올 때':'When it rains', '누르면 AI가 3곳과 걷는 순서를 골라 줘':'Tap and AI picks 3 places and a walking order', '패스 없이 1번 써 볼 수 있어':'Try it once without a pass',
+  '🤖 AI 맞춤 코스 (연습용)':'🤖 AI custom route (practice)', 'AI에게 물어보기':'Ask the AI', '규칙 추천':'Rule-based picks', '자세히 보기':'See details', '이 추천 어때?':'How’s this pick?', '👍 좋아요':'👍 Good', '👎 별로예요':'👎 Not great', '다시 고르기':'Pick again',
+  '점수는 마음·동행·컨디션·시간·풍경이 맞을 때마다 더한 값이야 (시연용 규칙) · 👍👎 의견으로 점수가 조금씩 바뀌어':'Score adds up each time mood, companions, condition, time and view match (demo rules) · 👍👎 feedback nudges scores',
+  '👍👎 의견은 이 기기에만 저장되고 밖으로 보내지 않아':'👍👎 feedback is saved on this device only and never sent out',
+  'AI가 고른 3곳과 걷는 순서야. 오름 목록 안에서만 골랐는지 앱이 한 번 더 확인했어. 무료 맛보기를 썼어, 다음부터는 여행 패스로 쓸 수 있어':'These are the 3 places and walking order the AI picked. The app double-checked they come only from the oreum list. You used the free trial; next time use Travel Pass.',
+  '규칙 추천 보기':'See rule-based picks', 'AI 추천':'AI picks', '(연습용) 바다 전망 보러 가는 길':'(Practice) Heading out for a sea view', '(연습용) 노을 보러 가는 길':'(Practice) Heading out for the sunset', '(연습용) 한라산 조망 보러 가는 길':'(Practice) Heading out for a Hallasan view',
+  '⛰️ 지금 오를 수 있는 오름':'⛰️ Oreum you can climb now', '비 오는 동안 오를 수 있는 오름은 없어':'No oreum is climbable while it rains', '🌤️ 비 그친 뒤 오름 보기':'🌤️ See oreum after the rain', '지금':'Now', '옆으로 넘겨 보기':'Swipe sideways', '이전':'Previous', '다음':'Next',
+  '추천 고르는 중':'Picking for you', '몽이가 오늘 갈 곳을 고르는 중…':'Mongi is picking where to go today…', '마음·동행·컨디션·시간·풍경을 맞춰 보고 있어':'Matching mood, companions, condition, time and view',
+  '📋 결과 복사하기':'📋 Copy results', '🔄 다시 받기':'🔄 Recommend again', '✏️ 입력 바꾸기':'✏️ Change taste', '결과를 복사했어. 친구에게 붙여 넣어 봐':'Copied! Paste it to a friend', '지금 조건에 맞는 결과가 없어':'No results match right now', '고른 답에 맞는 곳을 목록에서 못 찾았어. 마음이나 날씨를 조금 바꿔서 다시 골라 볼까?':'Nothing in the list fits your answers. Want to tweak your mood or weather and try again?', '복사가 안 됐어. 글을 직접 길게 눌러 복사해 줘':'Copy failed. Please long-press the text to copy it',
+  '느낌 그림':'Mood illustration', '그림 준비 중':'Illustration coming', '지금 조건에 맞는 오름을 못 찾았어':'No oreum matches right now', '고른 답에 맞는 오름이 목록에 없어. 취향을 조금 바꿔서 다시 골라 볼까?':'No oreum in the list fits your answers. Want to tweak your taste and try again?', '남은 오름을 다 보여 줘서 처음 추천으로 돌아왔어':'You’ve seen all the rest, so we’re back to the first picks',
+  '🍯 꿀팁':'🍯 Tip', '🎯 미션':'🎯 Mission', '🤖 AI 맞춤 코스 (연습용) 🔒':'🤖 AI custom route (practice) 🔒',
+  '무료 맛보기를 다 썼어. 왜 맞는지, 어떤 순서로 걸을지까지 골라 주는 건 여행 패스 기능이야. 아래 규칙 추천 3곳은 그대로 무료야':'Your free trial is used up. Explaining why it fits and the walking order is a Travel Pass feature. The 3 rule-based picks below stay free.'
+};
+const NEED_EN = { '휴식':'Rest', '재미':'Fun', '관계':'Bonding', '도전':'Challenge', '자기성장':'Growth', '공유':'Sharing' };
+const ENRE = [
+  [/^대략 (\d+(?:~\d+)?)분$/, m=>`About ${m[1]} min`],
+  [/^약 (\d+(?:~\d+)?)분( ·)?$/, m=>`About ${m[1]} min${m[2]||''}`],
+  [/^숙소에서 약 (\d+)분$/, m=>`About ${m[1]} min from your stay`],
+  [/^차로 약 (\d+)분 \(애월 숙소로 가정, 대략\)$/, m=>`About ${m[1]} min by car (assuming a stay in Aewol, rough)`],
+  [/^왕복 (\d+(?:~\d+)?)분$/, m=>`${m[1]} min round trip`],
+  [/^맞춤 점수 (\d+)점$/, m=>`Match score ${m[1]}`],
+  [/^난이도 (쉬움|보통|어려움)$/, m=>`Difficulty: ${EN[m[1]]}`],
+  [/^실내 체험 (\d+)개 ›$/, m=>`${m[1]} indoor activities ›`],
+  [/^나머지 (\d+)곳도 볼래$/, m=>`See the other ${m[1]} places`],
+  [/^질문 (\d+)개로 나한테 맞는 곳 찾기$/, m=>`Find places for me in ${m[1]} questions`],
+  [/^오늘은 '(.+)'[을를] 채우는 날!$/, m=>`Today is for “${NEED_EN[m[1]]||m[1]}”!`],
+  [/^“(.+)” — 비 올 땐 실내 체험, 그치면 오름으로 짜 봤어$/, m=>`“${trCore(m[1])}” — indoor when it rains, oreum when it stops. Here’s my plan`],
+  [/^“(.+)” — 지금은 비가 오니까 실내부터 골라 봤어$/, m=>`“${trCore(m[1])}” — it’s raining now, so I picked indoor places first`],
+  [/^“(.+)”$/, m=>`“${trCore(m[1])}”`],
+  [/^고른 답: (.+)$/, m=>`Your answers: ${trCore(m[1])}`],
+  [/^(.+)에 맞는 실내 체험$/, m=>`Indoor activities for “${trCore(m[1])}”`],
+  [/^오름 (\d+)곳$/, m=>`${m[1]} oreums`],
+  [/^(.+)에 맞는 실내 체험 (\d+)곳 먼저, 그다음 🕳️ 동굴·숲 같은 곳 (\d+)곳$/, m=>`First ${m[2]} indoor activities for “${trCore(m[1])}”, then ${m[3]} caves, forests and the like`],
+  [/^오름 (\d+)곳 중 비 오는 동안 가도 되는 곳이 자료에 없어 \(모두 '불가'나 '비 그친 뒤 가기'\)\. 젖은 흙길·계단은 미끄러우니까, 지금은 실내에서 놀고 비 그치면 오름으로 가자!$/, m=>`None of the ${m[1]} oreums in our data are OK to visit while it rains (all are “no” or “after the rain”). Wet dirt and stairs are slippery, so play indoors now and head to an oreum when it stops!`],
+  [/^(\d\d:\d\d) 출발$/, m=>`Leave ${m[1]}`],
+  [/^남는 것: (.+)$/, m=>`What stays: ${m[1]}`],
+  [/^근처 식당은 지도 앱에서 '(.+)'으로 찾아봐$/, m=>`Find nearby restaurants in a map app by searching “${m[1]}”`],
+  [/^(.+) 자세히$/, m=>`${trCore(m[1])} details`],
+  [/^첫 곳\((.+)\) 지도 열기$/, m=>`Open the first place (${trCore(m[1])}) on the map`],
+  [/^(\d\d:\d\d)쯤 숙소에서 출발해\. 이동·머무는 시간은 대략이고 시연용이야\. 대기 시간 자료는 아직 없어\. 우비 수령은 아직 준비 중이라 직접 챙겨 가자\.$/, m=>`Leave your stay around ${m[1]}. Travel and stay times are rough demo values. There’s no wait-time data yet. Raincoat pickup isn’t ready, so bring your own.`],
+  [/^AI 무료 맛보기 (\d+)번 남음$/, m=>`${m[1]} free AI trial left`],
+  [/^(\d[\d,]*)원$/, m=>`₩${m[1]}`],
+  [/^제주시 날씨 (.+) (-?\d+)도$/, m=>`Jeju City weather: ${EN[m[1]]||m[1]}, ${m[2]}°`],
+  [/^👥 (.+)$/, m=>`👥 ${m[1].split('·').map(x=>({'혼자':'Solo','커플':'Couple','친구':'Friends','가족':'Family'}[x]||x)).join('·')}`],
+  [/^(📖|😌|🎉|🤝|🧗|📸) (휴식|재미|관계|도전|자기성장|공유) \(핵심\)$/, m=>`${m[1]} ${NEED_EN[m[2]]} (core)`]
+];
+function trCore(c){
+  if(!/[가-힣]/.test(c)) return c;
+  const EN_ = LANG==='en', D = EN_?EN:ZH, RE = EN_?ENRE:ZHRE, NM = EN_?NAMES_EN:NAMES_ZH;
+  if(D[c]!==undefined && D[c]!=='') return D[c];
+  for(const [re,fn] of RE){ const m = c.match(re); if(m) return fn(m); }
+  const e = c.match(EMOJI_LEAD);
+  if(e){ const r = trCore(e[2]); if(r!==e[2]) return e[1] + r; }
+  if(c.includes(' · ')){ const p = c.split(' · '), q = p.map(trCore); if(q.join()!==p.join()) return q.join(' · '); }
+  const nm = c.match(/^([^\p{L}]*)(.+)$/u);                       // "1. 지미봉", "🕳️ 만장굴" 처럼 앞에 숫자·그림이 붙은 장소 이름
+  if(nm && NM[nm[2]]) return nm[1] + NM[nm[2]] + (EN_ ? ' (' + nm[2] + ')' : '（' + nm[2] + '）');
+  return c;
+}
+function trZh(s){
+  if(LANG==='ko' || !s || !/[가-힣]/.test(s)) return s;
+  const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], core = s.trim();
+  const r = trCore(core.replace(/\s+/g,' '));
+  return r===core.replace(/\s+/g,' ') ? s : lead + r + trail;
+}
+let zhBusy = false;
+function zhApply(root){
+  if(LANG==='ko' || !root) return;
+  zhBusy = true;
+  try{
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const list=[];
+    while((n = w.nextNode())){ if(/[가-힣]/.test(n.nodeValue) && n.parentNode && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) list.push(n); }
+    list.forEach(t=>{ const v = trZh(t.nodeValue); if(v!==t.nodeValue) t.nodeValue = v; });
+    root.querySelectorAll('[aria-label],[title],[placeholder],[alt],[data-toast]').forEach(e=>['aria-label','title','placeholder','alt','data-toast'].forEach(a=>{
+      const v = e.getAttribute(a); if(v && /[가-힣]/.test(v)){ const x = trZh(v); if(x!==v) e.setAttribute(a, x); } }));
+  } finally { zhBusy = false; }
+}
+/* 옆으로 넘겨 보는 줄(.swipe): 마우스로 끌기 + ‹ › 버튼 + 보이는 가로 막대 (화면이 잘려 보여도 넘길 수 있게) */
+let swBusy = false;
+function swEnhance(){
+  if(swBusy) return; swBusy = true;
+  try{
+    document.querySelectorAll('.swipe:not([data-sw])').forEach(sw=>{
+      if(sw.scrollWidth <= sw.clientWidth + 4) return;   // 다 보이면 필요 없음
+      sw.dataset.sw = '1';
+      const nav = document.createElement('div'); nav.className = 'swnav';
+      nav.innerHTML = '<button type="button" aria-label="이전" data-d="-1">‹</button><span>옆으로 넘겨 보기</span><button type="button" aria-label="다음" data-d="1">›</button>';
+      sw.after(nav);
+      const prev = nav.querySelector('[data-d="-1"]'), next = nav.querySelector('[data-d="1"]');
+      const upd = () => { prev.disabled = sw.scrollLeft < 4; next.disabled = sw.scrollLeft + sw.clientWidth >= sw.scrollWidth - 4; };
+      nav.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return; e.stopPropagation(); sw.scrollBy({ left:(+b.dataset.d) * Math.max(160, sw.clientWidth*0.7), behavior:'smooth' }); });
+      sw.addEventListener('scroll', upd, { passive:true }); upd();
+      let x0 = 0, s0 = 0, down = false, moved = false;
+      sw.addEventListener('pointerdown', e=>{ if(e.pointerType!=='mouse') return; down = true; moved = false; x0 = e.clientX; s0 = sw.scrollLeft; });
+      window.addEventListener('pointermove', e=>{ if(!down) return; const dx = e.clientX - x0; if(Math.abs(dx) > 5){ moved = true; sw.classList.add('drag'); } if(moved) sw.scrollLeft = s0 - dx; });
+      window.addEventListener('pointerup', ()=>{ if(!down) return; down = false; sw.classList.remove('drag'); });
+      sw.addEventListener('click', e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);   // 끌고 난 뒤엔 카드가 눌리지 않게
+    });
+  } finally { swBusy = false; }
+}
+new MutationObserver(()=>setTimeout(swEnhance, 60)).observe(document.documentElement, { childList:true, subtree:true });
+window.addEventListener('load', ()=>setTimeout(swEnhance, 300));
+window.addEventListener('resize', ()=>setTimeout(swEnhance, 100));
+let zhRaf = 0;
+function zhSchedule(){ if(LANG==='ko' || zhBusy || zhRaf) return; zhRaf = setTimeout(()=>{ zhRaf = 0; document.documentElement.lang = LANG==='zh' ? 'zh-CN' : 'en'; const ph=$('#phone'); if(ph) zhApply(ph); }, 30); }
+new MutationObserver(zhSchedule).observe(document.documentElement, { childList:true, subtree:true, characterData:true });
+function setLang(k){
+  LANG = (k==='zh' || k==='en') ? k : 'ko';
+  try{ localStorage.setItem('nalguji-lang', LANG); }catch(e){}
+  document.documentElement.lang = LANG==='zh' ? 'zh-CN' : LANG;
+  closeLangSheet(); route();
+  toast(LANG==='zh' ? '已切换为中文。景点和体验的详细说明暂时是韩语。（翻译需母语者确认）' : LANG==='en' ? 'Switched to English. Place and activity descriptions are still in Korean. (Translation not yet checked by a native speaker)' : '한국어로 바꿨어');
+}
+function openLangSheet(){
+  const s = $('#langsheet');
+  s.innerHTML = `<div class="lp"><h3>🌐 언어 · 语言 · Language</h3>
+    <button class="btn${LANG==='ko'?' on':''}" data-setlang="ko">한국어 <small>${LANG==='ko'?'✓':''}</small></button>
+    <button class="btn${LANG==='zh'?' on':''}" data-setlang="zh">简体中文 <small>${LANG==='zh'?'✓':'中文'}</small></button>
+    <button class="btn${LANG==='en'?' on':''}" data-setlang="en">English <small>${LANG==='en'?'✓':''}</small></button>
+    <p class="tiny">中文：按钮、提示、问题等界面文字已翻译。景点的详细说明暂为韩语，翻译需母语者确认。<br>English: buttons, prompts and questions are translated. Place descriptions stay in Korean for now; translation not yet checked by a native speaker.</p></div>`;
+  s.classList.add('on'); zhApply(s);
+}
+function closeLangSheet(){ $('#langsheet').classList.remove('on'); }
+document.addEventListener('click', e => {
+  if(e.target.closest('[data-lang]')){ openLangSheet(); return; }
+  const b = e.target.closest('[data-setlang]');
+  if(b){ setLang(b.dataset.setlang); return; }
+  if(e.target.id==='langsheet') closeLangSheet();
+});
+
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=trZh(msg); t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2400); }
+
+/* ───── 이동(해시 라우터) ───── */
+function go(name, arg){ location.hash = '#/' + name + (arg!=null ? '/' + encodeURIComponent(arg) : ''); }
+let curRoute = null, prevRoute = null;
+function route(){
+  const [, name='push', arg] = (location.hash || '#/push').split('/');
+  prevRoute = curRoute; curRoute = name; SEEN = new Set();
+  const a = arg ? decodeURIComponent(arg) : null;
+  const views = { push, home, map, place, plan, done, settings, taste: tasteView, result: resultView, pass: passView, stats: statsView, exp: expView };
+  const fn = views[name] || push;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  if(!views[name] && name!==''){ const lo=$('#s-place'); lo.classList.add('on'); lo.innerHTML=lostHtml('앗, 그런 화면은 없어','주소가 잘못된 것 같아. 홈에서 다시 시작해 보자'); return; }
+  const el = $('#s-' + (views[name] ? name : 'push'));
+  el.classList.add('on');
+  fn(el, a);
+  const body = el.querySelector('.body'); if (body) body.scrollTop = 0;
+}
+addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g){ go(g.dataset.go, g.dataset.arg); return; }
+  const t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast);
+  if (e.target.closest('[data-reload]')) location.reload();
+  const cs = e.target.closest('.adcoupon summary');   // 제휴 카드: 쿠폰 열기 = 누름 (한 화면에 1번만 셈)
+  if (cs && !cs.parentElement.open){ const id = cs.closest('[data-ad]').dataset.ad; if(!SEEN.has('c:'+id)){ SEEN.add('c:'+id); stat('click', id); } }
+  const cp = e.target.closest('[data-copy]');
+  if (cp){ const code = cp.dataset.copy; if(navigator.clipboard) navigator.clipboard.writeText(code).catch(()=>{}); stat('coupon', cp.dataset.adid); toast('쿠폰 코드 '+code+' 복사했어 (가상의 예시야)'); }
+});
+document.addEventListener('keydown', e => {   // 버튼 모양 칸(role=button)을 키보드(Enter·Space)로도 누를 수 있게
+  if (e.key!=='Enter' && e.key!==' ') return;
+  const t = e.target; if (t.matches && t.matches('[role=button]:not(button)')){ e.preventDefault(); t.dispatchEvent(new MouseEvent('click',{bubbles:true})); }
+});
+
+/* ───── 알림 ───── */
+function push(el){
+  el.innerHTML = `<div class="lockscr">
+    <p class="clock">07:30</p><p class="date">여행 둘째 날 · 비 오는 아침</p>${wxStrip()}
+    <button class="pushcard" data-go="home">${mongi('rain')}<div><b>비 시작! 숙소에서 가까운 곳 3개 골라 놨어</b><span>눌러서 일정에 한 번에 담아 봐 <svg class="dropi" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 3 Q20 13 20 18 A8 8 0 0 1 4 18 Q4 13 12 3 Z" fill="#CFE6FF" stroke="#1C2226" stroke-width="2.6" stroke-linejoin="round"/><circle cx="9.5" cy="18" r="1.6" fill="#1C2226"/><circle cx="14.5" cy="18" r="1.6" fill="#1C2226"/><path d="M10 21 Q12 23 14 21" fill="none" stroke="#1C2226" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.5" cy="21" r="1.5" fill="#FFB5C8"/><circle cx="16.5" cy="21" r="1.5" fill="#FFB5C8"/></svg></span>
+      <div class="mini">${recommend().slice(0,3).map(o=>`<i>${esc(o.name)}</i>`).join('')}</div></div></button>
+    <p class="hint">알림을 눌러 봐 (하루 1회만 와)</p>
+  </div>`;
+}
+
+/* ───── 여행을 움직이는 6가지 욕구 (docs/욕구설계.md) ─────
+   여행은 이동이 아니라 욕구를 채우는 과정. 오늘 채우고 싶은 마음을 먼저 묻고, 체험·오름을 그 마음에 맞춰 골라 */
+const NEEDS = [
+  { k:'휴식',     i:'😌', say:'아무것도 안 하고 싶어' },
+  { k:'재미',     i:'🎉', say:'새롭고 웃긴 경험을 하고 싶어' },
+  { k:'관계',     i:'🤝', say:'누군가와 함께 기억을 만들고 싶어' },
+  { k:'도전',     i:'🧗', say:'조금 힘들어도 해냈다는 느낌' },
+  { k:'자기성장', i:'📖', say:'나를 정리하고 다시 시작하고 싶어' },
+  { k:'공유',     i:'📸', say:'사진과 이야기로 남기고 싶어' }
+];
+const NEED_ICON = Object.fromEntries(NEEDS.map(n=>[n.k,n.i]));
+const josa = w => { const c = String(w).charCodeAt(String(w).length-1) - 0xAC00; return c>=0 && c<11172 && c%28 ? '을' : '를'; };
+/* 체험: 핵심 욕구가 맞으면 +3, 함께 채우는 욕구면 +2, 동행이 맞으면 +1 */
+function recommendExps(need, who, n=3){
+  const w = WHO_TAG[who];
+  return EXPS.map(x=>({ x, s:((x.욕구||[])[0]===need ? 3 : (x.욕구||[]).includes(need) ? 2 : 0) + (w && (x.누구와||[]).includes(w) ? 1 : 0) }))
+    .filter(r=>r.s>=2).sort((p,q)=>q.s-p.s).slice(0,n).map(r=>r.x);
+}
+
+/* ───── 취향 입력 (질문 6개, 한 화면에 하나) ───── */
+const RAINING = a => a.weather==='비 오는 날';
+const TASTE_Q = [
+  { k:'need', q:'오늘 여행에서 뭘 채우고 싶어요?', say:'오늘은 어떤 마음이야?', opts:NEEDS.map(n=>[n.i, n.k, n.say]) },
+  { k:'weather', q:'지금 날씨는 어때요?', say:'지금 밖은 어때?', opts:[['☔','비 오는 날','지금 비가 오고 있어'],['🌤️','비 그친 뒤','비가 그쳤거나 곧 그쳐']] },
+  { k:'who',  q:'누구와 가나요?', say:'누구랑 가는지 알려 줘!', opts:[['👶','아이와 가족'],['💑','연인·부부'],['🧑‍🤝‍🧑','친구'],['🚶','혼자']] },
+  { k:'walk', q:'오늘 컨디션은 어때요?', say:'오늘 몸은 어때?', opts:[['😴','좀 피곤해요'],['🙂','보통이에요'],['💪','가뿐해요']] },
+  { k:'time', q:'시간은 얼마나 있나요?', say:'오늘 시간은 얼마나 돼?', opts:[['⏱️','2~3시간'],['🌤️','반나절'],['🗓️','하루 종일']] },
+  { k:'view', q:'어떤 풍경을 보고 싶나요?', say:'보고 싶은 풍경을 골라 봐!', opts:[['🌊','바다 전망'],['🌾','억새'],['🌲','숲길'],['🌇','노을·일출']] }
+];
+const taste = { step:0, ans:{} };
+function tasteView(el){
+  const i = taste.step, Q = TASTE_Q[i], last = i===TASTE_Q.length-1, cur = taste.ans[Q.k];
+  el.innerHTML = `${bar('취향 알려 주기')}
+  <div class="body">
+    <div class="tprog" role="progressbar" aria-valuemin="1" aria-valuemax="${TASTE_Q.length}" aria-valuenow="${i+1}"><b>${i+1}/${TASTE_Q.length}</b><span><i style="width:${(i+1)*100/TASTE_Q.length}%"></i></span></div>
+    ${say(Q.say)}
+    <h3 class="tq">${Q.q}</h3>
+    <div class="topts">${Q.opts.map(o=>`<button class="topt${cur===o[1]?' on':''}" data-opt="${esc(o[1])}"><i>${o[0]}</i>${o[1]}${o[2]?`<small>“${esc(o[2])}”</small>`:''}</button>`).join('')}</div>
+  </div>
+  <div class="foot tfoot">
+    ${i>0?`<button class="btn sm ghost" id="tprev">‹ 이전</button>`:`<button class="btn sm ghost" data-go="home">홈으로</button>`}
+    <button class="btn main" id="tnext" ${cur?'':'disabled'}>${last?'추천 받기':'다음 ›'}</button>
+  </div>`;
+  el.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{ taste.ans[Q.k]=b.dataset.opt; tasteView(el); });
+  const pv=$('#tprev',el); if(pv) pv.onclick=()=>{ taste.step--; tasteView(el); };
+  $('#tnext',el).onclick=()=>{
+    if(!taste.ans[Q.k]) return;
+    if(!last){ taste.step++; tasteView(el); return; }
+    go('result');
+  };
+}
+
+/* ───── 규칙 추천: 취향 답 → oreums.json에서 3곳 (점수표는 docs/추천규칙.md) ───── */
+let OREUMS = [];
+const WHO_TAG = { '아이와 가족':'가족', '연인·부부':'커플', '친구':'친구', '혼자':'혼자' };
+const WHO_SAY = { '아이와 가족':'아이와 가족이', '연인·부부':'둘이서', '친구':'친구랑', '혼자':'혼자서' };
+const COND_SCORE = { '좀 피곤해요':{쉬움:3,보통:0,어려움:0}, '보통이에요':{쉬움:2,보통:3,어려움:0}, '가뿐해요':{쉬움:1,보통:2,어려움:3} };
+const COND_SAY = { '좀 피곤해요':'피곤한 날에도 오르기 쉬워', '보통이에요':'무리 없는 난이도야', '가뿐해요':'가뿐한 날 도전하기 좋아' };
+const TIME_MAX = { '2~3시간':60, '반나절':120, '하루 종일':9999 };
+const TIME_SAY = { '2~3시간':'2~3시간 안에 다녀올 수 있어', '반나절':'반나절이면 충분해', '하루 종일':'하루 여유가 있으니 천천히 걸어도 돼' };
+const VIEW_TEST = {
+  '바다 전망': t => /바다|우도|해안|섬/.test(t),
+  '억새':      t => /억새/.test(t),
+  '숲길':      t => /숲|삼나무|그늘/.test(t),
+  '노을·일출': t => /노을|일몰|낙조|일출/.test(t.replace('성산일출봉','').replace('일출봉',''))
+};
+/* 동행마다 먼저 말할 것 · 작은 미션 · 꿀팁 (system-prompt.md 규칙 15·16과 같은 기준, oreums.json의 태그·메모로만 만들어요) */
+const tagOf = (o, re) => (o.분위기||[]).find(t=>re.test(t));
+const sunOf = o => tagOf(o, /노을|일몰|일출|낙조/);
+const iga = w => { const c = String(w).charCodeAt(String(w).length-1) - 0xAC00; return c>=0 && c<11172 && c%28 ? '이' : '가'; };
+const dongOf = o => (String(o.위치||'').match(/[^\s()]+(?:읍|면|동|리)(?=[\s)]|$)/g)||[]).pop() || '';
+function whoFirst(o, a){
+  const w = WHO_TAG[a.who], paved = /포장/.test((o.비오는날_메모||'')+(o.한줄소개||''));
+  const lvlOk = o.난이도==='쉬움' && !(o.확인필요||[]).some(s=>/난이도/.test(s));
+  if(w==='가족') return lvlOk ? `${paved?'길이 포장돼 있고 난이도도':'난이도가'} 쉬워서 아이랑 같이 오르기 좋아` : '아이와 가족이 가기 좋아, 힘들면 쉬어 가며 올라';
+  if(w==='커플'){ const t = sunOf(o) || tagOf(o, /바다 전망/); return t ? `둘이 ${t} 보며 사진 남기기 좋아` : '둘이 조용히 걸으며 이야기하기 좋아'; }
+  if(w==='친구') return '친구랑 수다 떨며 같이 오르기 좋아';
+  return '혼자 조용히 걷기 좋아';
+}
+function missionFor(o, a){
+  const w = WHO_TAG[a.who], sun = sunOf(o), sea = tagOf(o, /바다 전망|섬|우도/), forest = tagOf(o, /숲|삼나무/);
+  const lake = tagOf(o, /화구호/), crater = tagOf(o, /분화구/), plane = tagOf(o, /비행기/), reed = tagOf(o, /억새/);
+  if(w==='가족'){
+    if(lake) return "오르기 전에 '분화구에 물 있다 / 없다' 다 같이 걸고 위에서 정답 확인! 맞힌 사람이 가족사진 자리 고르기";
+    if(crater) return "오르기 전에 '분화구 안에 뭐가 보일까?' 하나씩 맞혀 보고, 위에서 정답 확인하기";
+    if(plane) return '정상에서 비행기 몇 대 지나가는지 같이 세고, 제일 많이 센 사람이 사진 자리 고르기';
+    if(sea) return '정상에서 바다 위 배나 섬을 제일 먼저 찾은 사람이 가족사진 자리 고르기';
+    if(forest) return '숲길에서 제일 큰 나무를 찾아 그 앞에서 가족사진 한 장';
+    return '정상에서 가족사진 한 장 찍고, 오늘 제일 좋았던 것 한 마디씩 말하기';
+  }
+  if(w==='커플'){
+    if(sun) return `${sun}${iga(sun)} 제일 예쁜 순간 서로 한 장씩 찍어 주고, 더 잘 나온 사진에 '오늘의 제목' 붙이기`;
+    if(sea) return '바다를 배경으로 둘이 한 장 찍고, 다음에 와서 같은 자리에서 또 찍기로 약속하기';
+    if(crater) return '분화구를 내려다보며 둘만 아는 사진 자리 하나 찾아 찍기';
+    return '걷는 동안 서로 한 장씩 찍어 주고, 마음에 드는 사진으로 오늘 배경화면 바꾸기';
+  }
+  if(w==='친구'){
+    if(sea) return "정상에서 '저기 보이는 거 뭐게?' 퀴즈 내기, 진 사람이 단체 사진 찍어 주기";
+    if(crater) return '분화구가 한 화면에 다 들어오게 단체 사진 찍기, 성공할 때까지!';
+    if(reed) return '억새 앞에서 단체 사진, 제일 웃긴 컷으로 단톡방 사진 바꾸기 (길 밖으로는 안 들어가기)';
+    return '정상에서 단체 사진 성공할 때까지! 제일 웃긴 컷으로 단톡방 사진 바꾸기';
+  }
+  return sun ? `${sun} 보며 오늘 하루를 한 줄로 메모하기` : '정상에서 3분 동안 휴대폰 내려놓고 들리는 소리 세어 보고, 한 줄 메모 남기기';
+}
+function whoTip(o, a){
+  const w = WHO_TAG[a.who], sun = sunOf(o), memo = o.비오는날_메모||'';
+  if(w==='가족') return (/미끄|통제|급경사|위험/.test(memo) ? memo.split('.')[0]+'. ' : '') + '아이 손 꼭 잡고, 쉴 곳은 가기 전에 확인해';
+  if(w==='커플' && sun) return `해 지면 금방 어두워지니까 ${sun} 보고 바로 내려오자`;
+  if(w==='친구') return `근처 식당은 지도 앱에서 '${dongOf(o)||o.이름} 맛집'으로 찾아봐`;
+  if(w==='혼자') return '해 지기 전에 내려오고, 어디 가는지 누군가에게 알려 둬';
+  return memo || '비 그친 뒤 흙길·계단은 미끄러울 수 있어';
+}
+function scoreOreum(o, a){
+  let pts = 0; const why = [];
+  let who = null;
+  if((o.어울리는_동행||[]).includes(WHO_TAG[a.who])){ pts += 3; who = whoFirst(o, a); why.push(who); }
+  const tags = (o.분위기||[]), vt = VIEW_TEST[a.view];
+  const hit = vt && tags.find(vt);
+  if(hit){ pts += 3; why.push(`${hit} 풍경이 좋아`); }
+  const c = (COND_SCORE[a.walk]||{})[o.난이도] || 0;
+  if(c){ pts += c; if(c>=2) why.push(COND_SAY[a.walk]); }
+  if(a.walk==='좀 피곤해요' && o.난이도==='어려움') pts -= 2;   // 피곤한 날 어려운 오름은 감점
+  if(hi(o.왕복_분) + (o.추가_이동_분||0) <= TIME_MAX[a.time]){ pts += 2; why.push(TIME_SAY[a.time]); }
+  const nd = needScore(o, a);   // 오늘 채우고 싶은 마음(6가지 욕구)
+  if(nd.pts){ pts += nd.pts; why.unshift(nd.why); }
+  const f = fbAdjust(o, a);   // 여행자 의견(👍/👎)으로 더하거나 빼는 점수
+  pts += f.pts; if(f.why) why.unshift(f.why);
+  return { o, pts, why, fb:f.pts, who };
+}
+/* 카드에 보일 이유 두 개: 동행 이야기를 먼저 (규칙 15) */
+const whyTwo = r => [r.who, ...r.why.filter(x=>x!==r.who)].filter(Boolean).slice(0,2);
+/* 오름과 욕구: oreums.json의 난이도·분위기·어울리는 동행에서 규칙으로 판단 (최대 3점, 표는 docs/욕구설계.md) */
+const NEED_OREUM = {
+  휴식:     (o,t) => [(o.난이도==='쉬움'?2:0) + (/숲길|그늘|산책|완만/.test(t)?1:0), '천천히 걸으며 쉬어 가기 좋아'],
+  재미:     (o,t) => [/분화구|화구호|비행기|섬 속의 섬|용암동굴|등대|목장/.test(t)?2:0, '색다른 볼거리가 있어'],
+  관계:     (o,t,a) => [a.who!=='혼자' && (o.어울리는_동행||[]).includes(WHO_TAG[a.who]) ? 2 : 0, '함께 걸으며 이야기 나누기 좋아'],
+  도전:     (o)   => [o.난이도==='어려움'?3 : o.난이도==='보통'?2 : 0, '정상에 서면 해냈다는 느낌이 남아'],
+  자기성장: (o,t) => [((o.어울리는_동행||[]).includes('혼자')?1:0) + (/숲길|세계자연유산|한라산 조망/.test(t)?1:0), '조용히 걸으며 생각 정리하기 좋아'],
+  공유:     (o,t) => [/일출|노을|일몰|바다 전망|조망/.test(t)?2:0, '사진으로 남기기 좋아']
+};
+function needScore(o, a){
+  const f = NEED_OREUM[a.need]; if(!f) return { pts:0, why:null };
+  const [p, why] = f(o, (o.분위기||[]).join(' '), a);
+  return { pts:Math.min(3,p), why: p ? `${NEED_ICON[a.need]} ${why}` : null };
+}
+/* 비 오는 날이면 oreums.json의 비오는날_가능이 '가능'인 오름만 (system-prompt.md 규칙 6과 같은 기준) */
+const eligibleOreums = a => RAINING(a) ? OREUMS.filter(o=>o.비오는날_가능==='가능') : OREUMS;
+function recommendOreums(a, skip){
+  return eligibleOreums(a).filter(o=>!skip || !skip.has(o.이름)).map(o=>scoreOreum(o,a))
+    .sort((x,y)=> (y.pts-x.pts) || ((OREUM_HOME[x.o.이름]||60)-(OREUM_HOME[y.o.이름]||60)))
+    .slice(0,3);
+}
+
+/* ───── 여행자 의견(👍/👎)으로 추천이 저절로 바뀌게 (설정은 config.js의 FEEDBACK_CONFIG, 설명은 docs/추천규칙.md) ─────
+   local : 내 의견만 이 기기에 저장해서 내 다음 추천에 반영해요. 밖으로 보내지 않아요.
+   server: 모든 사람의 의견을 이름 없이 서버에 모아, 충분히 쌓인 것만 모두의 추천에 반영해요. */
+const fbConf = () => Object.assign({ mode:'off', endpoint:'', minVotes:3, maxShift:2 }, window.FEEDBACK_CONFIG||{});
+const FB_KEY = 'nalguji-feedback';
+const FB_WHY = { hard:'힘들어 보여', far:'너무 멀어', view:'풍경이 별로야', wrong:'정보가 틀린 것 같아' };
+const LV = { 쉬움:1, 보통:2, 어려움:3 };
+const tripMin = o => hi(o.왕복_분) + (o.추가_이동_분||0);
+let CROWD = {};          // server 모드: 모두의 의견 { 오름: { up, down, why:{hard,…}, by:{가족:{up,down}} } }
+let FB_DIRTY = false;    // 목록을 만든 뒤에 의견이 바뀌었나
+const myVotes = () => lsGet(FB_KEY, {});   // { 오름: { v:'up'|'down', why, who, t } }
+const myVote = name => myVotes()[name] || null;
+function setVote(name, v, why){
+  const all = myVotes(), old = all[name] || null;
+  if(v) all[name] = { v, why:why||null, who:WHO_TAG[taste.ans.who]||'', t:Date.now() }; else delete all[name];
+  lsSet(FB_KEY, all); FB_DIRTY = true;
+  if(fbConf().mode==='server') sendVote(name, all[name]||null, old);
+}
+/* 이 오름에 더하거나 뺄 점수 (사실은 바꾸지 않고 순서만 바꿔요) */
+function fbAdjust(o, a){
+  const c = fbConf(); if(c.mode==='off') return { pts:0, why:null };
+  let pts = 0, why = null;
+  const mine = myVotes(), me = mine[o.이름];
+  if(me && me.v==='down') pts -= 6;                                          // 내가 👎 한 곳: 다른 곳이 있으면 3위 밖으로
+  if(me && me.v==='up'){ pts += 1; why = '지난번에 👍 한 곳이야'; }
+  const downs = Object.entries(mine).filter(([n,x])=>x.v==='down' && n!==o.이름).map(([n,x])=>({ x, q:OREUMS.find(q=>q.이름===n) })).filter(d=>d.q);
+  const hard = downs.filter(d=>d.x.why==='hard').map(d=>LV[d.q.난이도]||2);
+  if(hard.length && (LV[o.난이도]||2) >= Math.min(...hard)) pts -= 2;        // "힘들어 보여" → 그만큼 어려운 곳은 덜 추천
+  const far = downs.filter(d=>d.x.why==='far').map(d=>tripMin(d.q));
+  if(far.length && tripMin(o) >= Math.min(...far)) pts -= 1;               // "너무 멀어" → 그만큼 오래 걸리는 곳은 덜 추천
+  const cr = c.mode==='server' && CROWD[o.이름];
+  if(cr){
+    const ctx = cr.by && cr.by[WHO_TAG[a.who]], n = x => (x ? (x.up||0)+(x.down||0) : 0);
+    const use = n(ctx) >= c.minVotes ? ctx : cr, k = n(use);
+    if(k >= c.minVotes){                                                     // 몇 명 의견에 흔들리지 않게: 충분히 모여야 반영, 크기도 제한
+      const s = Math.round(c.maxShift * ((use.up||0)-(use.down||0)) / k);
+      pts += s; if(s>0 && !why) why = `${use===ctx?a.who+' 여행자':'여행자'} ${use.up}명이 👍 했어`;
+    }
+  }
+  return { pts, why };
+}
+/* "정보가 틀린 것 같아"가 모인 오름 → 확인필요에 자동으로 더해요 */
+function fbWrongNote(name){
+  const c = fbConf(); if(c.mode==='off') return null;
+  const cr = c.mode==='server' && CROWD[name], w = cr && cr.why ? (cr.why.wrong||0) : 0;
+  if(w >= c.minVotes) return `여행자 ${w}명이 정보가 틀린 것 같다고 알려 줌`;
+  const me = myVote(name); return me && me.why==='wrong' ? '내가 정보가 틀린 것 같다고 표시함' : null;
+}
+/* AI에게 함께 보낼 의견 요약 (이름·기기 정보 없이 오름 이름과 이유만) */
+function fbForAi(){
+  const c = fbConf(); if(c.mode==='off') return null;
+  const mine = Object.entries(myVotes()), avoid = new Set();
+  mine.forEach(([,x])=>{ if(x.v==='down' && x.why==='hard') avoid.add('힘든 코스'); if(x.v==='down' && x.why==='far') avoid.add('오래 걸리는 곳'); });
+  const crowd = c.mode==='server' ? Object.entries(CROWD).filter(([,x])=>(x.up||0)+(x.down||0) >= c.minVotes)
+    .map(([n,x])=>({ 이름:n, 좋아요:x.up||0, 싫어요:x.down||0 })) : [];
+  const out = { 이_사람이_싫어한_오름: mine.filter(([,x])=>x.v==='down').map(([n])=>n), 이_사람이_좋아한_오름: mine.filter(([,x])=>x.v==='up').map(([n])=>n),
+    피하고_싶은_것: [...avoid], 다른_여행자_평가: crowd };
+  return (out.이_사람이_싫어한_오름.length || out.이_사람이_좋아한_오름.length || crowd.length) ? out : null;
+}
+/* AI가 내가 👎 한 곳을 골라 오면 앱이 비슷한 다른 곳으로 바꿔요 */
+function swapDisliked(items, a){
+  const mine = myVotes(), used = new Set(items.map(r=>r.o.이름));
+  const spare = eligibleOreums(a).map(o=>scoreOreum(o,a)).sort((x,y)=>y.pts-x.pts).filter(r=>!used.has(r.o.이름) && !(mine[r.o.이름] && mine[r.o.이름].v==='down'));
+  return items.map(r=>{
+    if(!(mine[r.o.이름] && mine[r.o.이름].v==='down') || !spare.length) return r;
+    const s = spare.shift();
+    return { o:s.o, why:s.why.slice(0,2).join(', ') || '숙소에서 가까워', course:'(앱이 바꿈) 전에 👎 한 곳이 나와서 점수가 높은 다른 곳으로 바꿨어. '+(s.o.한줄소개||''), swapped:true };
+  });
+}
+async function loadCrowd(){
+  const c = fbConf(); if(c.mode!=='server' || !c.endpoint) return;
+  try{ const r = await fetch(c.endpoint, { cache:'no-store' }); if(r.ok) CROWD = (await r.json()) || {}; }catch(e){}
+}
+function sendVote(name, now, old){
+  const c = fbConf(); if(!c.endpoint) return;
+  const pick = x => x ? { v:x.v, why:x.why, who:x.who } : null;
+  fetch(c.endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ 오름:name, 새의견:pick(now), 지난의견:pick(old) }) })
+    .then(r=>r.ok ? r.json() : null).then(j=>{ if(j) CROWD = j; }).catch(()=>{});
+}
+function fbRow(o){
+  const c = fbConf(); if(c.mode==='off') return '';
+  const m = myVote(o.이름), up = m && m.v==='up', dn = m && m.v==='down';
+  return `<div class="fb" data-fb="${esc(o.이름)}">
+      <span>이 추천 어때?</span>
+      <button class="fbb${up?' on':''}" data-fbv="up" aria-pressed="${!!up}">👍 좋아요</button>
+      <button class="fbb${dn?' on':''}" data-fbv="down" aria-pressed="${!!dn}">👎 별로예요</button>
+      ${dn?`<div class="fbwhy" role="group" aria-label="별로인 이유">${Object.entries(FB_WHY).map(([k,t])=>`<button class="chip${m.why===k?' on':''}" data-fbw="${k}" aria-pressed="${m.why===k}">${t}</button>`).join('')}</div>`:''}
+      ${m?`<p class="tiny">${up?'고마워! 다음에도 이런 곳을 앞에 둘게':'알겠어, 다음 추천에서는 빼고 고를게'}${dn&&!m.why?' · 이유를 고르면 더 잘 맞춰 볼게':''}</p>`:''}
+    </div>`;
+}
+/* ───── AI 추천 (연결 설정은 config.js, 고정 지시는 prompts/system-prompt.md) ───── */
+const aiConf = () => window.AI_CONFIG || { mode:'off' };
+const aiOn = () => { const c = aiConf(); return c.mode==='mock' || (c.mode==='proxy' && !!c.endpoint); };
+const AI_STATE = { key:'', status:'idle', items:null, msg:'' };
+/* AI에게 보낼 요청: 취향 + 오름 데이터(추천에 필요한 항목만) */
+function buildAiRequest(a){
+  const req = { 취향:{ 마음:a.need, 날씨:a.weather, 동행:a.who, 컨디션:a.walk, 시간:a.time, 풍경:a.view },
+    오름: OREUMS.map(o=>({ 이름:o.이름, 지역:o.지역, 위치:o.위치, 난이도:o.난이도, 왕복_분:o.왕복_분, 추가_이동_분:o.추가_이동_분||0,
+      어울리는_동행:o.어울리는_동행, 분위기:o.분위기, 한줄소개:o.한줄소개, 얽힌이야기:o.얽힌이야기||'', 비오는날_가능:o.비오는날_가능,
+      비오는날_메모:o.비오는날_메모||'', 추천계절:o.추천계절||'',
+      확인필요:(o.확인필요||[]).concat(fbWrongNote(o.이름)||[]),
+      근처_장소:nearPlaces(o.이름).map(p=>({ 이름:p.name, 종류:p.kind })) })) };
+  const fb = fbForAi(); if(fb) req.여행자_의견 = fb;   // 좋아요·싫어요 요약 (system-prompt.md 규칙 12)
+  return req;
+}
+/* 오름과 같은 지역의 '비 오는 날 갈 곳' (코스의 '근처 들를 곳' 후보, system-prompt.md 답의 형식) */
+const nearPlaces = name => ITEMS.filter(x=>x.group==='rain' && regionOf(x.name)===regionOf(name)).slice(0,3);
+/* 받을 답의 형식: { 추천:[{이름, 제목, 이유, 꿀팁, 코스} x3], 안내 } — 맞지 않으면 버리고 규칙 추천으로 대신해요.
+   제목·꿀팁은 없어도 받아 줘요(예전 형식 답도 화면이 비지 않게) */
+function parseAiAnswer(raw, a={}){
+  let v = raw;
+  if(v && typeof v==='object' && typeof v.text==='string') v = v.text;       // { text:"..." } 모양도 받아 줘
+  if(typeof v==='string'){ const m = v.match(/\{[\s\S]*\}/); if(!m) throw new Error('JSON이 없어'); v = JSON.parse(m[0]); }
+  const arr = v && v.추천, rain = RAINING(a);
+  // 비 오는 날엔 '가능' 오름이 모자라면 1~2곳만 와도 받아 줘 (system-prompt.md 규칙 6)
+  if(!Array.isArray(arr) || (rain ? (arr.length<1 || arr.length>3) : arr.length!==3)) throw new Error(rain && Array.isArray(arr) && !arr.length ? '비 오는 동안 오를 수 있는 오름이 없대' : '추천이 3개가 아니야');
+  const seen = new Set();
+  const items = arr.map(x=>{
+    const o = OREUMS.find(q=>q.이름===x.이름);
+    if(!o) throw new Error('목록에 없는 오름: '+x.이름);
+    if(rain && o.비오는날_가능!=='가능') throw new Error('비 오는 날 못 가는 오름: '+x.이름);
+    if(seen.has(o.이름)) throw new Error('같은 오름이 겹쳐: '+x.이름); seen.add(o.이름);
+    if(typeof x.이유!=='string' || !x.이유.trim() || typeof x.코스!=='string' || !x.코스.trim()) throw new Error('이유·코스가 비어 있어');
+    const s = v => typeof v==='string' ? v.trim() : '';
+    return { o, title:s(x.제목), why:x.이유.trim(), mission:s(x.미션).replace(/^🎯\s*/,''), tip:s(x.꿀팁), course:x.코스.trim() };
+  });
+  items.note = typeof v.안내==='string' ? v.안내.trim() : '';
+  return items;
+}
+async function askAi(a){ const raw = await askAiRaw(a), out = swapDisliked(raw, a); out.note = raw.note||''; return out; }   // 앱이 마지막으로 한 번 더: 👎 한 곳은 빼기
+async function askAiRaw(a){
+  const c = aiConf();
+  if(c.mode==='mock'){   // 연습용: 외부 전송 없음. 규칙 추천을 AI 답 형식으로 포장
+    const rec = recommendOreums(a);
+    const dong = o => (String(o.위치||'').match(/[^\s()]+(?:읍|면|동|리)(?=[\s)]|$)/g)||[]).pop() || o.이름+' 입구';
+    const ro = w => { const c = String(w).charCodeAt(String(w).length-1) - 0xAC00; return c>=0 && c<11172 && c%28 && c%28!==8 ? '으로' : '로'; };
+    if(!rec.length) throw new Error('비 오는 동안 오를 수 있는 오름이 없어');
+    return parseAiAnswer({ 추천: rec.map(r=>{ const o=r.o, near=nearPlaces(o.이름)[0], w=WHO_TAG[a.who], [w1,w2]=whyTwo(r);
+      const focus = (w==='가족' ? tagOf(o,/분화구|숲|바다 전망/) : w==='커플' ? (sunOf(o)||tagOf(o,/바다 전망/)) : null) || (o.분위기||[])[0] || '오름';
+      return { 이름:o.이름,
+        제목:'(연습용) '+focus+' 보러 가는 길',
+        이유:(w1||'숙소에서 가까워')+'. '+(w2||'비 그친 뒤 걷기 좋아')+'!',
+        미션:'🎯 '+missionFor(o, a),
+        꿀팁:whoTip(o, a),
+        코스:`숙소에서 ${o.지역}쪽 ${dong(o)}${ro(dong(o))} 출발 → ${o.이름} ${(o.확인필요||[]).some(s=>/왕복/.test(s)) ? '천천히 걷기' : '왕복 대략 '+o.왕복_분+'분'} → ${near ? '근처 '+near.name+(w==='커플'&&sunOf(o) ? '도 노을 전에 먼저 들러 봐' : ' 들르기') : '근처 들를 곳은 앱 지도에서 골라 봐'}` }; }) }, a);
+  }
+  const sys = await fetch(c.systemPromptUrl).then(r=>{ if(!r.ok) throw new Error('고정 지시 파일을 못 읽었어'); return r.text(); });
+  const ctrl = new AbortController(), timer = setTimeout(()=>ctrl.abort(), c.timeoutMs||15000);
+  try{
+    const res = await fetch(c.endpoint, { method:'POST', headers:Object.assign({'Content-Type':'application/json'}, c.headers||{}),
+      body:JSON.stringify({ system:sys, input:buildAiRequest(a) }), signal:ctrl.signal });
+    if(!res.ok) throw new Error('서버 응답 '+res.status);
+    const ct = res.headers.get('content-type')||'';
+    return parseAiAnswer(ct.includes('json') ? await res.json() : await res.text(), a);
+  } finally { clearTimeout(timer); }
+}
+/* 추천 카드 그림: Gemini로 만든 느낌 그림 → (없으면) 위키미디어 사진 → (없으면) 기본 그림. 그림은 실제 모습과 달라요 */
+const ILLUS = { '성산일출봉':'images/oreums/seongsan-ilchulbong.jpg', '새별오름':'images/oreums/saebyeol-oreum.jpg', '다랑쉬오름':'images/oreums/darangswi-oreum.jpg', '용눈이오름':'images/oreums/yongnuni-oreum.jpg' };
+const GEN_SVG = `<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="100" fill="#DFF2EE"/><ellipse cx="42" cy="22" rx="20" ry="9" fill="#fff" stroke="#3b4a50" stroke-width="2"/><ellipse cx="118" cy="30" rx="16" ry="7" fill="#fff" stroke="#3b4a50" stroke-width="2"/><path d="M-5 100V70Q30 38 70 62T165 58V100Z" fill="#BFE3C0" stroke="#3b4a50" stroke-width="2.5"/><path d="M40 100V78Q80 44 130 74V100Z" fill="#A5D6A7" stroke="#3b4a50" stroke-width="2.5"/></svg>`;
+function illuBox(o){
+  const f = ILLUS[o.이름];
+  if(f) return `<div class="ph illu"><img src="${f}" alt="${esc(o.이름)} 느낌 그림" loading="lazy" decoding="async"><span class="feel">느낌 그림</span></div>`;
+  if(PHOTOS[o.이름]) return photoBox(PHOTOS[o.이름], '⛰️', o.이름);
+  return `<div class="ph illu gen" role="img" aria-label="${esc(o.이름)} 기본 그림">${GEN_SVG}<span class="feel">그림 준비 중</span></div>`;
+}
+function recCard(i, o, meta, why, course, title, tip, mission){
+  const lv = LV[o.난이도]||2, extra = String(meta).split(' · ').slice(3).join(' · ');
+  return `<div class="card rec">
+      ${illuBox(o)}
+      <h3>${i+1}. ${esc(o.이름)}</h3>
+      ${title?`<p class="ttl">${esc(title)}</p>`:''}
+      <div class="chips"><span>⏱ 왕복 ${esc(o.왕복_분)}분</span><span class="lv${lv}">🧗 난이도 ${esc(o.난이도)}</span><span>📍 ${esc(o.지역)}쪽</span></div>
+      ${extra?`<p class="tiny">${esc(extra)}</p>`:''}
+      <p class="why">💬 ${esc(why)}</p>
+      ${mission?`<p class="mission">🎯 미션 · ${esc(mission)}</p>`:''}
+      ${tip?`<p class="tip">🍯 꿀팁 · ${esc(tip)}</p>`:''}
+      ${course?`<p class="course">🧭 ${esc(course)}</p>`:''}
+      <p class="one">${esc(o.한줄소개||'')}</p>
+      ${fbWrongNote(o.이름)?`<p class="tiny">⚠️ 확인 필요: ${esc(fbWrongNote(o.이름))}</p>`:''}
+      <button class="btn sm mint" data-go="place" data-arg="${esc(o.이름)}" style="margin-top:8px">자세히 보기</button>
+      ${fbRow(o)}
+    </div>`;
+}
+const REC_STATE = { key:'', names:null, skip:new Set(), shift:0, loadKey:null, wrapped:false };   // 보고 있는 동안 목록이 갑자기 바뀌지 않게 붙잡아 둬요
+const CLOUD_SVG = (cls='') => `<svg viewBox="0 0 170 130" aria-hidden="true"><g class="cl"><path d="M45 78a24 24 0 0 1 4-47 32 32 0 0 1 60-4 28 28 0 0 1 14 53z" fill="#fff" stroke="#1C2226" stroke-width="4" stroke-linejoin="round"/><circle cx="72" cy="55" r="3.5" fill="#1C2226"/><circle cx="98" cy="55" r="3.5" fill="#1C2226"/><path d="M80 64q5 5 10 0" fill="none" stroke="#1C2226" stroke-width="3" stroke-linecap="round"/></g>${cls==='rain'?'<line class="drop" x1="62" y1="92" x2="58" y2="104"/><line class="drop d2" x1="85" y1="94" x2="81" y2="106"/><line class="drop d3" x1="108" y1="92" x2="104" y2="104"/>':''}</svg>`;
+function copyText(txt, okMsg){
+  const done = () => toast(okMsg), fb = () => { const t = document.createElement('textarea'); t.value = txt; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); let ok = false; try{ ok = document.execCommand('copy'); }catch(e){} t.remove(); ok ? done() : toast('복사가 안 됐어. 글을 직접 길게 눌러 복사해 줘'); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fb); else fb();
+}
+/* 친구에게 보낼 글: 지금 화면에 보이는 추천 그대로 (한국어로 복사) */
+function resultText(c){   // c: { need, rain, xs, places, items }
+  const link = /^https?:/.test(location.protocol) ? '\n' + location.origin + location.pathname : '';
+  const parts = [`☔ 날궂이 제주가 골라 준 오늘의 추천 (마음: ${c.need})`];
+  if(c.xs.length || c.places.length){
+    const rows = [...c.xs.map(x=>`• 🏠 ${x.이름} (실내 체험 · 대략 ${x.대략_분}분)`), ...c.places.map(o=>`• ${KIND_ICON[o.kind]||'🌧️'} ${o.name} (${o.kind} · 숙소에서 약 ${o.home}분)`)];
+    parts.push(`${c.rain?'☔ 지금 비 와서 더 좋은 곳':'☔ 비 올 때'}\n${rows.join('\n')}`);
+  }
+  if(c.items.length){
+    const lines = c.items.map((r,i)=>`${i+1}. ${r.o.이름}\n   ⏱ 왕복 ${r.o.왕복_분}분 · 🧗 난이도 ${r.o.난이도} · 📍 ${r.o.지역}쪽\n   💬 ${r.why}${r.o.한줄소개?`\n   ✨ ${r.o.한줄소개}`:''}`);
+    parts.push(`⛰️ 비 그친 뒤 오름 ${c.items.length}곳\n${lines.join('\n\n')}`);
+  }
+  return `${parts.join('\n\n')}\n\n※ 시연용 앱의 추천이야. 가기 전에 날씨와 운영 여부는 꼭 확인해!${link}`;
+}
+const rotate = (arr, start, n) => arr.length <= n ? arr : Array.from({length:n}, (_,i)=>arr[(start+i)%arr.length]);
+function resultView(el){
+  const a = taste.ans;
+  if(!a.need || !a.weather || !a.who || !a.walk || !a.time || !a.view){
+    el.innerHTML = `${bar('추천 결과','home')}<div class="body">${say('먼저 취향을 알려 줘!')}<button class="btn main" data-go="taste" style="margin-top:14px" id="tgo">취향 알려 주기</button></div>`;
+    $('#tgo',el).onclick=()=>{ taste.step=0; };
+    return;
+  }
+  const key = JSON.stringify(a);
+  if(REC_STATE.loadKey!==key){   // 추천을 고르는 동안 몽이 로딩 화면 (잠깐)
+    el.innerHTML = `${bar('추천 고르는 중','taste')}
+    <div class="body loadscr" role="status" aria-live="polite">${CLOUD_SVG('rain')}
+      <p class="lt">몽이가 오늘 갈 곳을 고르는 중…</p>
+      <p class="tiny">마음·동행·컨디션·시간·풍경을 맞춰 보고 있어</p>
+      <div class="ldots"><i></i><i></i><i></i></div></div>`;
+    setTimeout(()=>{ REC_STATE.loadKey = key; if(curRoute==='result') resultView(el); }, 1300);
+    return;
+  }
+  if(AI_STATE.key!==key){ AI_STATE.key=key; AI_STATE.status='idle'; AI_STATE.items=null; AI_STATE.msg=''; }
+  if(REC_STATE.key!==key || !REC_STATE.names){
+    if(REC_STATE.key!==key){ REC_STATE.skip = new Set(); REC_STATE.shift = 0; }
+    REC_STATE.key=key; REC_STATE.wrapped=false;
+    let r = recommendOreums(a, REC_STATE.skip);
+    if(!r.length && REC_STATE.skip.size){ REC_STATE.skip = new Set(); REC_STATE.wrapped = true; r = recommendOreums(a); }   // 다 보여 줬으면 처음부터
+    REC_STATE.names = r.map(x=>x.o.이름); FB_DIRTY=false;
+  }
+  const useAi = AI_STATE.status==='ok';
+  const ruleRec = REC_STATE.names.map(n=>scoreOreum(OREUMS.find(q=>q.이름===n), a));
+  const fbTxt = r => r.fb ? ` · 의견 ${r.fb>0?'+':''}${r.fb}` : '';
+  const cards = useAi
+    ? AI_STATE.items.map((r,i)=>recCard(i, r.o, `${r.o.지역}쪽 · 난이도 ${r.o.난이도} · 왕복 ${r.o.왕복_분}분`, r.why, r.course, r.title, r.tip, r.mission))
+    : ruleRec.map((r,i)=>recCard(i, r.o, `${r.o.지역}쪽 · 난이도 ${r.o.난이도} · 왕복 ${r.o.왕복_분}분 · 맞춤 점수 ${r.pts}점${fbTxt(r)}`,
+        r.why.length ? whyTwo(r).join(', ') : '딱 맞는 조건은 없지만 숙소에서 가까운 순으로 골랐어', '', '', whoTip(r.o, a), missionFor(r.o, a)));
+  const fc = fbConf(), mv = Object.values(myVotes()), nDown = mv.filter(x=>x.v==='down').length;
+  const fbNote = fc.mode==='off' ? '' : (FB_DIRTY
+    ? `<div class="fbnote"><b>의견 고마워!</b><span>지금 고른 의견으로 3곳을 다시 골라 볼까?</span><div class="row"><button class="btn sm main" id="fbredo">의견 반영해서 다시 고르기</button></div></div>`
+    : mv.length ? `<div class="fbnote"><span>👍👎 내 의견 ${mv.length}개를 반영했어${nDown?` (👎 ${nDown}곳은 빼고 골랐어)`:''}${fc.mode==='server'?' · 다른 여행자 의견도 함께':''}</span><div class="row"><button class="btn sm ghost" id="fbclear">내 의견 지우기</button></div></div>`
+    : fc.mode==='server' ? `<p class="hint">다른 여행자들의 👍👎도 반영해서 골랐어</p>` : '');
+  const mock = aiConf().mode==='mock';
+  const member = !!passInfo(), selling = passSold(), left = Math.max(0, money().freeAiTries - aiUsed());
+  const freeNote = selling && !member ? ` · 패스 없이 ${left}번 써 볼 수 있어` : '';
+  const T = `🤖 AI 맞춤 코스${mock?' (연습용)':''}`;
+  if(aiOn() && !useAi && AI_STATE.status!=='loading' && !aiAllowed()) seenOnce('funnel:ai_lock', ()=>stat('funnel','ai_lock'));
+  const box = !aiOn()
+    ? `<div class="aibox"><b>🤖 AI 맞춤 코스</b><span>연결 안 함 · 지금은 규칙 추천을 보여 주고 있어</span><button class="btn sm" disabled>AI에게 물어보기</button></div>`
+    : AI_STATE.status==='loading'
+    ? `<div class="aibox"><b>${T}</b><span>추천을 고르는 중…</span></div>`
+    : useAi
+    ? `<div class="aibox ok"><b>${T}</b><span>AI가 고른 ${AI_STATE.items.length}곳과 걷는 순서야. 오름 목록 안에서만 골랐는지 앱이 한 번 더 확인했어${selling&&!member?'. 무료 맛보기를 썼어, 다음부터는 여행 패스로 쓸 수 있어':''}</span><button class="btn sm" id="aiback">규칙 추천 보기</button></div>`
+    : !aiAllowed()
+    ? `<div class="aibox lockai"><b>${T} 🔒</b><span>무료 맛보기를 다 썼어. 왜 맞는지, 어떤 순서로 걸을지까지 골라 주는 건 여행 패스 기능이야. 아래 규칙 추천 3곳은 그대로 무료야</span><button class="btn sm main" data-go="pass">여행 패스 알아보기</button></div>`
+    : `<div class="aibox"><b>${T}</b><span>${AI_STATE.status==='fail'?esc(AI_STATE.msg):'누르면 AI가 3곳과 걷는 순서를 골라 줘'+freeNote}</span><button class="btn sm" id="aiask">${AI_STATE.status==='fail'?'다시 물어보기':'AI에게 물어보기'}</button></div>`;
+  const rain = RAINING(a), nOre = useAi ? AI_STATE.items.length : ruleRec.length;
+  const places = rain ? rotate(recommend(), REC_STATE.shift*4, 4) : [];
+  const first = useAi ? AI_STATE.items[0].o : ruleRec.length ? ruleRec[0].o : null;
+  const nd = NEEDS.find(n=>n.k===a.need), xs = rotate(recommendExps(a.need, a.who, 30), REC_STATE.shift*3, 3);
+  if(!nOre && !xs.length && !places.length){   // 아무것도 못 골랐을 때: 통째로 '결과 없음' 화면
+    el.innerHTML = `${bar('오늘의 추천','taste')}
+    <div class="body"><div class="emptyres" role="status">${CLOUD_SVG()}
+      <h3>지금 조건에 맞는 결과가 없어</h3>
+      <p>고른 답에 맞는 곳을 목록에서 못 찾았어. 마음이나 날씨를 조금 바꿔서 다시 골라 볼까?</p>
+      <button class="btn sm" data-go="home">홈으로</button></div></div>
+    <div class="foot tfoot"><button class="btn main" id="tagain">✏️ 입력 바꾸기</button></div>`;
+    $('#tagain',el).onclick=()=>{ taste.step=0; go('taste'); };
+    return;
+  }
+  const oreumPart = nOre
+    ? `${box}
+    ${fbNote}
+    ${useAi && AI_STATE.items.note ? `<p class="hint">🤖 ${esc(AI_STATE.items.note)}</p>` : ''}
+    <p class="hint"><b>${useAi?'AI 추천':'규칙 추천'}</b></p>
+    ${cards.join('')}
+    ${useAi?'':`<p class="hint">점수는 마음·동행·컨디션·시간·풍경이 맞을 때마다 더한 값이야 (시연용 규칙)${fc.mode==='off'?'':' · 👍👎 의견으로 점수가 조금씩 바뀌어'}</p>`}
+    ${fc.mode==='local'?'<p class="tiny">👍👎 의견은 이 기기에만 저장되고 밖으로 보내지 않아</p>':fc.mode==='server'?'<p class="tiny">👍👎 의견은 이름 없이 오름 이름·이유·동행만 모여</p>':''}
+    ${REC_STATE.wrapped?'<p class="hint">남은 오름을 다 보여 줘서 처음 추천으로 돌아왔어</p>':''}`
+    : `<div class="emptyres" role="status">${CLOUD_SVG()}
+        <h3>${rain?'비 오는 동안 오를 수 있는 오름은 없어':'지금 조건에 맞는 오름을 못 찾았어'}</h3>
+        <p>${rain?`오름 ${OREUMS.length}곳 중 비 오는 동안 가도 되는 곳이 자료에 없어 (모두 '불가'나 '비 그친 뒤 가기'). 젖은 흙길·계단은 미끄러우니까, 지금은 실내에서 놀고 비 그치면 오름으로 가자!`:'고른 답에 맞는 오름이 목록에 없어. 취향을 조금 바꿔서 다시 골라 볼까?'}</p>
+        ${rain?'<button class="btn sm main" id="toafter">🌤️ 비 그친 뒤 오름 보기</button>':''}
+        <button class="btn sm" id="tchg2">✏️ 입력 바꾸기</button></div>`;
+  el.innerHTML = `${bar('오늘의 추천','taste')}
+  <div class="body">
+    ${say(`${nd.i} 오늘은 '${nd.k}'${josa(nd.k)} 채우는 날!`, rain ? `“${nd.say}” — 지금은 비가 오니까 실내부터 골라 봤어` : `“${nd.say}” — 비 올 땐 실내 체험, 그치면 오름으로 짜 봤어`, 'happy')}
+    <p class="hint">고른 답: ${[a.need,a.weather,a.who,a.walk,a.time,a.view].map(esc).join(' · ')}</p>
+    ${rain ? `<div class="rowh"><b>☔ 지금 · 비 와서 더 좋은 곳</b><span><button data-go="exp" data-arg="n:${esc(a.need)}">실내 체험 ›</button><button data-go="map">지도 ›</button></span></div>
+    <p class="tiny" style="margin:-4px 0 6px">🏠 ${esc(nd.k)}에 맞는 실내 체험 ${xs.length}곳 먼저, 그다음 🕳️ 동굴·숲 같은 곳 ${places.length}곳</p>
+    <div class="swipe" aria-label="비 와서 더 좋은 곳과 실내 체험">${mixRainTiles(places, xs, x=>`남는 것: ${x.남는것}`, true)}</div>`
+    : xs.length?`<div class="rowh"><b>☔ 비 올 때 · ${nd.k}에 맞는 실내 체험</b><button data-go="exp" data-arg="n:${esc(a.need)}">더 보기 ›</button></div>
+    <div class="swipe" aria-label="${esc(nd.k)}에 맞는 실내 체험">${xs.map(x=>tileHtml(x.사진, x.아이콘, x.이름, `남는 것: ${x.남는것}`, 'exp', x.id, (x.욕구||[]).map(k=>NEED_ICON[k]+' '+k).join(' · '), true)).join('')}</div>`:''}
+    <div class="rowh"><b>⛰️ ${rain?'지금 오를 수 있는 오름':'비 그친 뒤 · 오름 '+nOre+'곳'}</b></div>
+    ${oreumPart}
+    <div class="actrow"><button class="btn mint" id="tcopy">📋 결과 복사하기</button></div>
+    ${partnerSlot({ screen:'result', region:regionOf(first ? first.이름 : (places[0]||{}).name), wet:rain, kind:first?'오름':null })}
+  </div>
+  <div class="foot tfoot"><button class="btn sm ghost" id="tagain">✏️ 입력 바꾸기</button><button class="btn main" id="tredo">🔄 다시 받기</button></div>`;
+  const goTaste = ()=>{ taste.step=0; go('taste'); };
+  $('#tagain',el).onclick=goTaste;
+  const t2=$('#tchg2',el); if(t2) t2.onclick=goTaste;
+  const redoBtn=$('#tredo',el); if(redoBtn) redoBtn.onclick=()=>{   // 지금 보여 준 곳은 빼고 다음으로 잘 맞는 곳들
+    (useAi ? AI_STATE.items.map(r=>r.o.이름) : REC_STATE.names).forEach(n=>REC_STATE.skip.add(n));
+    REC_STATE.shift++; REC_STATE.names=null; AI_STATE.status='idle'; AI_STATE.items=null; REC_STATE.loadKey=null; resultView(el); };
+  const cpBtn=$('#tcopy',el); if(cpBtn) cpBtn.onclick=()=>{
+    const items = useAi ? AI_STATE.items.map(r=>({o:r.o, why:r.why})) : ruleRec.map(r=>({o:r.o, why:r.why.length ? whyTwo(r).join(', ') : '숙소에서 가까운 순으로 골랐어'}));
+    copyText(resultText({ need:a.need, rain, xs, places, items }), '결과를 복사했어. 친구에게 붙여 넣어 봐'); };
+  const ta=$('#toafter',el); if(ta) ta.onclick=()=>{ taste.ans.weather='비 그친 뒤'; resultView(el); el.querySelector('.body').scrollTop=0; };
+  const ask=$('#aiask',el); if(ask) ask.onclick=async()=>{
+    AI_STATE.status='loading'; resultView(el);
+    try{ AI_STATE.items = await askAi(a); AI_STATE.status='ok';
+      if(passSold() && !passInfo()){ lsSet('nalguji-ai-used', aiUsed()+1); stat('funnel','ai_free'); } }
+    catch(e){ AI_STATE.status='fail'; AI_STATE.msg = 'AI 답을 받지 못해서 규칙 추천을 대신 보여 줘 ('+(e.name==='AbortError'?'시간이 너무 걸렸어':e.message)+')'; }
+    if(AI_STATE.key===key && curRoute==='result') resultView(el);
+  };
+  const back=$('#aiback',el); if(back) back.onclick=()=>{ AI_STATE.status='idle'; AI_STATE.items=null; resultView(el); };
+  /* 👍/👎: 같은 걸 다시 누르면 취소, 👎 뒤에는 이유를 고를 수 있어 */
+  const keep = () => { const b = el.querySelector('.body'), y = b ? b.scrollTop : 0; resultView(el); const b2 = el.querySelector('.body'); if(b2) b2.scrollTop = y; };
+  el.querySelectorAll('[data-fb]').forEach(box=>{
+    const name = box.dataset.fb;
+    box.querySelectorAll('[data-fbv]').forEach(b=>b.onclick=()=>{ const m = myVote(name), v = b.dataset.fbv;
+      setVote(name, m && m.v===v ? null : v, null); stat('fb', v); keep(); });
+    box.querySelectorAll('[data-fbw]').forEach(b=>b.onclick=()=>{ const m = myVote(name), w = b.dataset.fbw;
+      setVote(name, 'down', m && m.why===w ? null : w); stat('fb', 'why_'+w); keep(); });
+  });
+  const redo=$('#fbredo',el); if(redo) redo.onclick=()=>{
+    REC_STATE.names=null;                                                       // 규칙 추천은 새 점수로 다시
+    if(AI_STATE.status==='ok') AI_STATE.items = swapDisliked(AI_STATE.items, a);  // AI 답은 다시 부르지 않고(비용 0) 👎 한 곳만 바꿔
+    FB_DIRTY=false; resultView(el); toast('의견을 반영해서 다시 골랐어'); };
+  const clr=$('#fbclear',el); if(clr) clr.onclick=()=>{ localStorage.removeItem(FB_KEY); REC_STATE.names=null; resultView(el); toast('내 의견을 지웠어'); };
+}
+
+/* ───── 수익: 여행 패스 + 하단 제휴 칸 (설정은 config.js의 MONEY_CONFIG, 설명은 docs/수익모델.md) ─────
+   결제는 붙어 있지 않아. 패스는 "시연으로 켜 보기"만 되고, 숫자(지표)는 이 브라우저 안에만 남아. */
+const money = () => Object.assign({ pass:'off', freeAiTries:0, partnerSlot:'off', stormNoAds:true, prices:[] }, window.MONEY_CONFIG||{});
+const lsGet = (k, d) => { try{ const v = JSON.parse(localStorage.getItem(k)||'null'); return v==null ? d : v; }catch(e){ return d; } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const passSold = () => money().pass==='demo';                       // 패스를 파는 설정인가
+function passInfo(){ const p = lsGet('nalguji-pass', null); return p && p.until > Date.now() ? p : null; }
+const premiumOpen = () => !passSold() || !!passInfo();              // 패스를 안 팔면 모두 무료
+const aiUsed = () => +lsGet('nalguji-ai-used', 0) || 0;
+const aiAllowed = () => premiumOpen() || aiUsed() < money().freeAiTries;
+const untilText = t => { const d = new Date(t); return `${d.getMonth()+1}월 ${d.getDate()}일 ${hhmm(d.getHours()*60+d.getMinutes())}`; };
+/* 지표: 노출(view) · 쿠폰 열기(click) · 코드 복사(coupon) · 패스 흐름(funnel) */
+const ST_KEY = 'nalguji-stats';
+let SEEN = new Set();                                                 // 한 화면 방문에 1번만 세기
+function stat(kind, id){ const s = lsGet(ST_KEY, {}); s[kind] = s[kind]||{}; s[kind][id] = (s[kind][id]||0) + 1; lsSet(ST_KEY, s); }
+function seenOnce(key, fn){ if(!SEEN.has(key)){ SEEN.add(key); fn(); } }
+/* 제휴 */
+let PARTNERS = { 제휴:[] };
+function regionOf(name){   // 오름은 oreums.json의 지역, 나머지는 약도 위치로 어림
+  const o = OREUMS.find(q=>q.이름===name); if(o && o.지역) return o.지역;
+  const p = POS[name]; if(!p) return '중산간';
+  const [x,y] = p; return y<=62 ? '북' : y>=150 ? '남' : x<=120 ? '서' : x>=250 ? '동' : '중산간';
+}
+const whoTag = () => taste.ans.who ? WHO_TAG[taste.ans.who] : ({ kids:'가족', couple:'커플', solo:'혼자', parents:'가족' })[state.settings.who];
+function pickPartner(ctx){   // ctx: { screen, region, wet, kind }
+  const m = money(); if(m.partnerSlot!=='on') return null;
+  if(m.stormNoAds && WX.code>=95) return null;                       // 천둥·번개 날엔 끔
+  const sit = ctx.wet ? '비' : '그친뒤', who = whoTag(), views = (lsGet(ST_KEY,{}).view)||{};
+  const cand = (PARTNERS.제휴||[]).filter(p => (p.화면||[]).includes(ctx.screen) && (p.상황||[]).includes(sit)
+    && (p.지역||[]).includes(ctx.region) && (!p.종류 || p.종류.includes(ctx.kind)) && (!p.동행 || p.동행.includes(who)));
+  cand.sort((a,b) => (views[a.id]||0) - (views[b.id]||0));            // 조건이 같으면 덜 보여 준 곳부터
+  return cand[0] || null;
+}
+function partnerSlot(ctx){
+  const p = pickPartner(ctx); if(!p) return '';
+  seenOnce('v:'+p.id, ()=>stat('view', p.id));
+  const mem = !!passInfo();
+  return `<section class="adslot" data-ad="${esc(p.id)}" aria-label="제휴 광고">
+    <div class="adlabel"><span>제휴 · 광고</span><span>가상의 예시</span></div>
+    <div class="adrow"><i>${p.아이콘||'🎟️'}</i><div><b>${esc(p.이름)}</b><p>${esc(p.한줄)}</p></div></div>
+    <details class="adcoupon"><summary>🎟️ ${esc(p.혜택)}${mem&&p.패스혜택?` <em>${esc(p.패스혜택)}</em>`:''} · 쿠폰 보기 ▾</summary>
+      <p>쿠폰 코드 <code>${esc(p.쿠폰)}</code> <small>가게에서 보여 주면 되는 방식이야. 가상의 예시라 실제로는 쓸 수 없어</small></p>
+      ${!mem && passSold() && p.패스혜택 ? `<p class="tiny" style="margin:0 0 6px">여행 패스가 있으면 ${esc(p.패스혜택)}</p>`:''}
+      <button class="btn sm" data-copy="${esc(p.쿠폰)}" data-adid="${esc(p.id)}">코드 복사</button></details>
+  </section>`;
+}
+/* 여행 패스 화면 */
+let passPick = null;
+function passView(el){
+  const m = money(), p = passInfo(), back = ['result','done','settings'].includes(prevRoute) ? prevRoute : 'home';
+  if(!passSold()){ el.innerHTML = `${bar('여행 패스', back)}<div class="body">${say('지금은 모든 기능이 무료야!','config.js에서 패스를 끈 상태야')}</div>`; return; }
+  seenOnce('funnel:pass_view', ()=>stat('funnel','pass_view'));
+  if(!passPick) passPick = (m.prices.find(x=>x.best) || m.prices[0] || {}).id;
+  const rows = [['비 오는 날 지도 · 장소 상세','✅','✅'], ['취향 질문 → 추천 3곳','✅','✅'], ['일정 다시 짜기 · 길찾기','✅','✅'],
+    ['🤖 AI 맞춤 코스<br><small>왜 맞는지 + 걷는 순서</small>', `첫 ${m.freeAiTries}번`, '무제한'],
+    ['☀️ 비 그치면 알림 → 오름으로', '—', '✅'], ['📴 일정 폰에 저장<br><small>데이터 없어도 보기</small>', '—', '✅'], ['🎟️ 제휴 쿠폰', '기본', '기본 + 더']];
+  const pick = m.prices.find(x=>x.id===passPick);
+  el.innerHTML = `${bar('여행 패스', back)}
+  <div class="body">
+    ${p ? say('패스 쓰는 중이야. 비 와도 끄떡없어!', `${esc(p.name)} · ${untilText(p.until)}까지`, 'happy')
+        : say('비 때문에 꼬인 하루, 끝까지 챙길게', '구독 아니야. 여행 동안만 한 번 내면 끝')}
+    <table class="cmp pass"><thead><tr><th>할 수 있는 것</th><th>무료</th><th>패스</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+    ${p ? '' : m.prices.map(x=>`<button class="planopt${x.id===passPick?' on':''}" data-pick="${esc(x.id)}" aria-pressed="${x.id===passPick}">
+        <b>${esc(x.name)} ${x.best?'<span class="best">추천</span>':''}</b><strong>${esc(x.price)}<small>(예시)</small></strong><span>${esc(x.note||'')}</span></button>`).join('')}
+    <ul class="trust"><li>자동 결제 없음 · 여행이 끝나면 끝</li><li>무료 기능은 줄이지 않아</li><li>여행 중 비가 한 번도 안 오면 환불 <small>(예시 정책)</small></li></ul>
+    <p class="tiny">시연용 화면이야. 가격은 예시이고 실제 결제는 붙어 있지 않아. 아래 버튼은 이 기기에서만 패스를 켜.</p>
+  </div>
+  <div class="foot">${p ? `<button class="btn" id="passoff">패스 끄기 (시연)</button>`
+    : `<button class="btn main" id="passon" ${pick?'':'disabled'}>${pick?`${esc(pick.name)} 시연으로 켜 보기`:'상품을 골라 줘'}</button><p class="tiny" style="text-align:center;margin:6px 0 0">실제 결제 없음</p>`}</div>`;
+  el.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{ passPick=b.dataset.pick; passView(el); });
+  const on=$('#passon',el); if(on) on.onclick=()=>{ if(!pick) return;
+    lsSet('nalguji-pass', { id:pick.id, name:pick.name, until: Date.now() + pick.days*864e5 }); stat('funnel','pass_on');
+    toast('(시연) 패스를 켰어! 결제는 하지 않았어'); back==='home' ? passView(el) : go(back); };
+  const off=$('#passoff',el); if(off) off.onclick=()=>{ localStorage.removeItem('nalguji-pass'); toast('(시연) 패스를 껐어'); passView(el); };
+}
+/* 추천 의견 표 (운영자용): 오름별 👍/👎과 주된 이유, 정보 확인 요청 */
+function fbStatsHtml(){
+  const c = fbConf(); if(c.mode==='off') return '';
+  let agg = {};
+  if(c.mode==='server') agg = CROWD;
+  else Object.entries(myVotes()).forEach(([n,x])=>{ agg[n] = { up:x.v==='up'?1:0, down:x.v==='down'?1:0, why: x.why ? { [x.why]:1 } : {} }; });
+  const rows = Object.entries(agg).filter(([,x])=>(x.up||0)+(x.down||0)>0).sort((p,q)=>((q[1].down||0)-(p[1].down||0))||((q[1].up||0)-(p[1].up||0)));
+  const top = w => { const e = Object.entries(w||{}).filter(([,n])=>n>0).sort((p,q)=>q[1]-p[1])[0]; return e ? `${FB_WHY[e[0]]||e[0]} ${e[1]}` : '—'; };
+  return `<b style="font-size:15px">추천 의견 (👍/👎)</b>
+    ${rows.length ? `<table class="cmp stats"><thead><tr><th>오름</th><th>👍</th><th>👎</th><th>주된 이유</th></tr></thead><tbody>${rows.map(([n,x])=>`<tr><td>${esc(n)}${fbWrongNote(n)?' ⚠️':''}</td><td>${x.up||0}</td><td>${x.down||0}</td><td>${esc(top(x.why))}</td></tr>`).join('')}</tbody></table>`
+      : '<p class="tiny">아직 의견이 없어. 추천 결과에서 👍👎을 눌러 봐</p>'}
+    <p class="tiny">${c.mode==='server'?`모든 여행자 의견 · ${c.minVotes}개 이상 모인 오름만 추천 점수에 반영 (최대 ±${c.maxShift}점)`:'이 기기의 의견만 · 내 다음 추천에 바로 반영'} · ⚠️는 정보 확인 요청</p>`;
+}
+/* 제휴 지표 화면 (운영자용) — 제휴사에 보여 줄 숫자 */
+function statsView(el){
+  const s = lsGet(ST_KEY, {}), v = s.view||{}, c = s.click||{}, cp = s.coupon||{}, f = s.funnel||{};
+  const rows = (PARTNERS.제휴||[]).map(p=>{ const a=v[p.id]||0, b=c[p.id]||0, d=cp[p.id]||0;
+    return `<tr><td>${p.아이콘||''} ${esc(String(p.이름).replace('(예시) ',''))}</td><td>${a}</td><td>${b}</td><td>${a?Math.round(b/a*100)+'%':'—'}</td><td>${d}</td></tr>`; }).join('');
+  const mm = money();
+  el.innerHTML = `${bar('제휴 지표 (운영자용)','settings')}
+  <div class="body">
+    ${say('제휴 가게에 보여 줄 숫자야', '이 기기에서 센 시연용 숫자야', 'calm', true)}
+    <table class="cmp stats"><thead><tr><th>제휴 (예시)</th><th>노출</th><th>쿠폰<br>열기</th><th>비율</th><th>코드<br>복사</th></tr></thead><tbody>${rows}</tbody></table>
+    <b style="font-size:15px">여행 패스 흐름</b>
+    <div class="sum">
+      <div><b>AI 무료 사용</b><span>${f.ai_free||0}번</span></div>
+      <div><b>AI 잠금 봄</b><span>${f.ai_lock||0}번</span></div>
+      <div><b>패스 화면</b><span>${f.pass_view||0}번 열림</span></div>
+      <div><b>시연 켜기</b><span>${f.pass_on||0}번 ${f.pass_view?`(${Math.round((f.pass_on||0)/f.pass_view*100)}%)`:''}</span></div>
+    </div>
+    ${fbStatsHtml()}
+    <p class="tiny">지금 설정: 패스 ${mm.pass==='demo'?'시연':'끔'} · 제휴 칸 ${mm.partnerSlot==='on'?'켬':'끔'} · AI 무료 맛보기 ${mm.freeAiTries}번 (config.js)</p>
+    <p class="tiny">누가 봤는지는 세지 않고 숫자만 세. 어디로도 보내지 않고 이 브라우저에만 남아.</p>
+  </div>
+  <div class="foot"><button class="btn" id="stclear">숫자 지우기 · AI 맛보기 다시</button></div>`;
+  $('#stclear',el).onclick=()=>{ localStorage.removeItem(ST_KEY); localStorage.removeItem('nalguji-ai-used'); toast('지표를 지웠어'); statsView(el); };
+}
+
+/* '비 와서 더 좋은 곳' 줄: 장소(places.json)와 실내 체험(experiences.json)을 번갈아 */
+function mixRainTiles(places, exps, expSub, expsFirst=false){
+  const P = places.map(o=>tileHtml(PHOTOS[o.name], KIND_ICON[o.kind]||'🌧️', o.name, `${KIND_ICON[o.kind]||''} ${o.kind} · 숙소에서 약 ${o.home}분`, 'place', o.name, '비 오는 날 OK', true));
+  const X = exps.map(x=>tileHtml(x.사진, x.아이콘, x.이름, expSub(x), 'exp', x.id, '🏠 실내 · '+(x.실제장소?'실제 장소':'이런 곳 찾기'), true));
+  if(expsFirst) return X.concat(P).join('');
+  const out = []; for(let i=0; i<Math.max(P.length, X.length); i++){ if(P[i]) out.push(P[i]); if(X[i]) out.push(X[i]); }
+  return out.join('');
+}
+/* ───── ① 홈 ───── */
+function home(el){
+  const rainy = !(WX.live && !(WX.code>=51 && WX.code<=99));
+  const msg = rainy ? '오늘 제주에 비 와. 더 좋은 곳으로 짜 놨어' : `지금 제주는 ${wxInfo(WX.code)[1]}이야. 비 오면 바로 말해 줄게!`;
+  el.innerHTML = `${bar('오늘의 날궂이')}
+  <div class="body">
+    ${wxStrip(msg)}
+    ${say('비 와도 괜찮아, 오늘 코스는 내가 짰어!')}
+    <div class="rowh"><b>오늘은 어떤 마음이야?</b><button data-go="taste">취향까지 알려 주기 ›</button></div>
+    <div class="needs" role="group" aria-label="오늘 채우고 싶은 마음">${NEEDS.map(n=>`<button data-go="exp" data-arg="n:${n.k}" title="${esc(n.say)}"><i>${n.i}</i>${n.k}</button>`).join('')}</div>
+    <div class="rowh"><b>비 와서 더 좋은 곳</b><span><button data-go="exp">실내 체험 ${EXPS.length}개 ›</button><button data-go="map">지도 ›</button></span></div>
+    <p class="tiny" style="margin:-4px 0 6px">🕳️ 동굴·숲·박물관 같은 곳과 🏠 실내 체험을 섞어 놨어</p>
+    <div class="swipe" aria-label="비 와서 더 좋은 곳과 실내 체험, 옆으로 넘겨 보기">
+      ${mixRainTiles(recommend().filter(o=>PHOTOS[o.name]).slice(0,6), EXPS.slice(0,6), x=>`🏠 실내 체험 · 대략 ${x.대략_분}분`)}
+    </div>
+    <p class="tiny" style="margin:2px 0 14px">사진: 위키미디어 공용의 자유 이용 사진 · 작가와 저작권은 눌러서 들어가면 나와</p>
+    <div class="pins">
+      <div class="pin a big" data-go="map" role="button" tabindex="0"><i>🗺️</i><b>비 오는 날 지도 보기</b>안 젖고 놀 곳 한눈에</div>
+      <div class="pin m" data-go="taste" role="button" tabindex="0" style="margin-top:14px"><i>🧭</i><b>취향 알려 주기</b>질문 6개로 나한테 맞는 곳 찾기</div>
+      <div class="pins3">
+        <div class="pin l" data-go="plan" role="button" tabindex="0"><i>🗓️</i><b>일정 바꾸기</b>다시 짜기</div>
+        <div class="pin p" data-go="settings" role="button" tabindex="0"><i>🔔</i><b>비 알림</b>딱 한 번만</div>
+        ${passSold() ? (passInfo()
+          ? `<div class="pin passpin" data-go="pass" role="button" tabindex="0"><i>🎟️</i><b>여행 패스 쓰는 중</b>AI 맞춤 코스 · 비 그침 알림 켜짐</div>`
+          : `<div class="pin passpin" data-go="pass" role="button" tabindex="0"><i>🎟️</i><b>여행 패스</b>AI 맞춤 코스 · 비 그침 알림 · 오프라인 저장</div>`) : ''}
+      </div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn sm ghost" data-lang>🌐 ${LANG==='zh'?'中文':LANG==='en'?'English':'언어'}</button> <button class="btn sm" style="float:right" data-go="settings">⚙ 설정</button></div>`;
+}
+/* ───── 추천 데이터: places.json(비 오는 날 폭포·동굴·숲·계곡) + oreums.json(비 그친 뒤 오름) ───── */
+let ITEMS = [];
+let LINKS = { 카카오:'https://map.kakao.com/link/search/', 네이버:'https://map.naver.com/p/search/' };
+const mapLinks = (o, cls='mlink') => `<a class="${cls}" href="${LINKS.카카오}${encodeURIComponent(o.q)}" target="_blank" rel="noopener">🟡 카카오맵</a><a class="${cls}" href="${LINKS.네이버}${encodeURIComponent(o.q)}" target="_blank" rel="noopener">🟢 네이버지도</a>`;
+function buildItems(P, O){
+  LINKS = P.지도링크 || LINKS;
+  const rain = (P.장소||[]).map(p => ({ name:p.이름, kind:p.종류, loc:p.위치, point:p.비오는날_포인트, info:p.정보||[], warn:p.주의||[], mins:p.머무는_분||60, order:p.순서||99, group:'rain',
+    addr:p.주소||'', park:p.주차||'', how:p.가는방법||[], q:p.지도검색어||p.이름,
+    home:p.애월에서_분||60, kid:p.아이_등급||'', kidText:p.아이와||'' }));
+  OREUMS = O.오름||[];
+  const after = (O.오름||[]).map(o => ({ name:o.이름, kind:'오름', loc:o.위치,
+    point:(o.한줄소개 ? o.한줄소개 + ' ' : '') + (o.비오는날_가능==='조건부' ? '비 그친 뒤에 걸어.' : '비 오는 날은 오르지 말고 길이 마른 뒤에 걸어.'),
+    info:[(o.해발고도_m!=null ? `해발 ${o.해발고도_m}m` + (o.주변지면_기준높이_m?` (주변 땅에서 약 ${o.주변지면_기준높이_m}m 높이)`:'') : (o.주변지면_기준높이_m ? `높이 약 ${o.주변지면_기준높이_m}m (해발은 자료 확인 전)` : '해발 자료 확인 전')),
+      `정상까지 ${o.정상까지_분}분 · 왕복 ${o.왕복_분}분 (대략)`,
+      [o.지역 ? o.지역+'쪽' : '', o.난이도 ? '난이도 '+o.난이도 : ''].filter(Boolean).join(' · '),
+      o.어울리는_동행 ? '어울리는 동행: ' + o.어울리는_동행.join('·') + ' (추정)' : '',
+      o.분위기 ? '분위기: ' + o.분위기.join(' · ') : '',
+      `추천 계절: ${o.추천계절}`].filter(Boolean),
+    warn:[o.비오는날_메모 || '비 온 뒤엔 흙길이 미끄러울 수 있어 (일반 안내)'].concat(o.탐방안내?[o.탐방안내]:[]).concat((o.확인필요||[]).map(t=>'확인 필요: '+t)).concat(o.자료상태?['자료 안내: '+o.자료상태]:[]),
+    story:o.얽힌이야기, mins:hi(o.왕복_분), order:100+lo(o.정상까지_분), group:'after',
+    addr:o.위치, park:'자세한 건 지도 앱에서 확인해 줘', how:['렌터카: 내비에 \'' + o.이름 + '\'을 입력해','버스: 지도 앱 길찾기에서 확인해'], q:o.이름,
+    home:OREUM_HOME[o.이름]||60, kid:'', kidText:'' }));
+  ITEMS = rain.concat(after);
+}
+const findItem = n => ITEMS.find(x => x.name === n);
+const KIND_ICON = { '박물관':'🏛️', '미술관':'🖼️', '동굴':'🕳️', '숲':'🌳', '폭포':'💦', '계곡':'🌊', '오름':'⛰️', '실내':'🏠' };
+/* 지도에 올리는 실내 체험: experiences.json에서 '실제 장소'이고 약도 위치(POS)가 있는 것만. '이런 곳 찾기'는 특정 가게가 아니라 빼요 */
+const mapExps = () => EXPS.filter(x=>x.실제장소 && POS[x.이름]).map(x=>({ name:x.이름, kind:'실내', loc:x.지역, point:x.한줄, group:'exp', id:x.id,
+  home:999, order:999, mins:x.대략_분, kid:(x.누구와||[]).includes('가족') ? '보통' : '', x }));
+const FILTERS = [
+  { id:'동굴', label:'동굴', test:o => o.kind==='동굴' },
+  { id:'숲',   label:'숲',   test:o => o.kind==='숲' },
+  { id:'폭포', label:'폭포', test:o => o.kind==='폭포' },
+  { id:'계곡', label:'계곡', test:o => o.kind==='계곡' },
+  { id:'박물관', label:'박물관', test:o => o.kind==='박물관' },
+  { id:'미술관', label:'미술관', test:o => o.kind==='미술관' },
+  { id:'실내', label:'실내 체험', test:o => o.group==='exp' }
+];
+/* 숙소(애월로 가정)에서 차로 걸리는 시간 — 오름은 여기, 비 오는 날 장소는 places.json (모두 어림값) */
+const OREUM_HOME = { '성산일출봉':80, '새별오름':25, '다랑쉬오름':60, '용눈이오름':60, '따라비오름':65, '아부오름':55,
+  /* 아래는 애월에서 차로 가는 시간을 어림잡은 값 (시연용) */
+  '금오름':15, '어승생악':35, '아끈다랑쉬오름':60, '거문오름':50, '백약이오름':60, '서우봉':50, '지미봉':70, '군산오름':45,
+  '도두봉':30, '송악산':55, '영주산':60, '비양봉':25, '사라봉':40, '큰노꼬메오름':15 };
+const byNear = (a,b) => (a.home-b.home) || (a.order-b.order);
+function recommend(){ return ITEMS.filter(o=>o.group==='rain').sort(byNear); }
+function filtered(){
+  let list = ITEMS.filter(o => o.group==='rain' || state.after).concat(mapExps());
+  const on = FILTERS.filter(f=>state.filters.has(f.id));
+  if(on.length) list = list.filter(o => o.group==='after' || on.some(f=>f.test(o)));
+  if(state.kids) list = list.filter(o => o.kid==='좋음' || o.kid==='보통');
+  return list.sort(byNear);
+}
+/* 장소 사이 이동 시간: 약도 위 거리로 어림잡기 (시연용) */
+function legMin(a,b){
+  const p=POS[a]||[180,120], q=POS[b]||[180,120];
+  return Math.max(10, Math.round(Math.hypot(q[0]-p[0], q[1]-p[1])*0.45/5)*5);
+}
+
+/* 약도(위치는 읍·면·동만 보고 어림잡은 모양) */
+const POS = { '만장굴':[246,58], '비자림':[290,76], '천지연폭포':[176,176], '정방폭포':[202,180], '엉또폭포':[132,172],
+              '사려니숲길':[236,120], '절물자연휴양림':[204,60], '천제연폭포':[102,172], '협재굴·쌍용굴 (한림공원)':[70,100], '한라수목원':[168,54],
+              '산방굴사':[82,154], '소정방폭포':[224,176], '제주곶자왈도립공원':[56,130], '쇠소깍':[264,170], '서귀포 치유의 숲':[150,152],
+              '성산일출봉':[332,128], '새별오름':[104,112], '다랑쉬오름':[268,96], '용눈이오름':[308,100], '따라비오름':[250,150], '아부오름':[226,92],
+              '금오름':[86,106], '어승생악':[160,102], '아끈다랑쉬오름':[278,88], '거문오름':[250,76], '백약이오름':[282,118], '서우봉':[236,50], '지미봉':[318,84],
+              '군산오름':[96,160], '도두봉':[168,40], '송악산':[70,168], '영주산':[262,130], '비양봉':[58,92], '사라봉':[196,40], '큰노꼬메오름':[130,92],
+              '물영아리오름':[264,140], '국립제주박물관':[190,46], '제주도립미술관':[172,86], '왈종미술관':[204,184],
+              /* 실내 체험(실제 장소): 읍·면·동만 보고 어림잡은 자리 */
+              '넥슨뮤지엄 (옛 넥슨컴퓨터박물관)':[152,64], '제주항공우주박물관':[88,140] };
+/* 핀 색과 모양: 비 오는 날 장소 = 주황 동그라미, 실내 체험 = 보라 네모, 오름 = 회색 세모 (색을 못 봐도 모양으로 구분) */
+const PIN_COL = o => o.group==='after' ? '#9AA7A3' : o.group==='exp' ? '#9B87F5' : '#E8913A';
+function pinDot(o, x, y){
+  const c = PIN_COL(o), s = 'stroke="#1C2226" stroke-width="2"';
+  return o.group==='exp' ? `<rect x="${x-5.5}" y="${y-5.5}" width="11" height="11" rx="2.5" fill="${c}" ${s}/>`
+    : o.group==='after' ? `<path d="M${x} ${y-7} L${x+6.5} ${y+5} L${x-6.5} ${y+5} Z" fill="${c}" ${s} stroke-linejoin="round"/>`
+    : `<circle cx="${x}" cy="${y}" r="5.5" fill="${c}" ${s}/>`;
+}
+function mapSvg(list, shownNames=[], bigNames=shownNames){
+  // 어지럽지 않게: 가까운 3곳과 고른 곳만 큰 핀, 나머지는 작은 점. 작은 점을 먼저 그려 큰 핀이 위에 오게
+  const big = o => bigNames.includes(o.name) || state.sel===o.name;
+  const pins = list.slice().sort((p,q)=>big(p)-big(q)).map(o=>{
+    const [x,y] = POS[o.name] || [180,120], sel = state.sel===o.name, col = sel && o.group==='rain' ? '#B8641A' : PIN_COL(o);
+    const num = shownNames.indexOf(o.name)+1;
+    if(!big(o)) return `<g data-pin="${esc(o.name)}" role="button" tabindex="0" aria-label="${esc(o.name)}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/>${pinDot(o,x,y)}</g>`;
+    return `<g data-pin="${esc(o.name)}" role="button" tabindex="0" aria-label="${esc(o.name)}" style="cursor:pointer"><circle cx="${x}" cy="${y-4}" r="20" fill="transparent"/>
+      <path d="M${x-11} ${y-4} A11 11 0 1 1 ${x+11} ${y-4} L${x} ${y+14} Z" fill="${col}" stroke="#1C2226" stroke-width="2.5" stroke-linejoin="round"/>
+      ${num?`<circle cx="${x}" cy="${y-8}" r="7" fill="#fff"/><text x="${x}" y="${y-4.2}" text-anchor="middle" font-size="10" font-weight="800" fill="#1C2226">${num}</text>`:`<circle cx="${x}" cy="${y-8}" r="4.5" fill="#fff"/>`}
+      ${sel?`<text x="${x}" y="${y-26}" text-anchor="middle" font-size="12" font-weight="700" fill="#1C2226" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(o.name)}</text>`:''}</g>`;
+  }).join('');
+  return `<svg viewBox="0 0 380 230" role="img" aria-label="제주 섬 약도와 장소 핀">
+    <rect width="380" height="230" fill="#E8F4F6"/>
+    <path d="M30 118 C30 70 80 38 150 30 C210 22 280 28 330 56 C366 78 372 120 350 150 C326 190 262 208 190 208 C110 208 46 180 30 118 Z" fill="#FFF3DC" stroke="#1C2226" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M150 140 L186 88 L222 140 Z" fill="#A9C2B0" stroke="#1C2226" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M176 107 L186 88 L196 107 L190 104 L186 110 L182 104 Z" fill="#fff" stroke="#1C2226" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="186" y="158" text-anchor="middle" font-size="11" fill="#4A555A">한라산</text>${pins}${list.length?'':'<text x="190" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#4A555A">맞는 곳이 없어</text>'}</svg>`;
+}
+
+/* ───── ② 지도 ───── */
+function map(el){
+  const list = filtered(), top = list.slice(0,3);
+  const pick = state.sel && list.find(o=>o.name===state.sel);
+  // 작은 점을 누르면 '나머지 다 보기'를 켜지 않고, 그곳 카드 하나만 맨 위에 더해요
+  const shown = state.showAll ? list : (pick && !top.includes(pick) ? [pick].concat(top) : top);
+  const chips = `<button class="chip ${state.kids?'on':''}" data-kids>${state.kids?'✓ ':''}👶 아이와 함께</button>`
+    + FILTERS.map(f=>`<button class="chip ${state.filters.has(f.id)?'on':''}" data-f="${f.id}">${state.filters.has(f.id)?'✓ ':''}${KIND_ICON[f.id]} ${f.label}</button>`).join('')
+    + `<button class="chip ${state.after?'on':''}" data-after>${state.after?'✓ ':''}비 그친 뒤(오름)</button>`;
+  el.innerHTML = `${bar('비 오는 날 더 좋은 곳','home')}
+  <div class="body">
+    ${wxStrip('',true)}
+    <div class="chips fix"><button class="chip" data-reset>전체보기</button>${chips}</div>
+    ${say('숙소(애월로 가정)에서 가까운 순이야. 폭우·호우특보 날엔 가기 전에 꼭 확인!', state.kids?'아이와 걷기 괜찮은 곳만 모았어. 위험한 곳은 뺐어':'비 오는 날엔 동굴·숲·폭포가 제일 좋아','sun',true)}
+    <div class="mapbox">${mapSvg(list, shown.map(o=>o.name), top.map(o=>o.name))}</div>
+    <p class="maplegend"><span><i class="lg o"></i>비 오는 날 장소</span><span><i class="lg x"></i>실내 체험</span>${state.after?'<span><i class="lg a"></i>오름 (비 그친 뒤)</span>':''}</p>
+    <p class="mapnote">약도라 실제 위치와 달라. 큰 핀 번호는 아래 카드고, 작은 점을 누르면 그곳이 보여.${list.some(o=>o.group==='exp')?' 실내 체험은 실제 장소 2곳만 지도에 있어 (나머지는 \'이런 곳 찾기\').':''} <button class="linkbtn" data-toast="시간은 어림값이고, 대기 시간 자료는 아직 없어">시간 안내</button></p>
+    ${shown.length ? shown.map((o,i)=>o.group==='exp' ? expMapCard(o,i+1) : card(o,i+1)).join('') : `<div class="empty">${mongi('rain')}<p><b>어라, 조건이 너무 빡빡했나 봐.</b><br>조건을 풀고 다시 볼래?</p><button class="btn main" data-reset2>조건 모두 풀기</button></div>`}
+    ${list.length>3 ? `<button class="btn sm" data-more style="width:100%">${state.showAll?'3곳만 볼래':`나머지 ${list.length-3}곳도 볼래`}</button>` : ''}
+  </div>`;
+  el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ const id=b.dataset.f; state.filters.has(id)?state.filters.delete(id):state.filters.add(id); state.showAll=false; map(el); });
+  const af=el.querySelector('[data-after]'); if(af) af.onclick=()=>{ state.after=!state.after; state.showAll=false; map(el); };
+  const kd=el.querySelector('[data-kids]'); if(kd) kd.onclick=()=>{ state.kids=!state.kids; state.showAll=false; map(el); };
+  el.querySelectorAll('[data-reset],[data-reset2]').forEach(r=>r.onclick=()=>{ state.filters.clear(); state.kids=false; state.after=false; state.sel=null; state.showAll=false; map(el); });
+  const m=el.querySelector('[data-more]'); if(m) m.onclick=()=>{ state.showAll=!state.showAll; map(el); };
+  el.querySelectorAll('[data-pin]').forEach(p=>p.onclick=()=>{ state.sel = state.sel===p.dataset.pin ? null : p.dataset.pin; map(el);
+    const c=el.querySelector('[data-card="'+CSS.escape(state.sel)+'"]'); if(c) c.scrollIntoView({block:'center'}); });
+}
+const kidTag = o => o.kid==='좋음' ? '<span class="kg">👶 아이와 좋아</span>' : o.kid==='보통' ? '<span class="kg">👶 아이와 보통</span>' : o.kid==='주의' ? '<span class="kw">⚠ 아이와 주의</span>' : '';
+const firstSent = t => { const m = String(t||'').match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : String(t||''); };
+const restSent  = t => String(t||'').slice(firstSent(t).length).trim();
+const shortPark = t => { const x = String(t||'').split(/ · |\(|\. /)[0].trim(); return x.length>26 ? x.slice(0,26)+'…' : x; };
+function card(o, n){
+  const inPlan = state.plan.includes(o.name);
+  return `<div class="card ${state.sel===o.name?'sel':''}" data-card="${esc(o.name)}">
+    ${photoBox(PHOTOS[o.name], KIND_ICON[o.kind]||'🌧️', o.name)}
+    <span class="tag ${o.group==='after'?'l':'m'}">${KIND_ICON[o.kind]||''} ${esc(o.kind)}</span>${o.group==='after'?'<span class="tag">비 그친 뒤</span>':'<span class="tag">비 오는 날 OK</span>'}
+    <h3>${n?`<span class="no">${n}</span>`:''}${esc(o.name)}</h3><p>${esc(o.loc)}</p>
+    <p class="one">${esc(firstSent(o.point))}</p>
+    <div class="meta"><span>🚗 약 ${o.home}분</span><span>⏱ 약 ${o.mins}분</span>${kidTag(o)}</div>
+    <button class="btn sm main" data-go="place" data-arg="${esc(o.name)}" style="width:100%">${inPlan?'일정에 있어 · 자세히':'자세히 볼래'}</button></div>`;
+}
+
+/* 지도 아래 카드: 실내 체험(실제 장소) — 누르면 체험 화면으로 */
+function expMapCard(o, n){
+  const x = o.x;
+  return `<div class="card ${state.sel===o.name?'sel':''}" data-card="${esc(o.name)}">
+    ${photoBox(x.사진, x.아이콘, x.이름)}
+    <span class="tag x">🏠 실내 체험</span><span class="tag">실제 장소</span>
+    <h3>${n?`<span class="no">${n}</span>`:''}${esc(x.이름)}</h3><p>${esc(x.지역)}</p>
+    <p class="one">${esc(x.한줄)}</p>
+    <div class="meta"><span>⏱ 대략 ${esc(x.대략_분)}분</span><span>🚗 숙소에서 걸리는 시간은 지도 앱에서 확인</span></div>
+    <button class="btn sm main" data-go="exp" data-arg="${esc(x.id)}" style="width:100%">체험 자세히 볼래</button></div>`;
+}
+/* ───── ③ 장소 상세 ───── */
+function place(el, name){
+  const o = findItem(name);
+  if(!o){ el.innerHTML = lostHtml('그 장소는 못 찾았어','이름이 바뀌었거나 없는 곳이야. 지도에서 다시 골라 볼래?','지도로 가기','map'); return; }
+  const inPlan = state.plan.includes(o.name);
+  el.innerHTML = `${bar((KIND_ICON[o.kind]||'')+' '+esc(o.name), prevRoute==='plan' ? 'plan' : prevRoute==='result' ? 'result' : 'map')}
+  <div class="body">
+    ${photoBox(PHOTOS[o.name], KIND_ICON[o.kind]||'🌧️', o.name, 'hero')}
+    <p style="margin:0 0 6px"><span class="tag ${o.group==='after'?'l':'m'}">${KIND_ICON[o.kind]||''} ${esc(o.kind)}</span><span class="tag l">${esc(o.loc)}</span></p>
+    ${say(o.group==='after'?'비는 그치고 갈 곳이야':'비 오는 날엔 여기가 더 좋아!', firstSent(o.point), o.group==='after'?'sun':'happy')}
+    <div class="meta" style="margin:-4px 0 10px"><span>🚗 숙소에서 약 ${o.home}분</span><span>⏱ 약 ${o.mins}분</span>${kidTag(o)}</div>
+    <div class="glance" aria-label="한눈에">
+      ${o.warn[0]?`<div><i>⚠</i><span><b>먼저 확인</b>${esc(firstSent(o.warn[0]))}</span></div>`:''}
+      ${(o.park&&!/^자세한/.test(o.park))?`<div><i>🅿️</i><span><b>주차</b>${esc(shortPark(o.park))}</span></div>`:''}
+      ${o.kid?`<div><i>👶</i><span><b>아이와</b>${esc(o.kid)}</span></div>`:''}
+    </div>
+    <p class="hint2">더 알고 싶으면 아래 칸을 눌러 펼쳐 봐</p>
+    ${(()=>{ const items = (restSent(o.point)?[restSent(o.point)]:[]).concat(o.info, o.warn); return `<details class="lock fold"><summary>🔒 알아 두면 좋은 것<span class="cnt">${items.length}</span></summary><ul>${items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`; })()}
+    ${o.kidText?`<details class="lock kid fold"><summary>👶 아이와 갈 때 · ${esc(o.kid)}</summary><p style="margin:0 0 6px;color:var(--ink)">${esc(o.kidText)}</p><small>자료와 일반 안내로 정리한 거야. 대기 시간 자료는 아직 없어.</small></details>`:''}
+    ${o.story?`<details class="lock fold soft"><summary>📖 제주 이야기</summary><p style="color:var(--ink);font-size:14.5px;line-height:1.6;margin:0 0 8px">${esc(o.story)}</p></details>`:''}
+    <details class="lock go fold"><summary>🚗 가는 방법 · 주차</summary><ul>
+      <li><b>숙소에서</b> 차로 약 ${o.home}분 (애월 숙소로 가정, 대략)</li>
+      ${o.addr?`<li><b>주소</b> ${esc(o.addr)}</li>`:''}
+      ${o.park?`<li><b>주차</b> ${esc(o.park)}</li>`:''}
+      ${o.how.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+      <div class="mlinks">${mapLinks(o)}</div>
+      <small>지도 앱에서 "길찾기"를 누르면 지금 위치에서 가는 길이 나와</small></details>    <details class="lock fold soft"><summary>ℹ️ 자료 안내</summary><p class="tiny" style="margin:0 0 8px">${esc(META.비고)}</p></details>
+    ${partnerSlot({ screen:'place', region:regionOf(o.name), wet:o.group==='rain', kind:o.kind })}
+  </div>
+  <div class="foot">
+    ${inPlan ? `<button class="btn mint" data-go="plan">이미 일정에 있어 · 일정 보러 가기</button>`
+             : `<button class="btn main" id="addplan">오늘 일정에 담기</button>`}
+    <button class="btn" data-go="map">다른 곳 볼래</button>
+  </div>`;
+  const add = el.querySelector('#addplan');
+  if(add) add.onclick=()=>{ state.plan.push(o.name); toast('일정에 담았어! 순서를 맞춰 보자'); go('plan'); };
+}
+
+/* ───── 비 오는 날 실내 체험 (experiences.json) ───── */
+let expNeed = '전체';
+function expView(el, arg){
+  let id = arg;
+  if(arg && arg.startsWith('n:')){ expNeed = arg.slice(2); id = null; }
+  else if(arg) expNeed = '전체';   // 체험 하나를 눌러 들어오면 전체에서 그 카드로
+  const score = x => (x.욕구||[])[0]===expNeed ? 2 : (x.욕구||[]).includes(expNeed) ? 1 : 0;
+  const list = expNeed==='전체' ? EXPS : EXPS.filter(score).sort((p,q)=>score(q)-score(p));
+  const nd = NEEDS.find(n=>n.k===expNeed);
+  const q = x => ({ q:x.검색어||x.이름 });
+  el.innerHTML = `${bar('비 오는 날 실내 체험','home')}
+  <div class="body">
+    ${say(nd ? `${nd.i} “${nd.say}”` : '오늘은 어떤 마음이야? 마음에 맞는 할 거리를 골라 줄게', nd ? `${nd.k}${josa(nd.k)} 채워 줄 체험이야` : '사진에 "느낌 사진"이 붙은 건 그곳이 아니라 분위기만 보여 주는 사진이야', 'happy')}
+    <div class="chips" role="group" aria-label="오늘의 마음"><button class="chip ${expNeed==='전체'?'on':''}" data-need="전체" aria-pressed="${expNeed==='전체'}">전체</button>${NEEDS.map(n=>`<button class="chip ${expNeed===n.k?'on':''}" data-need="${n.k}" aria-pressed="${expNeed===n.k}">${n.i} ${n.k}</button>`).join('')}</div>
+    ${list.map(x=>`<div class="card exp" id="x-${esc(x.id)}">
+      ${photoBox(x.사진, x.아이콘, x.이름)}
+      <span class="tag ${x.실제장소?'real':'type'}">${x.실제장소?'📍 실제 장소':'🔎 이런 곳 찾기'}</span>${(x.욕구||[]).map((k,j)=>`<span class="tag${j?'':' l'}">${NEED_ICON[k]||''} ${k}${j?'':' (핵심)'}</span>`).join('')}
+      <h3>${esc(x.이름)}</h3>
+      <p class="one" style="-webkit-line-clamp:unset">${esc(x.한줄)}</p>
+      ${x.이야기?`<p class="xstory">“${esc(x.이야기)}”</p>`:''}
+      <dl class="xflow" aria-label="체험 설계 체크포인트">
+        <div><dt>✋ 직접 하는 것</dt><dd>${esc(x.활동)}</dd></div>
+        ${x.난이도?`<div><dt>🧗 난이도</dt><dd>${esc(x.난이도)}</dd></div>`:''}
+        ${x.장면?`<div><dt>💓 감정이 생기는 장면</dt><dd>${esc(x.장면)} <small>(${esc(x.감정)})</small></dd></div>`:`<div><dt>💓 느끼는 것</dt><dd>${esc(x.감정)}</dd></div>`}
+        ${x.결과물?`<div><dt>🎁 가져가는 것</dt><dd>${esc(x.결과물)}</dd></div>`:''}
+        <div class="wide"><dt>👀 끌리는 점 → 💛 남는 것</dt><dd>${esc(x.끌림)} → <b>${esc(x.남는것)}</b></dd></div>
+      </dl>
+      <div class="meta"><span>⏱ 대략 ${esc(x.대략_분)}분</span><span>📍 ${esc(x.지역)}</span><span>👥 ${esc((x.누구와||[]).join('·'))}</span><span>💳 가격은 곳마다 달라</span></div>
+      ${x.예?`<p>💡 ${esc(x.예)}</p>`:''}
+      ${x.확인?`<p>⚠ ${esc(x.확인)}</p>`:''}
+      <div class="mlinks sm">${mapLinks(q(x))}</div>
+    </div>`).join('') || `<div class="empty">${mongi('rain')}<p><b>여기에 맞는 체험이 아직 없어.</b></p></div>`}
+    <p class="tiny">${esc(EXP_META.비고||'')}</p>
+    <p class="tiny">예약은 아직 연결하지 않았어 (시안). 실제 서비스에서는 예약 앱과 제휴해 바로 예약까지 이어 줄 계획이야.</p>
+  </div>`;
+  el.querySelectorAll('[data-need]').forEach(b=>b.onclick=()=>{ expNeed=b.dataset.need; expView(el); });
+  if(id){ const c = el.querySelector('#x-'+CSS.escape(id)); if(c) setTimeout(()=>{ c.scrollIntoView({block:'start'}); c.classList.add('sel'); }, 0); }
+}
+let EXP_META = {};
+
+/* ───── ④ 일정 바꾸기 ───── */
+function planTimes(){
+  let t = 10*60, out = [];
+  state.plan.forEach((n,i)=>{
+    const o = findItem(n), dur = o.mins;
+    const leg = i>0 ? legMin(state.plan[i-1], n) : o.home;   // 첫 곳은 숙소에서, 그다음은 앞 장소에서
+    if(i>0) t += leg;
+    out.push({ o, start:t, end:t+dur, leg }); t += dur;
+  });
+  return out;
+}
+function plan(el){
+  const rows = planTimes();
+  const before = `<div class="before"><b>바꾸기 전</b> <s>해안 산책 · 오름</s> → 비 때문에 못 가</div>`;
+  let after;
+  if(!rows.length){
+    after = `<div class="empty">${mongi('rain')}<p><b>어라, 아직 고른 곳이 없네.</b><br>알림에서 말한 3곳을 바로 담아 줄까?</p>
+      <button class="btn main" id="fill">숙소 가까운 3곳 한 번에 담기</button><button class="btn" data-go="map">지도에서 내가 고를래</button></div>`;
+  } else {
+    after = rows.map((r,i)=>`${i==0?`<p class="gap">🏠 ${hhmm(r.start-r.leg)} 출발 · 약 ${r.leg}분</p>`:`<p class="gap">🚗 약 ${r.leg}분</p>`}
+      <div class="stop"><div class="tm">${hhmm(r.start)}–${hhmm(r.end)}</div>
+        <div class="nm"><button class="nmbtn" data-go="place" data-arg="${esc(r.o.name)}" aria-label="${esc(r.o.name)} 자세히">${KIND_ICON[r.o.kind]||''} ${esc(r.o.name)}</button><span>약 ${r.o.mins}분${kidTag(r.o)?' · '+kidTag(r.o):''}</span></div>
+        <div class="ctl"><button data-up="${i}" aria-label="위로" ${i==0?'disabled':''}>▲</button><button data-down="${i}" aria-label="아래로" ${i==rows.length-1?'disabled':''}>▼</button><button data-del="${i}" aria-label="빼기">✕</button></div></div>`).join('');
+  }
+  const drive = rows.reduce((a,r)=>a+r.leg,0), longDrive = drive > 120;
+  el.innerHTML = `${bar('깨진 계획, 내가 다시 짤게','home')}
+  <div class="body">
+    ${rows.length ? say(longDrive?`차 타는 시간이 총 ${drive}분이나 돼`:'이동 시간까지 넣어서 짰어', longDrive?'한 곳을 빼 볼래?':'이름을 누르면 자세히 볼 수 있어','happy')
+                 : ''}
+    ${before}<b style="font-size:14px">바꾼 뒤</b><div style="margin-top:6px">${after}</div>
+    ${rows.length?`<p class="tiny" style="margin:4px 0 6px">시간은 시연용 어림값이야 <button class="linkbtn" data-toast="10:00 도착 시작은 시연용이고, 이동 시간은 약도로 어림잡은 값이야">자세히</button></p>`:''}
+    ${rows.length?`<button class="btn sm" data-go="map" style="width:100%;margin-top:6px">갈 곳 더 넣기</button>`:''}
+  </div>
+  <div class="foot"><button class="btn main" id="confirm" ${rows.length?'':'disabled'}>이대로 확정!</button></div>`;
+  el.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.up; [state.plan[i-1],state.plan[i]]=[state.plan[i],state.plan[i-1]]; plan(el); });
+  el.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.down; [state.plan[i+1],state.plan[i]]=[state.plan[i],state.plan[i+1]]; plan(el); });
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ state.plan.splice(+b.dataset.del,1); plan(el); });
+  const fl = el.querySelector('#fill'); if(fl) fl.onclick=()=>{ state.plan = recommend().slice(0,3).map(o=>o.name); toast('3곳 담았어! 순서는 ▲▼로 바꿔도 돼'); plan(el); };
+  const c = el.querySelector('#confirm'); if(c && rows.length) c.onclick=()=>go('done');
+}
+
+/* ───── 완료 ───── */
+function done(el){
+  const rows = planTimes();
+  if(!rows.length){ toast('먼저 갈 곳을 담아 줘!'); go('plan'); return; }
+  el.innerHTML = `${bar('오늘은 이렇게 놀자!')}
+  <div class="body done">
+    ${say('우비 챙겼지?','폭우 특보 땐 가기 전에 꼭 확인!','happy')}
+    <div class="sum">${rows.map(r=>`<div><b>${hhmm(r.start)}–${hhmm(r.end)}</b><span>${KIND_ICON[r.o.kind]||''} ${esc(r.o.name)} · 약 ${r.o.mins}분</span></div>`).join('')}</div>
+    <details class="lock go fold"><summary>🗺 길 찾기 · 지도 앱</summary>${rows.map(r=>`<p style="margin:6px 0 0;font-weight:700">${esc(r.o.name)}</p><div class="mlinks sm" style="margin-top:4px">${mapLinks(r.o)}</div>`).join('')}</details>
+    <details class="lock fold soft"><summary>ℹ️ 시간 안내</summary><p class="tiny" style="margin:0 0 8px">${hhmm(rows[0].start-rows[0].leg)}쯤 숙소에서 출발해. 이동·머무는 시간은 대략이고 시연용이야. 대기 시간 자료는 아직 없어. 우비 수령은 아직 준비 중이라 직접 챙겨 가자.</p></details>
+    ${!passSold() ? '' : premiumOpen()
+      ? `<div class="lock go passon"><b>🎟️ 여행 패스 기능</b><div class="mlinks"><button class="btn sm" data-toast="(시연) 일정을 폰에 저장했어. 데이터가 약해도 볼 수 있어">📴 폰에 저장</button><button class="btn sm" data-toast="(시연) 비 그치면 바로 알려 줄게. 그때 오름으로 바꿔 보자">☀️ 비 그치면 알려 줘</button></div></div>`
+      : `<div class="lock passlock"><b>🔒 동굴·숲에선 데이터가 약할 수 있어</b>일정을 폰에 저장해 두고, 비 그치면 알림 받아 오름으로 바꾸는 건 여행 패스 기능이야.<br><button class="btn sm main" data-go="pass">여행 패스 알아보기</button></div>`}
+    ${partnerSlot({ screen:'done', region:regionOf(rows[0].o.name), wet:rows.some(r=>r.o.group==='rain'), kind:null })}
+  </div>
+  <div class="foot"><a class="btn main" style="display:block;text-align:center;text-decoration:none" href="${LINKS.카카오}${encodeURIComponent(rows[0].o.q)}" target="_blank" rel="noopener">첫 곳(${esc(rows[0].o.name)}) 지도 열기</a><button class="btn" data-go="home">처음으로</button></div>`;
+}
+
+/* ───── ⑤ 알림·설정 ───── */
+function settings(el){
+  const s = state.settings;
+  const who = [['kids','아이와 함께'],['couple','친구·연인'],['solo','혼자'],['parents','부모님과']];
+  el.innerHTML = `${bar('몽이가 알려 줄 때, 내가 정해','home')}
+  <div class="body">
+    ${say('비 시작할 때 딱 한 번만 말할게. 시끄럽게 안 해')}
+    <div class="setrow"><div>비 시작 알림<small>하루 최대 1회</small></div><div class="switch ${s.alarm?'on':''}" id="sw" role="switch" aria-checked="${s.alarm}" tabindex="0"></div></div>
+    <div class="setrow"><div>알림 시작 시간<small>이 시간 이후에만 말할게</small></div>
+      <select id="from">${['06:00','07:00','08:00','09:00'].map(t=>`<option ${t===s.from?'selected':''}>${t}</option>`).join('')}</select></div>
+    <p style="font-weight:700;margin:14px 0 4px;font-size:14px">누구랑 와? <span class="tag" style="background:#fff;border-style:dashed">있으면 좋음</span></p>
+    <div class="chips">${who.map(([id,l])=>`<button class="chip ${s.who===id?'on':''}" data-who="${id}">${s.who===id?'✓ ':''}${l}</button>`).join('')}</div>
+    <p class="tiny">${s.alarm?'':'알림을 꺼도 괜찮아. 홈 맨 위에서 오늘 비는 알려 줄게'}</p>
+    <p class="tiny">동행 선택은 지금은 저장만 해. 지도 필터 반영은 준비 중이야.</p>
+    ${passSold() ? `<div class="setrow"><div>여행 패스<small>${passInfo() ? untilText(passInfo().until)+'까지 쓰는 중' : `안 씀 · AI 무료 맛보기 ${Math.max(0, money().freeAiTries-aiUsed())}번 남음`}</small></div><button class="btn sm" data-go="pass">${passInfo()?'보기':'알아보기'}</button></div>` : ''}
+    <div class="setrow"><div>제휴 지표<small>운영자용 · 이 기기 안에만 저장</small></div><button class="btn sm" data-go="stats">보기</button></div>
+  </div>
+  <div class="foot"><button class="btn main" id="save">저장하고 홈으로</button></div>`;
+  $('#sw',el).onclick=()=>{ s.alarm=!s.alarm; settings(el); };
+  $('#from',el).onchange=e=>{ s.from=e.target.value; };
+  el.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{ s.who=b.dataset.who; settings(el); });
+  $('#save',el).onclick=()=>{ saveSettings(); toast('저장했어!'); go('home'); };
+}
+
+/* ───── 시작 ───── */
+async function start(){
+  const load = async (f, fb) => { try { const r = await fetch(f); if(!r.ok) throw 0; return await r.json(); } catch(e){ return fb; } };
+  { const ld=$('#s-push'); ld.classList.add('on'); ld.innerHTML = `<div class="lockscr"><div class="empty" style="margin-top:90px">${mongi('rain')}<p><b>몽이가 짐 싸는 중…</b></p></div></div>`; }
+  const [P, O, A, PH, X] = await Promise.all([load('places.json', FALLBACK_P), load('oreums.json', FALLBACK_O), load('partners.json', FALLBACK_A),
+    load('photos.json', FALLBACK_PH), load('experiences.json', FALLBACK_X)]);
+  PARTNERS = A || { 제휴:[] };
+  PHOTOS = (PH && PH.사진) || {};
+  EXPS = (X && X.체험) || []; EXP_META = { 비고: (X && X.비고) || '' };
+  META = { 비고: (P.비고||'') };
+  buildItems(P, O);
+  if(!ITEMS.length){ const ld=$('#s-push'); ld.innerHTML = lostHtml('정보를 못 불러왔어','인터넷을 확인하고 다시 불러와 볼래?','다시 불러오기','reload'); return; }
+  loadWx();
+  loadCrowd();   // server 모드일 때만: 다른 여행자들의 👍👎 모음 받아 오기
+  if(!location.hash) location.hash = '#/push';
+  route();
+}
+start();
+</script>
+</body>
+</html>
