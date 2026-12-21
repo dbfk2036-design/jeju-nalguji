@@ -110,6 +110,39 @@
   .pushcard .mini{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
   .pushcard .mini i{font-style:normal;font-size:11.5px;border:2px solid var(--ink);border-radius:999px;padding:1px 8px;background:var(--apricot)}
   .hint{margin:14px 0 0;font-size:12.5px;color:var(--soft);text-align:center}
+  .hint b{display:block;font-size:15px;color:var(--ink);margin-bottom:3px}
+  .pulse{animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+  /* 처음 쓰는 사람 안내 (홈 맨 위, 닫으면 기억해요) */
+  .guide{border:3px solid var(--ink);border-radius:20px;background:#FFF3E0;padding:12px 14px;margin:0 0 14px}
+  .guide h3{margin:0 0 8px;font-size:15px}
+  .guide ol{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:7px}
+  .guide li{display:flex;gap:8px;font-size:13.5px;line-height:1.45;align-items:flex-start}
+  .guide li i{flex:none;width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;background:var(--apricot);font-style:normal;font-weight:700;display:grid;place-items:center;font-size:12px}
+  .guide .grow{display:flex;gap:8px;align-items:center}
+  .guide .grow .btn.main{flex:1}
+  .guide small{display:block;margin-top:8px;font-size:12.5px;color:var(--soft)}
+  /* 홈에 들어가면 한 번 떠오르는 '처음이야?' 창 — 홈 화면 자리는 차지하지 않아요 */
+  .gsheet{position:absolute;inset:0;background:rgba(28,34,38,.5);z-index:10;display:none;align-items:center;padding:20px}
+  .gsheet.on{display:flex}
+  .gsheet .guide{margin:0;box-shadow:0 8px 0 rgba(28,34,38,.25)}
+  .gnomore{display:flex;gap:9px;align-items:center;font-size:13.5px;margin:0 0 10px;min-height:34px;cursor:pointer}
+  .gnomore input{width:22px;height:22px;accent-color:var(--apricot-d);flex:none}
+  /* 처음 한 번 보는 사용법 안내 (사진 + 3장, 건너뛰기 가능) */
+  .intro{display:flex;flex-direction:column;gap:12px;padding:14px 20px 20px}
+  .intro .itop{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+  .intro .itop b{font-size:13px;color:var(--soft)}
+  .intro .pic{margin:0;border:3px solid var(--ink);border-radius:22px;overflow:hidden;height:260px;background:#EFE8DD;position:relative}
+  .intro .pic img{width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block}
+  .intro .pic figcaption{position:absolute;left:8px;bottom:8px;font-size:11.5px;background:rgba(255,255,255,.85);border:2px solid var(--ink);border-radius:999px;padding:1px 9px}
+  .intro h2{margin:2px 0 0;font-size:21px;line-height:1.3}
+  .intro p{margin:0;font-size:14.5px;line-height:1.55}
+  .intro .dots{display:flex;gap:7px;justify-content:center;margin:2px 0}
+  .intro .dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+  .intro .dots i.on{background:var(--apricot-d)}
+  .intro .irow{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+  .intro .irow .btn.main{flex:1}
   .wx{display:flex;align-items:center;gap:14px;margin:0 0 10px;padding:8px 18px;border:3px solid var(--ink);border-radius:24px;background:var(--sea);flex:none}
   .wx .wxl{display:flex;flex-direction:column;align-items:center;gap:2px}
   .wx .wxe{font-size:38px;line-height:1}
@@ -141,6 +174,7 @@
   .lock small{display:block;margin-top:6px;font-size:11.5px;color:var(--soft)}
   .mlinks{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
   .mlink{border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;box-shadow:0 3px 0 var(--ink)}
+  .ratelink{background:var(--mint);margin-top:10px;font-size:13.5px}
   .mlinks.sm .mlink{font-size:12px;padding:4px 10px;min-height:30px;box-shadow:0 2px 0 var(--ink)}
   /* ── 점검 반영: 누르기 쉬운 크기 · 읽기 쉬운 글자 ── */
   :focus-visible{outline:4px solid var(--lav-d);outline-offset:2px}
@@ -241,8 +275,9 @@
   .xstory{margin:8px 0 0;padding:8px 12px;border-radius:12px;background:#EEE8FB;font-size:14px;line-height:1.45;font-style:italic;color:var(--ink)}
   .topt small{display:block;font-size:12px;font-weight:500;color:var(--soft);margin-top:2px;line-height:1.3}
   .needs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:2px 0 4px}
-  .needs button{border:2.5px solid var(--ink);border-radius:14px;background:#fff;min-height:58px;font:700 13.5px/1.2 inherit;color:var(--ink);cursor:pointer;padding:6px 4px}
-  .needs button i{display:block;font-style:normal;font-size:20px}
+  .needs button{border:3px solid var(--ink);border-radius:16px;background:#fff;min-height:84px;font:900 15.5px/1.2 inherit;-webkit-text-stroke:.4px var(--ink);color:var(--ink);cursor:pointer;padding:6px 4px}
+  .needs button i{display:block;font-style:normal}
+  .needs button i svg{width:52px;height:auto;display:block;margin:0 auto 3px}
   .fb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:2px dashed #b9c2c4;font-size:13.5px}
   .fb>span{font-weight:700;margin-right:2px}
   .fbb{min-height:44px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;padding:0 14px;font:700 14px/1 inherit;color:var(--ink);cursor:pointer}
@@ -254,6 +289,60 @@
   .aibox{border:3px dashed var(--ink);border-radius:16px;padding:10px 12px;margin:8px 0 12px;background:var(--lav);display:grid;gap:6px;font-size:14px}.aibox.ok{border-style:solid;background:var(--mint)}.aibox .btn{justify-self:start}
   .pins3{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
   .pins3 .pin{padding:10px 4px;font-size:13px}.pins3 .pin b{font-size:15px}.pins3 .pin i{font-size:24px}
+  /* 몽이(챗봇) 대화창 */
+  body.nochat .chatfab, body.nochat .chatpanel{display:none!important}
+  .chatfab{overflow:hidden;position:absolute;right:14px;bottom:14px;z-index:30;width:56px;height:56px;border-radius:50%;border:3px solid var(--ink);background:var(--apricot);font-size:26px;line-height:1;box-shadow:0 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+  .chatfab:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+  .chatfab:focus-visible{outline:4px solid var(--apricot-d);outline-offset:3px}
+  .chatfab svg{width:46px;height:auto;display:block}
+  span.ei{border:0!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;display:inline-block!important;width:1.2em!important;height:1.2em!important;min-width:1.2em;flex:none;vertical-align:-.25em;line-height:1;font-size:inherit}
+  span.ei svg{display:block!important;width:1.2em!important;height:1.2em!important;max-width:none}
+  .chatfab.open svg{display:none}
+  .chatfab.open::after{content:"✕";font-size:22px;font-weight:700}
+  .chatfab[hidden],.chatpanel[hidden]{display:none}
+  .chatpanel{position:absolute;right:12px;bottom:82px;z-index:29;width:min(344px,calc(100% - 24px));height:min(560px,calc(100% - 100px));background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 rgba(28,34,38,.25);display:flex;flex-direction:column;overflow:hidden}
+  .chatpanel .top{padding:10px 10px 6px 16px;border-bottom:3px solid var(--ink)}
+  .chatpanel .iconbtn{width:36px;height:36px;font-size:15px}
+  .chatpanel .foot{padding:8px 10px 10px}
+  .chatpanel .body{padding:4px 12px 12px}
+  .chatlog{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+  .msg{display:flex;gap:8px;align-items:flex-end}
+  .msg.me{justify-content:flex-end}
+  .msg .av{width:38px;flex:none}
+  .msg .bub{max-width:78%;border:3px solid var(--ink);border-radius:18px;padding:9px 13px;font-size:15px;line-height:1.5;background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+  .msg.bot .bub{border-bottom-left-radius:4px;background:var(--mint)}
+  .msg.me .bub{border-bottom-right-radius:4px;background:var(--apricot)}
+  .msg .bub.think{color:var(--soft);animation:chatpulse 1.2s ease-in-out infinite}
+  .msg .bcol{display:flex;flex-direction:column;gap:6px;max-width:82%} .msg .bcol .bub{max-width:100%}
+  .copts{display:flex;flex-wrap:wrap;gap:6px} .copts button,.cbtns .btn{cursor:pointer}
+  .copts button{border:2.5px solid var(--ink);border-radius:999px;background:#fff;font:800 13.5px/1.2 inherit;padding:6px 12px;color:var(--ink)}
+  .cbox{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+  .csum{align-self:flex-start;border:2.5px solid var(--ink);border-radius:999px;background:var(--lav);font-weight:800;font-size:13px;padding:4px 12px;line-height:1.3}
+  .cint{margin:0;font-size:13.5px;font-weight:700}
+  .chmode{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 12px;border-bottom:2px solid #EEE7D8;background:var(--paper)}
+  .chmode button{border:2.5px solid var(--ink);border-radius:999px;background:#fff;font:800 13px/1 inherit;padding:5px 12px;cursor:pointer;color:var(--ink)}
+  .chmode button[aria-pressed="true"]{background:var(--mint)}
+  .chmode small{flex-basis:100%;font-size:12px;color:#4a565a;line-height:1.35}
+  .chead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .csrc{border:2.5px solid var(--ink);border-radius:999px;font-size:12px;font-weight:900;padding:2px 10px;background:var(--apricot)} .csrc.ai{background:var(--mint)}
+  .cnote{border:2.5px dashed #8c969a;border-radius:12px;background:#fff;font-size:12.5px;line-height:1.5;color:#4a565a;padding:7px 10px}
+  .cc{display:flex;gap:9px;align-items:flex-start;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:8px 10px}
+  .cc .cn{flex:none;width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);background:var(--apricot);display:grid;place-items:center;font-weight:900;font-size:14px}
+  .cc .cb{min-width:0;flex:1} .cc b{font-size:15.5px;font-weight:900}
+  .cc .cm{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0 2px}
+  .cc .cm span{border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12px;font-weight:800;padding:1px 8px}
+  .cc .cm .lv1{background:var(--mint)} .cc .cm .lv2{background:var(--apricot)} .cc .cm .lv3{background:var(--pink)}
+  .cc p{margin:2px 0 0;font-size:13px;line-height:1.4;color:#3b464a}
+  .cbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px} .cbtns .btn{margin:0;flex:1 1 auto;white-space:nowrap;font-size:14px;padding:6px 12px}
+  .msg.bot:has(.cbox) .av{display:none}
+  @keyframes chatpulse{50%{opacity:.45}}
+  @media (prefers-reduced-motion:reduce){.msg .bub.think{animation:none}}
+  .chatform{display:flex;flex-direction:column;gap:8px}
+  .chatchips{display:flex;gap:6px;flex-wrap:wrap}
+  .chatchips button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;min-height:32px}
+  .chatrow{display:flex;gap:8px}
+  .chatrow input{flex:1;min-width:0;border:3px solid var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+  .chatrow input:focus-visible,.chatchips button:focus-visible{outline:4px solid var(--apricot-d);outline-offset:2px}
   .pin.dashp{border-style:dashed;border-color:#8c969a;box-shadow:none;background:#fff;color:#5b676b}
   .wx .wxl{flex:none}.wx .wxt{white-space:nowrap}.wx .wxr{min-width:0}
   .wx .wxm{display:block;font-size:14.5px;font-weight:600;margin-top:2px}
@@ -327,7 +416,7 @@
   <p>휴대폰 화면 크기(390px)로 만든 눌러 볼 수 있는 시안이야. 화면은 <b>알림 → 홈 → 지도 → 장소 상세 → 일정 바꾸기 → 완료</b> 순서로 이어져.</p>
   <p class="demo">시연용이야. 오늘 비 소식, 이동 시간, 대기 시간은 가짜 예시이고, 장소 정보는 <b>places.json</b>(비 오는 날 장소 19곳)과 <b>oreums.json</b>(오름 20곳, 비 그친 뒤)이야. 숙소는 애월로 가정했고, 숙소·장소 사이 이동 시간은 어림값이야.</p>
   <p>
-    <button data-go="push">처음(알림)</button><button data-go="home">홈</button><button data-go="map">지도</button><button data-go="plan">일정</button><button data-go="settings">설정</button><button data-go="pass">여행 패스</button><button data-go="stats">제휴 지표</button>
+    <button data-go="push">처음(알림)</button><button data-go="home">홈</button><button data-go="map">지도</button><button data-go="plan">일정</button><button data-chat>몽이</button><button data-go="settings">설정</button><button data-go="pass">여행 패스</button><button data-go="stats">제휴 지표</button>
   </p>
   <p class="demo">수익 시안: 여행 패스(유료, 결제 없이 시연으로만 켜짐)와 장소·추천·완료 화면 맨 아래 제휴 카드 1장. 제휴 가게·가격·쿠폰은 모두 가상의 예시야. 설명은 docs/수익모델.md.</p>
 </div>
@@ -346,6 +435,15 @@
   <div class="screen" id="s-pass"></div>
   <div class="screen" id="s-stats"></div>
   <div class="screen" id="s-exp"></div>
+  <div class="screen" id="s-gate"></div>
+  <div class="screen" id="s-auth"></div>
+  <div class="screen" id="s-myrecs"></div>
+  <div class="screen" id="s-myrec"></div>
+  <div class="screen" id="s-admin"></div>
+  <div class="screen" id="s-intro"></div>
+  <section class="chatpanel" id="chatpanel" role="dialog" aria-label="몽이 대화창" hidden></section>
+  <button class="chatfab" id="chatfab" type="button" aria-label="몽이 열기" aria-expanded="false" ><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><path d="M14 36a9 9 0 0 1-1-17.9A11 11 0 0 1 34 15a10 10 0 0 1 1 21z" fill="#fff" stroke="#1c2226" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="25" r="3" fill="#1c2226"/><circle cx="29" cy="25" r="3" fill="#1c2226"/><circle cx="19" cy="24" r="1" fill="#fff"/><circle cx="30" cy="24" r="1" fill="#fff"/><path d="M20 30q3.5 3.5 7 0" fill="none" stroke="#1c2226" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <div class="gsheet" id="guidesheet" role="dialog" aria-modal="true" aria-label="처음 쓰는 방법"></div>
   <div class="toast" id="toast"></div>
   <div class="langsheet" id="langsheet" role="dialog" aria-modal="true" aria-label="언어 / 语言 / Language"></div>
 </div>
@@ -479,7 +577,7 @@ try{ const sv = localStorage.getItem('nalguji-lang'); LANG = (sv==='zh' || sv===
 const NAMES_ZH = {
   '만장굴':'万丈窟', '협재굴·쌍용굴 (한림공원)':'挟才窟·双龙窟（翰林公园）', '한라수목원':'汉拿树木园', '절물자연휴양림':'绝物自然休养林',
   '국립제주박물관':'国立济州博物馆', '천제연폭포':'天帝渊瀑布', '넥슨뮤지엄 (옛 넥슨컴퓨터박물관)':'NEXON博物馆（原NEXON电脑博物馆）',
-  '제주항공우주박물관':'济州航空宇宙博物馆', '지미봉':'地尾峰', '어승생악':'御乘生岳', '금오름':'金岳', '도두봉':'道头峰', '사라봉':'沙罗峰',
+  '아쿠아플라넷 제주':'济州水族馆', '지미봉':'地尾峰', '어승생악':'御乘生岳', '금오름':'金岳', '도두봉':'道头峰', '사라봉':'沙罗峰',
   '비자림':'榧子林', '한라산':'汉拿山', '성산일출봉':'城山日出峰', '우도':'牛岛'
 };
 const ZH = {
@@ -558,7 +656,7 @@ const ZH = {
   '추천 고르는 중':'正在挑选推荐', '몽이가 오늘 갈 곳을 고르는 중…':'몽이正在挑选今天要去的地方…', '마음·동행·컨디션·시간·풍경을 맞춰 보고 있어':'正在匹配心情·同行者·状态·时间·风景',
   '📋 결과 복사하기':'📋 复制结果', '🔄 다시 받기':'🔄 重新推荐', '✏️ 입력 바꾸기':'✏️ 修改口味', '결과를 복사했어. 친구에게 붙여 넣어 봐':'已复制结果，粘贴发给朋友吧', '지금 조건에 맞는 결과가 없어':'没有符合当前条件的结果', '고른 답에 맞는 곳을 목록에서 못 찾았어. 마음이나 날씨를 조금 바꿔서 다시 골라 볼까?':'清单里没有符合所选答案的地方。稍微改一下心情或天气再选选看？', '복사가 안 됐어. 글을 직접 길게 눌러 복사해 줘':'复制失败了，请长按文字手动复制',
   '느낌 그림':'氛围插画', '그림 준비 중':'插画准备中', '비 오는 동안 오를 수 있는 오름은 없어':'下雨期间没有可以爬的岳', '지금 조건에 맞는 오름을 못 찾았어':'没有找到符合当前条件的岳', '고른 답에 맞는 오름이 목록에 없어. 취향을 조금 바꿔서 다시 골라 볼까?':'清单里没有符合所选答案的岳。稍微改一下口味再选选看？', '남은 오름을 다 보여 줘서 처음 추천으로 돌아왔어':'剩下的岳都已展示完，已回到最初的推荐',
-  '옆으로 넘겨 보기':'左右滑动查看', '📍 내 위치로 가까운 곳 찾기':'📍 按我的位置找附近', '📍 위치 확인 중…':'📍 正在定位…', '📍 내 위치 기준 · 끄기':'📍 按我的位置 · 关闭', '내 위치에서 가까운 순으로 보여 줘 (대략)':'按离我近的顺序显示（大致）', '지금은 숙소(애월로 가정) 기준이야':'目前按住处（假设在涯月）计算', '내 위치에서':'从我的位置出发', '내 위치에서 가까운 순으로 바꿨어':'已改为按离我近的顺序', '숙소(애월로 가정) 기준으로 돌아왔어':'已恢复为按住处（假设在涯月）',  '이전':'上一个', '다음':'下一个',
+  '옆으로 넘겨 보기':'左右滑动查看', '📸 인스타에 올리기':'📸 发到Instagram', '인스타는 글을 미리 채워 줄 수 없어서, 올릴 글을 복사한 뒤 인스타를 열어 줘':'Instagram无法自动填写文案，所以先复制要发的文字，再为你打开Instagram', '인스타에 올릴 글을 복사했어. 인스타에서 붙여 넣어 줘':'已复制要发的文字，请在Instagram里粘贴',  '📍 내 위치로 가까운 곳 찾기':'📍 按我的位置找附近', '📍 위치 확인 중…':'📍 正在定位…', '📍 내 위치 기준 · 끄기':'📍 按我的位置 · 关闭', '내 위치에서 가까운 순으로 보여 줘 (대략)':'按离我近的顺序显示（大致）', '지금은 숙소(애월로 가정) 기준이야':'目前按住处（假设在涯月）计算', '내 위치에서':'从我的位置出发', '내 위치에서 가까운 순으로 바꿨어':'已改为按离我近的顺序', '숙소(애월로 가정) 기준으로 돌아왔어':'已恢复为按住处（假设在涯月）',  '이전':'上一个', '다음':'下一个',
   '지금':'现在'
 };
 const NEED_ZH = { '휴식':'休息', '재미':'乐趣', '관계':'相处', '도전':'挑战', '자기성장':'自我成长', '공유':'分享' };
@@ -600,7 +698,7 @@ const EMOJI_LEAD = /^((?:\p{Extended_Pictographic}[\uFE0F\u200D\u20E3]*|[\s\u271
 const NAMES_EN = {
   '만장굴':'Manjanggul Cave', '협재굴·쌍용굴 (한림공원)':'Hyeopjaegul & Ssangyonggul Caves (Hallim Park)', '한라수목원':'Halla Arboretum', '절물자연휴양림':'Jeolmul Recreational Forest',
   '국립제주박물관':'National Jeju Museum', '천제연폭포':'Cheonjeyeon Falls', '넥슨뮤지엄 (옛 넥슨컴퓨터박물관)':'Nexon Museum (formerly Nexon Computer Museum)',
-  '제주항공우주박물관':'Jeju Aerospace Museum', '지미봉':'Jimibong', '어승생악':'Eoseungsaengak', '금오름':'Geumoreum', '도두봉':'Dodubong', '사라봉':'Sarabong',
+  '아쿠아플라넷 제주':'Aqua Planet Jeju', '지미봉':'Jimibong', '어승생악':'Eoseungsaengak', '금오름':'Geumoreum', '도두봉':'Dodubong', '사라봉':'Sarabong',
   '비자림':'Bijarim Forest', '한라산':'Hallasan', '성산일출봉':'Seongsan Ilchulbong', '우도':'Udo Island', '새별오름':'Saebyeol Oreum'
 };
 const EN = {
@@ -672,7 +770,7 @@ const EN = {
   '👍👎 의견은 이 기기에만 저장되고 밖으로 보내지 않아':'👍👎 feedback is saved on this device only and never sent out',
   'AI가 고른 3곳과 걷는 순서야. 오름 목록 안에서만 골랐는지 앱이 한 번 더 확인했어. 무료 맛보기를 썼어, 다음부터는 여행 패스로 쓸 수 있어':'These are the 3 places and walking order the AI picked. The app double-checked they come only from the oreum list. You used the free trial; next time use Travel Pass.',
   '규칙 추천 보기':'See rule-based picks', 'AI 추천':'AI picks', '(연습용) 바다 전망 보러 가는 길':'(Practice) Heading out for a sea view', '(연습용) 노을 보러 가는 길':'(Practice) Heading out for the sunset', '(연습용) 한라산 조망 보러 가는 길':'(Practice) Heading out for a Hallasan view',
-  '⛰️ 지금 오를 수 있는 오름':'⛰️ Oreum you can climb now', '비 오는 동안 오를 수 있는 오름은 없어':'No oreum is climbable while it rains', '🌤️ 비 그친 뒤 오름 보기':'🌤️ See oreum after the rain', '지금':'Now', '옆으로 넘겨 보기':'Swipe sideways', '📍 내 위치로 가까운 곳 찾기':'📍 Find places near me', '📍 위치 확인 중…':'📍 Finding your location…', '📍 내 위치 기준 · 끄기':'📍 Using my location · Turn off', '내 위치에서 가까운 순으로 보여 줘 (대략)':'Sorted by distance from you (rough)', '지금은 숙소(애월로 가정) 기준이야':'Currently based on your stay (assumed Aewol)', '내 위치에서':'From your location', '내 위치에서 가까운 순으로 바꿨어':'Switched to nearest-to-me order', '숙소(애월로 가정) 기준으로 돌아왔어':'Back to your stay (assumed Aewol)',  '이전':'Previous', '다음':'Next',
+  '⛰️ 지금 오를 수 있는 오름':'⛰️ Oreum you can climb now', '비 오는 동안 오를 수 있는 오름은 없어':'No oreum is climbable while it rains', '🌤️ 비 그친 뒤 오름 보기':'🌤️ See oreum after the rain', '지금':'Now', '옆으로 넘겨 보기':'Swipe sideways', '📸 인스타에 올리기':'📸 Post to Instagram', '인스타는 글을 미리 채워 줄 수 없어서, 올릴 글을 복사한 뒤 인스타를 열어 줘':'Instagram can’t be pre-filled, so I copy your caption first and then open Instagram', '인스타에 올릴 글을 복사했어. 인스타에서 붙여 넣어 줘':'Caption copied. Paste it in Instagram',  '📍 내 위치로 가까운 곳 찾기':'📍 Find places near me', '📍 위치 확인 중…':'📍 Finding your location…', '📍 내 위치 기준 · 끄기':'📍 Using my location · Turn off', '내 위치에서 가까운 순으로 보여 줘 (대략)':'Sorted by distance from you (rough)', '지금은 숙소(애월로 가정) 기준이야':'Currently based on your stay (assumed Aewol)', '내 위치에서':'From your location', '내 위치에서 가까운 순으로 바꿨어':'Switched to nearest-to-me order', '숙소(애월로 가정) 기준으로 돌아왔어':'Back to your stay (assumed Aewol)',  '이전':'Previous', '다음':'Next',
   '추천 고르는 중':'Picking for you', '몽이가 오늘 갈 곳을 고르는 중…':'Mongi is picking where to go today…', '마음·동행·컨디션·시간·풍경을 맞춰 보고 있어':'Matching mood, companions, condition, time and view',
   '📋 결과 복사하기':'📋 Copy results', '🔄 다시 받기':'🔄 Recommend again', '✏️ 입력 바꾸기':'✏️ Change taste', '결과를 복사했어. 친구에게 붙여 넣어 봐':'Copied! Paste it to a friend', '지금 조건에 맞는 결과가 없어':'No results match right now', '고른 답에 맞는 곳을 목록에서 못 찾았어. 마음이나 날씨를 조금 바꿔서 다시 골라 볼까?':'Nothing in the list fits your answers. Want to tweak your mood or weather and try again?', '복사가 안 됐어. 글을 직접 길게 눌러 복사해 줘':'Copy failed. Please long-press the text to copy it',
   '느낌 그림':'Mood illustration', '그림 준비 중':'Illustration coming', '지금 조건에 맞는 오름을 못 찾았어':'No oreum matches right now', '고른 답에 맞는 오름이 목록에 없어. 취향을 조금 바꿔서 다시 골라 볼까?':'No oreum in the list fits your answers. Want to tweak your taste and try again?', '남은 오름을 다 보여 줘서 처음 추천으로 돌아왔어':'You’ve seen all the rest, so we’re back to the first picks',
@@ -805,8 +903,13 @@ let curRoute = null, prevRoute = null;
 function route(){
   const [, name='push', arg] = (location.hash || '#/push').split('/');
   prevRoute = curRoute; curRoute = name; SEEN = new Set();
+  if(name==='taste' && prevRoute!=='taste' && prevRoute!=='result') taste.step = 0;   // 홈 등에서 새로 들어오면 1번 질문부터
+  { const gs = document.getElementById('guidesheet'); if(gs){ gs.classList.remove('on'); gs.innerHTML = ''; } }   // 다른 화면으로 가면 안내 창은 닫아요
   const a = arg ? decodeURIComponent(arg) : null;
-  const views = { push, home, map, place, plan, done, settings, taste: tasteView, result: resultView, pass: passView, stats: statsView, exp: expView };
+  const views = { push, home, map, place, plan, done, settings, taste: tasteView, result: resultView, pass: passView, stats: statsView, exp: expView, gate: gateView, auth: authView, myrecs: myRecsView, myrec: myRecView, admin: adminView, intro: introView };
+  if(!AUTH.mode && name!=='gate' && name!=='auth'){ location.hash = '#/gate'; return; }      // 처음엔 먼저 고르게 해요
+  if(name==='push' && !introSeen()){ location.hash = '#/intro'; return; }                    // 처음 한 번은 사용법 안내(건너뛰기 가능)
+  document.body.classList.toggle('nochat', name==='gate' || name==='auth' || name==='intro');
   const fn = views[name] || push;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
   if(!views[name] && name!==''){ const lo=$('#s-place'); lo.classList.add('on'); lo.innerHTML=lostHtml('앗, 그런 화면은 없어','주소가 잘못된 것 같아. 홈에서 다시 시작해 보자'); return; }
@@ -831,13 +934,329 @@ document.addEventListener('keydown', e => {   // 버튼 모양 칸(role=button)�
   const t = e.target; if (t.matches && t.matches('[role=button]:not(button)')){ e.preventDefault(); t.dispatchEvent(new MouseEvent('click',{bubbles:true})); }
 });
 
+/* ───── 몽이 (챗봇) ─────
+   질문하면 oreums.json 안의 내용으로 답만 해요. 되묻지 않고, 코스를 대신 짜 주지도 않아요. 자료에 없으면 '저장된 정보에는 없어요.'
+   답하는 곳: config.js 의 CHAT_CONFIG.mode — 'mock'(이 기기 안에서 oreums.json을 찾아 답함) / 'proxy'(endpoint 서버가 답함) */
+const chatConf = () => window.CHAT_CONFIG || { mode:'mock' };
+const CHAT = { log:[], busy:false, mode:(()=>{ try{ return localStorage.getItem('nalguji-chatmode')==='bot' ? 'bot' : 'agent'; }catch(e){ return 'agent'; } })() };
+const CHAT_HELLO = '안녕, 나는 몽이야. 제주 여행에 대해 궁금한 건 뭐든 물어봐!';
+const CHAT_NONE = '저장된 정보에는 없어.';
+const CHAT_SAMPLES = ['뭐부터 해?', '비 오는 날 갈 만한 곳', '만장굴 주차', '새별오름 오르는 시간', '코스 짜 줘'];
+/* 처음 쓰는 사람이 "뭐부터 해?" 하고 물으면 AI 없이 바로 사용법을 알려 줘요 */
+const CHAT_HELP = '처음이면 이렇게 해 봐!\n1) 홈에서 오늘 마음 6칸 중 하나를 눌러. 질문 6개에 답해도 돼.\n2) 마음에 드는 곳을 눌러서 ‘오늘 일정에 담기’.\n3) ‘일정 바꾸기’에서 순서를 보고 ‘이대로 확정!’.\n코스가 궁금하면 위에서 Agent를 고르고 “코스 짜 줘”라고 해도 돼.';
+const chatHelp = q => /뭐부터|어떻게\s*(써|쓰|사용|시작)|사용\s*법|사용방법|처음이야|시작하는\s*법/.test(q) ? CHAT_HELP : null;
+/* 몽이는 오름만이 아니라 앱에 저장된 장소(places.json)·실내 체험(experiences.json)도 물어본 만큼만 답해요 */
+let PLACES_RAW = [];
+function chatPlaces(q){
+  const nq = String(q).replace(/\s+/g,'');
+  const key = p => p.이름.split(/[·(（\s]/).filter(Boolean);
+  const hit = PLACES_RAW.filter(p => key(p).some(k => k.length>=2 && nq.includes(k)) || nq.includes(p.이름.replace(/\s+/g,'')));
+  if(hit.length){
+    return hit.slice(0,2).map(p => {
+      const a = [];
+      if(/주차/.test(q)) a.push(p.주차 ? `${p.이름} 주차는 ${p.주차}.` : `${p.이름} 주차는 ${CHAT_NONE}`);
+      if(/가는\s*(법|방법|길)|어떻게\s*가|교통|버스|택시|렌터카/.test(q)) a.push(p.가는방법 ? `${p.이름}: ${p.가는방법.join(' / ')}` : `${p.이름} 가는 방법은 ${CHAT_NONE}`);
+      if(/얼마나|머물|시간|몇\s*분/.test(q) && p.머무는_분) a.push(`${p.이름}은 보통 ${p.머무는_분}분쯤 머물러.`);
+      if(/아이|가족|유모차/.test(q) && p.아이와) a.push(`${p.이름}은 아이 등급이 '${p.아이_등급}'이고, ${p.아이와}.`);
+      if(/비|우천/.test(q) && p.비오는날_포인트) a.push(p.비오는날_포인트);
+      if(/어디|위치|주소/.test(q)) a.push(`${p.이름}은 ${p.위치||''}에 있어. ${p.주소||''}`.trim());
+      if(/입장|요금|가격|운영|영업|예약|혼잡|웨이팅|예보/.test(q)) a.push(`${p.이름}의 그 내용은 ${CHAT_NONE}`);
+      return a.length ? a.join(' ') : `${p.이름}: ${p.종류||'장소'}이고 ${p.위치||''}에 있어. ${p.비오는날_포인트||''}`.trim();
+    }).join('\n');
+  }
+  if(/체험|실내|공방|책방|만들기|클래스/.test(q) && EXPS.length) return `비 오는 날 실내 체험으로 저장된 건 ${EXPS.map(x=>x.이름).join(', ')}이야.`;
+  if(/비\s*오는\s*날|우천|비\s*와|실내/.test(q) && !/오름/.test(q) && PLACES_RAW.length) return `비 오는 날 갈 만한 곳으로 저장된 장소는 ${PLACES_RAW.map(p=>p.이름).join(', ')}이야.`;
+  if(/장소|명소|관광|어디\s*가|갈\s*만한/.test(q) && !/오름/.test(q) && PLACES_RAW.length) return `저장된 장소는 ${PLACES_RAW.length}곳이야: ${PLACES_RAW.map(p=>p.이름).join(', ')}.`;
+  return '';
+}
+function chatLocalAnswer(q){
+  { const pa = chatPlaces(q); if(pa && !/오름/.test(q)) return pa; }
+  const nq = String(q).replace(/\s+/g,'');
+  const nm = o => o.이름.replace(/\s+/g,'');
+  let hit = OREUMS.filter(o => nq.includes(nm(o)) || (/오름$/.test(nm(o)) && nm(o).length>4 && nq.includes(nm(o).slice(0,-2))));
+  hit = hit.filter(o => !hit.some(p => p!==o && nm(p).includes(nm(o))));          // '다랑쉬오름'이 '아끈다랑쉬오름' 안에 겹쳐 잡히는 것 막기
+  const none = /주차|입장|요금|가격|무료|운영|영업|개장|화장실|식당|카페|맛집|버스|택시|교통|예약|숙소|티켓|혼잡|웨이팅|내일|오늘|예보|사진|후기|리뷰|가는\s*길|가는법|가는방법/;
+  if(/코스|일정|루트|동선|짜\s*줘|짜\s*주|계획/.test(q)) return '코스나 일정은 짜 주지 않아. 저장된 오름 정보만 알려 줄게.';
+  if(none.test(q)) return hit.length ? `${hit.map(o=>o.이름).join(', ')}에 대한 그 내용은 ${CHAT_NONE}` : CHAT_NONE;
+  const note = (o, re) => { const n=(o.확인필요||[]).filter(s=>re.test(s)); return n.length ? ` 참고로 자료에 "${n[0]}"라고 적혀 있어.` : ''; };
+  if(hit.length){
+    const t = ({
+      time:  [/시간|걸리|오르는|왕복|몇\s*분|분\s*정도/, o=>`${o.이름}은 정상까지 약 ${o.정상까지_분}분, 왕복은 약 ${o.왕복_분}분 걸려.`+note(o,/시간|분|왕복/)],
+      level: [/난이도|쉬운|쉽|어렵|힘들|힘든|초보|가벼/, o=>`${o.이름}의 저장된 난이도는 '${o.난이도}'이야.`+note(o,/난이도/)],
+      mood:  [/분위기|풍경|느낌|경치|전망|뷰|볼거리|볼\s*게/, o=>`${o.이름}의 분위기는 ${(o.분위기||[]).join(', ')}이야.`],
+      where: [/위치|어디|지역|주소/, o=>`${o.이름}은 ${o.위치}에 있고, 제주 ${o.지역}쪽이야.`],
+      high:  [/높이|해발|고도/, o=>(o.해발고도_m==null ? `${o.이름}의 해발은 ${CHAT_NONE}` : `${o.이름}은 해발 약 ${o.해발고도_m}m예요.`)+(o.주변지면_기준높이_m?` 주변 땅에서는 약 ${o.주변지면_기준높이_m}m 솟아 있어.`:'')+note(o,/높이|해발/)],
+      season:[/계절|언제|봄|여름|가을|겨울/, o=>`${o.이름}은 ${o.추천계절}에 가면 좋다고 저장돼 있어.`],
+      story: [/이야기|유래|전설|얽힌/, o=>`${o.이름}에 얽힌 이야기야: ${o.얽힌이야기}`],
+      rain:  [/비\s*오|비가|우천|빗/, o=>`${o.이름}은 비 오는 날 '${o.비오는날_가능}'으로 저장돼 있어. ${o.비오는날_메모||''}`.trim()],
+      who:   [/누구|동행|아이|가족|커플|혼자|친구|부모/, o=>`${o.이름}에 어울리는 동행으로 ${(o.어울리는_동행||[]).join(', ')}이(가) 저장돼 있어.`]
+    });
+    const out = [];
+    hit.slice(0,3).forEach(o => {
+      const mine = Object.values(t).filter(([re]) => re.test(q)).map(([,f]) => f(o)).slice(0,3);
+      out.push(mine.length ? mine.join(' ') : (o.한줄소개 ? `${o.이름}: ${o.한줄소개}` : CHAT_NONE));
+    });
+    return out.join('\n');
+  }
+  // 이름 없이 조건만 물을 때: 자료에서 맞는 오름 이름만 알려 줘요 (순서·코스는 만들지 않아요)
+  const names = a => a.map(o=>o.이름).join(', ');
+  if(/몇\s*(곳|개)|전부|모두|목록|어떤\s*오름|무슨\s*오름/.test(q)) return `저장된 오름은 ${OREUMS.length}곳이야: ${names(OREUMS)}.`;
+  const lvl = /쉬운|쉽|가벼|초보|완만/.test(q) ? '쉬움' : /어려운|힘든|가파|험/.test(q) ? '어려움' : '';
+  if(lvl){ const a=OREUMS.filter(o=>o.난이도===lvl); return a.length ? `난이도가 '${lvl}'으로 저장된 오름은 ${names(a)}이야.` : CHAT_NONE; }
+  if(/비\s*오|비가|우천/.test(q)){ const a=OREUMS.filter(o=>o.비오는날_가능==='조건부'); return a.length ? `비 오는 날 '조건부'로 저장된 오름은 ${names(a)}이야. 나머지는 '불가'예요.` : CHAT_NONE; }
+  const area = (q.match(/동쪽|서쪽|남쪽|북쪽|중산간/)||[])[0];
+  if(area){ const k=area==='중산간'?'중산간':area[0]; const a=OREUMS.filter(o=>o.지역===k); return a.length ? `${area}으로 저장된 오름은 ${names(a)}이야.` : CHAT_NONE; }
+  const tags = [...new Set(OREUMS.flatMap(o=>o.분위기||[]))].filter(g => q.includes(g));
+  if(tags.length){ const g=tags[0], a=OREUMS.filter(o=>(o.분위기||[]).includes(g)); return `분위기에 '${g}'이(가) 저장된 오름은 ${names(a)}이야.`; }
+  const who = (q.match(/가족|아이|커플|연인|혼자|친구/)||[])[0];
+  if(who){ const k=({아이:'가족',연인:'커플'})[who]||who, a=OREUMS.filter(o=>(o.어울리는_동행||[]).includes(k)); if(a.length) return `어울리는 동행에 '${k}'이(가) 저장된 오름은 ${names(a)}이야.`; }
+  return /오름|악$|봉|산/.test(q) ? CHAT_NONE : '제주 여행(오름·장소·실내 체험)에 대한 질문에만 답할 수 있어.';
+}
+/* ───── 코스 제안 (카드) : 이동수단·시간·동행을 되묻고, 모이면 oreums.json 안에서만 골라 카드로 보여 줘요 ───── */
+const CC_OPTS = { how:['렌터카','버스','뚜벅이'], time:['2~3시간','반나절','하루'], who:['가족','커플','혼자','친구'] };
+const CC_ASK = { how:'뭐 타고 다녀?', time:'시간은 얼마나 돼?', who:'누구랑 가?' };
+const CC_RE = {
+  how:[['렌터카',/렌터|렌트|자차|운전|차로|차량|차\s*(있|가져)/],['버스',/버스|대중교통/],['뚜벅이',/뚜벅|도보|걸어|택시|차\s*없|(이동|교통)\s*수단\s*(이|은|는)?\s*(없|못)|이동\s*못/]],
+  time:[['2~3시간',/2\s*~?\s*3\s*시간|두\s*세\s*시간|2시간|3시간|두\s*시간|세\s*시간|1시간|짧게|잠깐/],['30분 이내',/(?:^|\D)(?:[1-2]?\d|30)\s*분|삼십\s*분|십오\s*분|반\s*시간/],['반나절',/반나절|4시간|네\s*시간/],['하루',/하루|종일/]],
+  who:[['가족',/가족|아이|아기|부모|엄마|아빠/],['커플',/커플|연인|부부|남친|여친|남자친구|여자친구/],['혼자',/혼자|혼행/],['친구',/친구/]] };
+CHAT.cond = {}; CHAT.flow = false; CHAT.last = null;
+const ccParse = q => { const r = {}; if(/비\s*(오는|올|와|내리|내려)|우천|빗속/.test(q)) r.rain = true; for(const k in CC_RE){ for(const [v,re] of CC_RE[k]) if(re.test(q)){ r[k]=v; break; } } return r; };
+const ccNum = s => { const m = String(s==null?'':s).match(/\d+/g); return m ? Math.max(...m.map(Number)) : 0; };
+const ccFlag = (o, re) => (o.확인필요||[]).some(s => re.test(s));
+const CC_LV = { 쉬움:1, 보통:2, 어려움:3 };
+function ccPick(c){
+  const walk = c.how!=='렌터카';                                              // 버스·뚜벅이는 한 쪽에서 적게
+  const T30 = c.time==='30분 이내';
+  const cap = { '30분 이내':30, '2~3시간':90, '반나절':180, '하루':300 }[c.time];
+  const maxN = Math.min({ '30분 이내':1, '2~3시간':2, '반나절':3, '하루':4 }[c.time], walk ? 2 : 9);
+  const fit = o => T30 ? ccNum(o.왕복_분)<=30 : c.time==='2~3시간' ? ccNum(o.왕복_분)<=60 : c.time==='반나절' ? ccNum(o.왕복_분)<=120 : true;
+  const sureTime = o => !T30 || !ccFlag(o,/시간|분|왕복/);                      // 30분 안에 된다고 말하려면 시간이 확인된 오름이어야 해
+  const safe = o => c.who==='가족' ? o.난이도!=='어려움' : true;
+  const rainOK = o => !c.rain || o.비오는날_가능==="가능";                      // 비 오는 날은 "가능"인 오름만 (불가·조건부는 고르지 않아)
+  const likes = o => (o.어울리는_동행||[]).includes(c.who);
+  let pool = OREUMS.filter(o => fit(o) && sureTime(o) && safe(o) && rainOK(o) && likes(o)), relaxed = false, timeUnsure = false, rainNone = false;
+  if(!pool.length){ pool = OREUMS.filter(o => fit(o) && sureTime(o) && safe(o) && rainOK(o)); relaxed = true; }
+  if(!pool.length && c.rain){ pool = OREUMS.filter(o => fit(o) && sureTime(o) && safe(o) && o.비오는날_가능==="조건부"); relaxed = true; rainNone = true; }
+  if(!pool.length && T30){ pool = OREUMS.filter(o => fit(o) && safe(o)); relaxed = true; timeUnsure = true; }
+  const groups = {}; pool.forEach(o => (groups[o.지역] = groups[o.지역] || []).push(o));
+  let best = [], bestScore = -1;
+  Object.values(groups).forEach(g => {
+    const sc = o => 3 + (3-(CC_LV[o.난이도]||2))*0.5 - (ccFlag(o,/난이도|시간|왕복/) ? 0.4 : 0);
+    g.sort((a,b) => sc(b)-sc(a));
+    const pick = []; let used = 0;
+    for(const o of g){ if(pick.length>=maxN) break; const t = ccNum(o.왕복_분); if(used+t>cap) continue; pick.push(o); used += t; }
+    const total = pick.reduce((s,o)=>s+sc(o),0);
+    if(total>bestScore){ bestScore = total; best = pick; }
+  });
+  best.sort((a,b) => (CC_LV[a.난이도]||2)-(CC_LV[b.난이도]||2) || ccNum(a.왕복_분)-ccNum(b.왕복_분));   // 가벼운 곳부터
+  return { stops:best, relaxed, timeUnsure, rainNone };
+}
+/* 저장된 정보에 없는 오름·다른 지역을 말하면 코스를 짜기 전에 먼저 알려요 */
+const CC_OTHER = /서울|부산|대구|인천|광주|대전|강원|경주|전주|여수|우도|마라도|가파도|추자|울릉|독도|일본|해외|육지|제주\s*밖/;
+function ccUnknown(q){
+  const nq = q.replace(/\s+/g,""), names = OREUMS.map(o=>o.이름.replace(/\s+/g,""));
+  const oth = nq.match(CC_OTHER);
+  for(const w of (q.match(/[가-힣]{2,}(?:오름|봉|악|산|굴|폭포|해변|섬)/g)||[])){   // 띄어쓰기가 있는 낱말만 (저장된 오름 같은 말은 건너뜀)
+    if(!names.some(n => n.includes(w) || w.includes(n) || (n.endsWith('오름') && n.length>3 && w.includes(n.slice(0,-2))))) return w;
+  }
+  return oth ? oth[0] : null;
+}
+function ccReason(o, c){
+  const p = [], mood = (o.분위기||[]).slice(0,2).join('·');
+  if(mood) p.push(`${mood} 분위기`);
+  if(c.rain) p.push('비 그친 뒤에 가기');
+  if(!ccFlag(o,/동행|난이도/) && (o.어울리는_동행||[]).includes(c.who)) p.push(c.who==='혼자' ? '혼자 가기 좋아' : `${c.who}${c.who==='친구'?'와':'과'} 가기 좋아`);
+  return p.join(' · ') || '자료에 있는 오름이야';
+}
+const ccAsk = (fields, first, step) => ({ who:'bot', text:(first?'코스 짜 줄게! ':'') + (step?`(${step}/3) `:'') + fields.map(f=>CC_ASK[f]).join(' '), opts:[...new Set(fields.flatMap(f=>CC_OPTS[f]))] });
+function ccLine(c){ return `${c.how==="렌터카"?"🚗":"🚶"} ${c.how} · ⏱ ${c.time} · 👥 ${c.who}${c.rain?" · ☔ 비 오는 날":""}`; }
+function chatCourse(q){
+  if(/이\s*코스로\s*정하/.test(q) && CHAT.last){
+    const m = CHAT.last; CHAT.flow = false;
+    return { who:'bot', text:`좋아, 이 코스로 정했어! ${m.stops.map((o,i)=>`${i+1}. ${o.이름}`).join(' → ')} 순서로 다녀와 🙂` + (m.c.how==='렌터카' ? '' : ' 가는 길은 지도 앱에서 확인해!') };
+  }
+  if(/조건\s*바꾸|(이동수단|시간|동행)\s*바꾸|바꿀래|바꿔/.test(q)){
+    CHAT.flow = true;
+    const f = /이동|수단|렌터|버스|뚜벅/.test(q) ? 'how' : /시간/.test(q) ? 'time' : /동행|누구|사람/.test(q) ? 'who' : null;
+    if(f){ delete CHAT.cond[f]; return ccAsk([f]); }
+    return { who:'bot', text:'뭘 바꿀까?', opts:['이동수단 바꾸기','시간 바꾸기','동행 바꾸기'] };
+  }
+  const intent = /코스|일정|루트|동선|짜\s*줘|짜\s*주|짜줘|계획|어디\s*가/.test(q);
+  const p = ccParse(q);
+  if(!CHAT.flow && !intent) return null;
+  if(intent){ const u = ccUnknown(q); if(u) return { who:'bot', text:`‘${u}’은(는) 저장된 정보에는 없어. 저장된 오름 ${OREUMS.length}곳 안에서 코스를 짜 줄까?`, opts:['저장된 오름으로 코스 짜기'] }; }
+  if(CHAT.flow && !intent && !Object.keys(p).length){
+    if(/오름|봉|악|산|몇|어디|얼마|언제|왜|뭐|\?/.test(q)) return null;      // 코스와 상관없는 질문은 보통 답으로
+    const ms = ['how','time','who'].filter(k => !CHAT.cond[k]);
+    if(ms.length){ const a = ccAsk([ms[0]], false, 3-ms.length+1); a.text = '그 말은 잘 못 알아들었어. 버튼에서 골라 줘! ' + a.text; return a; }
+    return null;
+  }
+  const fresh = !CHAT.flow; if(fresh) CHAT.cond = {};
+  CHAT.flow = true; Object.assign(CHAT.cond, p);
+  const miss = ['how','time','who'].filter(k => !CHAT.cond[k]);
+  if(miss.length) return ccAsk([miss[0]], fresh, 3-miss.length+1);          // 버튼으로 한 가지씩 차례대로 (1/3 → 2/3 → 3/3)
+  return { needAI:true, c:{ ...CHAT.cond } };                                // 조건이 모였어 → AI 답이 있으면 AI, 없으면 규칙
+}
+/* AI 연결이 있으면(proxy) 그 답을, 없거나 못 받으면 규칙 추천을 보여 줘요. 어느 쪽인지 카드 위 표시와 안내 문구로 알려요 */
+const CC_NOTE_DATA = '이동 시간·주차·입장료는 저장된 정보에 없어서 안내하지 못해.';
+async function ccAI(c){
+  const cf = chatConf(); if(cf.mode!=='proxy' || !cf.endpoint) return null;
+  const sys = await fetch(cf.courseSystemPromptUrl||'prompts/system-prompt.md', { cache:'no-store' }).then(r=>{ if(!r.ok) throw 0; return r.text(); });
+  const ctrl = new AbortController(), timer = setTimeout(()=>ctrl.abort(), cf.courseTimeoutMs||12000);
+  try{
+    const question = JSON.stringify({ 모드:'코스', 대화:{ 이동수단:c.how, 가능한_시간:c.time, 동행:c.who, ...(c.rain ? { 날씨:'비 오는 날' } : {}) },
+      오름: OREUMS.map(o=>({ 이름:o.이름, 지역:o.지역, 위치:o.위치, 난이도:o.난이도, 왕복_분:o.왕복_분, 어울리는_동행:o.어울리는_동행, 분위기:o.분위기, 한줄소개:o.한줄소개, 비오는날_가능:o.비오는날_가능, 확인필요:o.확인필요 })) });
+    const res = await fetch(cf.endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ system:sys, question }), signal:ctrl.signal });
+    if(!res.ok) throw 0;
+    const t = await res.text(), a = t.indexOf('{'), b = t.lastIndexOf('}');
+    const d = JSON.parse(t.slice(a, b+1));
+    const list = (d.코스||[]).map(x => ({ o:OREUMS.find(o=>o.이름===x.이름), why:String(x.이유||'') })).filter(x=>x.o);   // 자료에 없는 이름은 버려
+    if(d.종류==='없음' && !list.length) return { none:true, text:String(d.답||'') };
+    if(!list.length) throw 0;
+    return { stops:list.map(x=>x.o), reasons:Object.fromEntries(list.map(x=>[x.o.이름, x.why])), text:String(d.답||'') };
+  } finally { clearTimeout(timer); }
+}
+/* AI가 고른 코스가 앱의 규칙(가족엔 '어려움' 제외, 비 오는 날은 '가능'만, 시간·이동수단 한도)에 어긋나면 받아 주지 않고 규칙으로 다시 골라요 */
+function ccBad(stops, c){
+  if(c.rain && stops.some(o => o.비오는날_가능!=='가능')) return '비 오는 날은 ‘가능’인 오름만 골라야 해';
+  if(c.who==='가족' && stops.some(o => o.난이도==='어려움')) return '가족에게 ‘어려움’ 오름이 들어 있어';
+  const lim = { '30분 이내':30, '2~3시간':60, '반나절':120 }[c.time];
+  if(lim && stops.some(o => ccNum(o.왕복_분)>lim)) return `${c.time}에 비해 왕복이 긴 오름이 들어 있어`;
+  if(c.how!=='렌터카' && stops.length>2) return `${c.how}라서 2곳 안이어야 해`;
+  return '';
+}
+async function ccFinish(c){
+  let ai = null, aiTried = false;
+  try{ const cf = chatConf(); aiTried = cf.mode==='proxy' && !!cf.endpoint; ai = await ccAI(c); } catch(e){ ai = null; }
+  let rejected = '';
+  if(ai && !ai.none){
+    rejected = ccBad(ai.stops, c);
+    if(rejected) ai = null;
+    else ai.stops.forEach(o => {                                    // 자료에 '확인 필요'인 난이도·시간을 AI가 말했으면 그 이유 글은 버리고 규칙 글을 써요
+      const w = ai.reasons[o.이름] || '';
+      if((ccFlag(o,/난이도/) && /난이도|쉬움|쉬워|쉽|어려|힘들/.test(w)) || (ccFlag(o,/시간|분|왕복/) && /\d+\s*분|시간/.test(w))) delete ai.reasons[o.이름];
+    });
+  }
+  const noAI = rejected ? `AI가 고른 코스가 규칙에 맞지 않아서(${rejected}) 저장된 오름 정보로 다시 골랐어.` : aiTried ? 'AI가 답하지 못해서 저장된 오름 정보(oreums.json)로 규칙에 따라 골랐어.' :'지금은 AI 연결이 없어서 저장된 오름 정보(oreums.json)로 규칙에 따라 골랐어.';
+  if(ai && ai.none) return { who:'bot', text:(ai.text||'조건에 맞는 오름은 저장된 정보에는 없어.'), opts:['시간 바꾸기','동행 바꾸기'] };
+  let stops, reasons = {}, src, text = "", relaxed = false, timeUnsure = false, rainNone = false;
+  if(ai){ stops = ai.stops; reasons = ai.reasons; src = 'ai'; text = ai.text; }
+  else { const r = ccPick(c); stops = r.stops; relaxed = r.relaxed; timeUnsure = r.timeUnsure; rainNone = r.rainNone; src = "rule"; }
+  if(!stops.length) return { who:'bot', text:`${c.time==='30분 이내' ? '30분 안에 다녀올 수 있는 오름은' : '조건에 맞는 오름은'} 저장된 정보에는 없어. 시간이나 동행을 바꿔 볼래?`, opts:['시간 바꾸기','동행 바꾸기'] };
+  const notes = [ src==='ai' ? 'AI가 저장된 오름 정보(oreums.json) 안에서 골랐어.' : noAI ];
+  if(relaxed && !rainNone) notes.push(`조건에 딱 맞는 오름은 저장된 정보에는 없어. ${c.time==='30분 이내' ? '시간·' : ''}${c.who} 조건이 조금 다르지만 가장 가까운 대안을 골랐어.`);
+  if(rainNone) notes.push("비 오는 날 갈 수 있다고 저장된 오름은 없어. 비가 그친 뒤 가기 좋다고 적힌 ‘조건부’ 오름을 골랐고, 비 오는 동안은 실내 체험이 더 좋아.");
+  if(timeUnsure) notes.push('30분 안에 다녀올 수 있다고 확인된 오름은 저장된 정보에는 없어. 왕복 시간이 짧게 적힌 곳이지만 시간은 ‘확인 필요’야.');
+  if(c.how!=='렌터카') notes.push(`${c.how}로 가는 길은 저장된 정보에 없어서 지도 앱에서 확인해 줘. 한 쪽 지역에서 2곳 안으로만 골랐어.`);
+  if(stops.some(o => ccFlag(o,/시간|분|왕복/) || ccFlag(o,/난이도/))) notes.push('‘확인 필요’는 자료에 아직 없거나 확인이 안 된 정보라 말하지 않았어.');
+  notes.push(CC_NOTE_DATA);
+  const m = { who:'bot', kind:'course', c, stops, reasons, src, text, notes };
+  CHAT.last = m; return m;
+}
+const ccCard = (o, i, c, why) => `<div class="cc"><span class="cn">${i+1}</span><div class="cb"><b>${esc(o.이름)}</b>
+  <div class="cm"><span>⏱ ${ccFlag(o,/시간|분|왕복/) ? '시간 확인 필요' : `왕복 약 ${esc(o.왕복_분)}분`}</span><span class="lv${CC_LV[o.난이도]||2}">🧗 ${ccFlag(o,/난이도/) ? '난이도 확인 필요' : esc(o.난이도)}</span></div>
+  <p>${esc(why || ccReason(o,c))}</p></div></div>`;
+async function chatAsk(q){
+  const c = chatConf();
+  if(c.mode==="proxy" && c.endpoint){ try{
+    const sys = await fetch(c.systemPromptUrl||'prompts/chatbot-prompt.md', { cache:'no-store' }).then(r=>{ if(!r.ok) throw new Error('고정 지시 파일을 못 읽었어'); return r.text(); });
+    const ctrl = new AbortController(), timer = setTimeout(()=>ctrl.abort(), Math.min(c.timeoutMs||15000, 20000));
+    try{
+      const res = await fetch(c.endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ system:sys, question:q }), signal:ctrl.signal });
+      if(!res.ok) throw new Error('서버 응답 '+res.status);
+      const ct = res.headers.get('content-type')||'';
+      const d = ct.includes('json') ? await res.json() : await res.text();
+      const txt = String(typeof d==='string' ? d : (d.답 || d.answer || d.text || '')).trim();
+      if(!txt) throw new Error('빈 답');
+      return txt;
+    } finally { clearTimeout(timer); }
+  } catch(e){ return chatLocalAnswer(q) + (CHAT.noAI ? "" : (CHAT.noAI = true, "\n(지금은 AI 연결이 없어서 저장된 정보로 답했어.)")); } }
+  await new Promise(r => setTimeout(r, 700));   // 생각하는 중… 이 잠깐 보이게
+  return chatLocalAnswer(q);
+}
+const chatBub = (m, last) => m.who==='me'
+  ? `<div class="msg me"><div class="bub">${esc(m.text)}</div></div>`
+  : m.kind==='course'
+  ? `<div class="msg bot">${mongi('sun','av')}<div class="cbox"><div class="chead"><div class="csum">${ccLine(m.c)}</div><span class="csrc ${m.src}">${m.src==="ai"?"AI 응답":"규칙 추천"}</span></div>${m.text?`<p class="cint">${esc(m.text)}</p>`:''}${m.stops.map((o,i)=>ccCard(o,i,m.c,(m.reasons||{})[o.이름])).join("")}${m.notes?`<div class="cnote">${m.notes.map(esc).join("<br>")}</div>`:""}${last?`<div class="cbtns"><button class="btn main sm" type="button" data-chatq="이 코스로 정하기">이 코스로 정하기</button><button class="btn sm" type="button" data-chatq="조건 바꾸기">조건 바꾸기</button></div>`:''}</div></div>`
+  : `<div class="msg bot">${mongi('sun','av')}<div class="bcol"><div class="bub${m.thinking?' think':''}">${m.thinking ? '생각하는 중…' : esc(m.text).replace(/\n/g,'<br>')}</div>${last && m.opts ? `<div class="copts">${m.opts.map(t=>`<button type="button" data-chatq="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}</div></div>`;
+function chatPaint(){
+  const log = $('#chatlog'); if(!log) return;
+  log.innerHTML = CHAT.log.map((m,i) => chatBub(m, i===CHAT.log.length-1)).join('');
+  const lm = CHAT.log[CHAT.log.length-1], le = log.lastElementChild;
+  if(lm && lm.kind==="course" && le) log.scrollTop += le.getBoundingClientRect().top - log.getBoundingClientRect().top - 6;   // 코스는 맨 위(조건 요약)부터 보이게
+  else log.scrollTop = log.scrollHeight;
+  const b = $('#chatsend'); if(b) b.disabled = CHAT.busy;
+}
+async function chatSend(text){
+  const inp = $('#chatin'); const q = String(text!=null ? text : (inp ? inp.value : '')).trim().slice(0,120);
+  if(!q || CHAT.busy) return;
+  if(inp) inp.value = '';
+  CHAT.busy = true;
+  CHAT.log.push({ who:'me', text:q });
+  recPost('chat', q);
+  const wait = { who:'bot', thinking:true }; CHAT.log.push(wait);
+  chatPaint();
+  let ans;
+  try{ let cm = CHAT.mode==='agent' ? chatCourse(q) : null; if(cm && cm.needAI) cm = await ccFinish(cm.c); else if(cm) await new Promise(r=>setTimeout(r,500)); ans = cm || chatHelp(q) || await chatAsk(q); }
+  catch(e){ ans = '지금은 답을 가져오지 못했어. 잠시 뒤에 다시 물어봐 줘.'; }
+  if(CHAT.mode==='bot' && typeof ans==='string' && /짜 주지 않아/.test(ans)) ans += '\n(코스가 필요하면 위에서 ‘Agent’로 바꿔 줘.)';
+  CHAT.log[CHAT.log.indexOf(wait)] = typeof ans==="string" ? { who:"bot", text:ans } : ans;
+  CHAT.busy = false;
+  chatPaint();
+  const i2 = $('#chatin'); if(i2) i2.focus();
+}
+/* 대화 방식: 챗봇(질문에 답만) / Agent(코스를 물으면 되묻고 카드로 짜 줌) */
+const CHAT_MODE_DESC = { bot:'질문에 답만 해. 되묻거나 코스를 짜지 않아.', agent:'코스를 물으면 조건을 되묻고 카드로 짜 줘.' };
+function chatModeSync(){
+  document.querySelectorAll('#chatpanel [data-chmode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.chmode===CHAT.mode)));
+  const d = $('#chmdesc'); if(d) d.textContent = CHAT_MODE_DESC[CHAT.mode];
+}
+function chatSetMode(m){
+  if(m===CHAT.mode || CHAT.busy) return;
+  CHAT.mode = m; CHAT.flow = false; CHAT.cond = {}; CHAT.last = null;
+  try{ localStorage.setItem('nalguji-chatmode', m); }catch(e){}
+  CHAT.log.push({ who:'bot', text: m==='agent' ? 'Agent 방식으로 바꿨어. 코스를 물어보면 조건을 되묻고 카드로 짜 줄게.' : '챗봇 방식으로 바꿨어. 질문에 답만 해 줄게.' });
+  chatModeSync(); chatPaint();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-chmode]'); if(b) chatSetMode(b.dataset.chmode); });
+/* 오른쪽 아래 아이콘(💬)을 누르면 대화창이 열리고, 다시 누르거나 ✕·Esc로 닫아요 */
+function chatOpen(on){
+  const p = $('#chatpanel'), f = $('#chatfab'); if(!p || !f) return;
+  if(on===undefined) on = p.hidden;
+  p.hidden = !on; f.setAttribute('aria-expanded', String(on)); f.classList.toggle('open', on);
+  f.setAttribute('aria-label', on ? '몽이 닫기' : '몽이 열기');
+  if(on){
+    if(!CHAT.log.length) CHAT.log.push({ who:'bot', text:CHAT_HELLO });
+    chatModeSync(); chatPaint(); const i = $("#chatin"); if(i) i.focus();
+  }
+}
+function chatInit(){
+  const fb = $('#chatfab'); if(fb) fb.innerHTML = mongi('sun');   // 챗봇 버튼 = 몽이
+  const p = $('#chatpanel'); if(!p || p.dataset.ready) return; p.dataset.ready = '1';
+  p.innerHTML = `<div class="top"><h2>몽이</h2><button class="iconbtn" type="button" data-chatclose aria-label="닫기">✕</button></div>
+  <div class="chmode" role="group" aria-label="대화 방식"><button type="button" data-chmode="bot">챗봇</button><button type="button" data-chmode="agent">Agent</button><small id="chmdesc"></small></div>
+  <div class="body chatlog" id="chatlog" role="log" aria-live="polite" aria-label="몽이 대화"></div>
+  <form class="foot chatform" id="chatform" autocomplete="off">
+    <div class="chatchips" aria-label="물어볼 만한 질문">${CHAT_SAMPLES.map(s=>`<button type="button" data-chatq="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+    <div class="chatrow"><input id="chatin" type="text" maxlength="120" placeholder="오름에 대해 물어보세요" aria-label="질문 입력" enterkeyhint="send"><button class="btn main sm" type="submit" id="chatsend">보내기</button></div>
+  </form>`;
+}
+document.addEventListener('click', e => {
+  if(e.target.closest('#chatfab')) chatOpen();
+  else if(e.target.closest('[data-chatclose]')) chatOpen(false);
+  else if(e.target.closest('[data-chat]')) chatOpen(true);
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape') chatOpen(false); });
+document.addEventListener('submit', e => { if(e.target.id==='chatform'){ e.preventDefault(); chatSend(); } });
+document.addEventListener('click', e => { const c = e.target.closest('[data-chatq]'); if(c) chatSend(c.dataset.chatq); });
+
 /* ───── 알림 ───── */
 function push(el){
   el.innerHTML = `<div class="lockscr">
     <p class="clock">07:30</p><p class="date">여행 둘째 날 · 비 오는 아침</p>${wxStrip()}
-    <button class="pushcard" data-go="home">${mongi('rain')}<div><b>비 시작! 숙소에서 가까운 곳 3개 골라 놨어</b><span>눌러서 일정에 한 번에 담아 봐 <svg class="dropi" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 3 Q20 13 20 18 A8 8 0 0 1 4 18 Q4 13 12 3 Z" fill="#CFE6FF" stroke="#1C2226" stroke-width="2.6" stroke-linejoin="round"/><circle cx="9.5" cy="18" r="1.6" fill="#1C2226"/><circle cx="14.5" cy="18" r="1.6" fill="#1C2226"/><path d="M10 21 Q12 23 14 21" fill="none" stroke="#1C2226" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.5" cy="21" r="1.5" fill="#FFB5C8"/><circle cx="16.5" cy="21" r="1.5" fill="#FFB5C8"/></svg></span>
+    <button class="pushcard pulse" data-go="home">${mongi('rain')}<div><b>비 시작! 숙소에서 가까운 곳 3개 골라 놨어</b><span>눌러서 일정에 한 번에 담아 봐 <svg class="dropi" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 3 Q20 13 20 18 A8 8 0 0 1 4 18 Q4 13 12 3 Z" fill="#CFE6FF" stroke="#1C2226" stroke-width="2.6" stroke-linejoin="round"/><circle cx="9.5" cy="18" r="1.6" fill="#1C2226"/><circle cx="14.5" cy="18" r="1.6" fill="#1C2226"/><path d="M10 21 Q12 23 14 21" fill="none" stroke="#1C2226" stroke-width="1.8" stroke-linecap="round"/><circle cx="7.5" cy="21" r="1.5" fill="#FFB5C8"/><circle cx="16.5" cy="21" r="1.5" fill="#FFB5C8"/></svg></span>
       <div class="mini">${recommend().slice(0,3).map(o=>`<i>${esc(o.name)}</i>`).join('')}</div></div></button>
-    <p class="hint">알림을 눌러 봐 (하루 1회만 와)</p>
+    <p class="hint"><b>👆 처음이면 위 알림을 눌러서 시작해!</b>날궂이 제주는 비 오는 날 갈 곳을 골라 주는 앱이야.<br>(알림은 하루 1회만 와)</p>
   </div>`;
 }
 
@@ -852,6 +1271,17 @@ const NEEDS = [
   { k:'공유',     i:'📸', say:'사진과 이야기로 남기고 싶어' }
 ];
 const NEED_ICON = Object.fromEntries(NEEDS.map(n=>[n.k,n.i]));
+/* 마음 6칸 그림: 이모지 모양(😌 🎉 🤝 🧗 📖 📸)은 그대로, 몽이 그림체(두꺼운 검은 선 + 파스텔색)로 다시 그림 */
+const INK='#1C2226', S=`stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`, S3=`stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+const nsvg = b => `<svg viewBox="0 0 96 82" aria-hidden="true">${b}</svg>`;
+const NEED_ART = {
+  '휴식': nsvg(`<circle cx="48" cy="42" r="31" fill="#FFD9B8" ${S}/><path d="M30 41 Q37 48 44 41" fill="none" ${S}/><path d="M52 41 Q59 48 66 41" fill="none" ${S}/><path d="M41 57 Q48 63 55 57" fill="none" ${S}/><circle cx="29" cy="53" r="4.5" fill="#FFB5C8"/><circle cx="67" cy="53" r="4.5" fill="#FFB5C8"/>`),
+  '재미': nsvg(`<path d="M10 74 L26 30 L54 58 Z" fill="#FFD66B" ${S}/><path d="M19 52 L36 64 M24 40 L44 59" fill="none" ${S3}/><path d="M32 22 Q40 8 56 12" fill="none" stroke="#FF8FA8" stroke-width="4" stroke-linecap="round"/><path d="M42 36 Q62 24 70 6" fill="none" stroke="#6FB3AA" stroke-width="4" stroke-linecap="round"/><path d="M52 46 Q74 42 88 30" fill="none" stroke="#B9A5FF" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="12" r="4" fill="#FF8FA8"/><circle cx="84" cy="14" r="3.5" fill="#6FB3AA"/><circle cx="76" cy="40" r="3.5" fill="#FFB84D"/><path d="M80 24 L82 18 L84 24 L90 26 L84 28 L82 34 L80 28 L74 26Z" fill="#FFB84D" ${S3}/>`),
+  '관계': nsvg(`<rect x="3" y="28" width="16" height="30" rx="5" fill="#6FB3AA" ${S}/><rect x="77" y="28" width="16" height="30" rx="5" fill="#B9A5FF" ${S}/><path d="M19 32 L40 28 Q48 26 56 32 L66 40 L58 50 L40 48 L19 54Z" fill="#FFD9B8" ${S}/><path d="M77 32 L56 28 L38 40 L48 54 Q54 60 60 54 L77 54Z" fill="#FFE5CC" ${S}/><path d="M50 46 L56 52 M44 50 L50 56 M56 42 L62 48" fill="none" ${S3}/>`),
+  '도전': nsvg(`<path d="M6 76 L52 16 L92 76 Z" fill="#CFE8FF" ${S}/><path d="M52 16 L64 33 L56 31 L52 38 L46 29Z" fill="#fff" ${S3}/><line x1="52" y1="16" x2="52" y2="3" ${S3}/><path d="M52 3 L66 8 L52 13Z" fill="#FF8FA8" ${S3}/><circle cx="38" cy="40" r="6.5" fill="#FFD9B8" ${S3}/><path d="M40 47 L45 60 M42 51 L55 44 M45 60 L37 70 M45 60 L56 68" fill="none" ${S}/>`),
+  '자기성장': nsvg(`<path d="M48 20 Q28 10 6 17 L6 68 Q28 61 48 72 Q68 61 90 68 L90 17 Q68 10 48 20Z" fill="#C8EFE6" ${S}/><path d="M48 24 Q30 16 12 21 L12 62 Q30 57 48 66 Q66 57 84 62 L84 21 Q66 16 48 24Z" fill="#fff" ${S3}/><line x1="48" y1="24" x2="48" y2="66" ${S3}/><path d="M20 32 Q32 29 40 33 M20 42 Q32 39 40 43 M56 33 Q64 29 76 32 M56 43 Q64 39 76 42" fill="none" stroke="#6FB3AA" stroke-width="3" stroke-linecap="round"/>`),
+  '공유': nsvg(`<path d="M32 22 L36 12 L60 12 L64 22Z" fill="#B9A5FF" ${S}/><rect x="8" y="22" width="80" height="50" rx="11" fill="#FFD9B8" ${S}/><circle cx="48" cy="47" r="18" fill="#CFE8FF" ${S}/><circle cx="48" cy="47" r="8" fill="#fff" ${S3}/><circle cx="43" cy="42" r="2.6" fill="#fff"/><rect x="68" y="29" width="12" height="7" rx="2.5" fill="#FFE9A8" ${S3}/>`)
+};
 const josa = w => { const c = String(w).charCodeAt(String(w).length-1) - 0xAC00; return c>=0 && c<11172 && c%28 ? '을' : '를'; };
 /* 체험: 핵심 욕구가 맞으면 +3, 함께 채우는 욕구면 +2, 동행이 맞으면 +1 */
 function recommendExps(need, who, n=3){
@@ -882,15 +1312,19 @@ function tasteView(el){
   </div>
   <div class="foot tfoot">
     ${i>0?`<button class="btn sm ghost" id="tprev">‹ 이전</button>`:`<button class="btn sm ghost" data-go="home">홈으로</button>`}
-    <button class="btn main" id="tnext" ${cur?'':'disabled'}>${last?'추천 받기':'다음 ›'}</button>
+    <span class="tiny" style="flex:1;text-align:center;margin:0">${last?'고르면 바로 추천이 나와':'고르면 바로 다음 질문으로 넘어가'}</span>
+    ${cur?`<button class="btn sm ghost" id="tnext">${last?'추천 ›':'다음 ›'}</button>`:''}
   </div>`;
-  el.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{ taste.ans[Q.k]=b.dataset.opt; tasteView(el); });
+  /* 답을 누르면 '다음' 버튼 없이 바로 넘어가요 (눌린 답이 잠깐 보이도록 0.2초 뒤에) */
+  const next = () => { if(last) go('result'); else { taste.step++; tasteView(el); } };
+  el.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{
+    if(el._tlock) return; el._tlock = true;
+    taste.ans[Q.k]=b.dataset.opt;
+    el.querySelectorAll('[data-opt]').forEach(x=>x.classList.toggle('on', x===b));
+    setTimeout(()=>{ el._tlock = false; next(); }, 220);
+  });
   const pv=$('#tprev',el); if(pv) pv.onclick=()=>{ taste.step--; tasteView(el); };
-  $('#tnext',el).onclick=()=>{
-    if(!taste.ans[Q.k]) return;
-    if(!last){ taste.step++; tasteView(el); return; }
-    go('result');
-  };
+  const nx=$('#tnext',el); if(nx) nx.onclick=next;    // 이전으로 돌아와 이미 답한 칸에서만 보이는 보조 버튼
 }
 
 /* ───── 규칙 추천: 취향 답 → oreums.json에서 3곳 (점수표는 docs/추천규칙.md) ───── */
@@ -1010,6 +1444,7 @@ function setVote(name, v, why){
   const all = myVotes(), old = all[name] || null;
   if(v) all[name] = { v, why:why||null, who:WHO_TAG[taste.ans.who]||'', t:Date.now() }; else delete all[name];
   lsSet(FB_KEY, all); FB_DIRTY = true;
+  recPost('vote', name + ' ' + (v==='up' ? '좋아요' : v==='down' ? '별로예요' : '취소'));
   if(fbConf().mode==='server') sendVote(name, all[name]||null, old);
 }
 /* 이 오름에 더하거나 뺄 점수 (사실은 바꾸지 않고 순서만 바꿔요) */
@@ -1288,7 +1723,8 @@ function resultView(el){
     <div class="swipe" aria-label="${esc(nd.k)}에 맞는 실내 체험">${xs.map(x=>tileHtml(x.사진, x.아이콘, x.이름, `남는 것: ${x.남는것}`, 'exp', x.id, (x.욕구||[]).map(k=>NEED_ICON[k]+' '+k).join(' · '), true)).join('')}</div>`:''}
     <div class="rowh"><b>⛰️ ${rain?'지금 오를 수 있는 오름':'비 그친 뒤 · 오름 '+nOre+'곳'}</b></div>
     ${oreumPart}
-    <div class="actrow"><button class="btn mint" id="tcopy">📋 결과 복사하기</button></div>
+    <div class="actrow"><button class="btn mint" id="tcopy">📋 결과 복사하기</button><button class="btn" id="tinsta">📸 인스타에 올리기</button></div>
+    <p class="tiny" style="margin:-2px 0 8px">인스타는 글을 미리 채워 줄 수 없어서, 올릴 글을 복사한 뒤 인스타를 열어 줘</p>
     ${partnerSlot({ screen:'result', region:regionOf(first ? first.이름 : (places[0]||{}).name), wet:rain, kind:first?'오름':null })}
   </div>
   <div class="foot tfoot"><button class="btn sm ghost" id="tagain">✏️ 입력 바꾸기</button><button class="btn main" id="tredo">🔄 다시 받기</button></div>`;
@@ -1301,6 +1737,12 @@ function resultView(el){
   const cpBtn=$('#tcopy',el); if(cpBtn) cpBtn.onclick=()=>{
     const items = useAi ? AI_STATE.items.map(r=>({o:r.o, why:r.why})) : ruleRec.map(r=>({o:r.o, why:r.why.length ? whyTwo(r).join(', ') : '숙소에서 가까운 순으로 골랐어'}));
     copyText(resultText({ need:a.need, rain, xs, places, items }), '결과를 복사했어. 친구에게 붙여 넣어 봐'); };
+  const igBtn=$('#tinsta',el); if(igBtn) igBtn.onclick=()=>{   // 인스타 올릴 글(해시태그 포함)을 복사하고 인스타를 새 창으로 열어요
+    const names = [...xs.map(x=>x.이름), ...places.map(o=>o.name), ...(useAi ? AI_STATE.items.map(r=>r.o.이름) : ruleRec.map(r=>r.o.이름))].slice(0,4);
+    const link = /^https?:/.test(location.protocol) ? '\n' + location.origin + location.pathname : '';
+    const cap = `${rain?'비 오는 제주, 오늘은 이렇게 보내요 ☔':'비 그친 제주, 오늘은 여기로 가요 🌈'}\n${names.join(' · ')}\n\n사진과 이야기가 남는 하루 📸\n#날궂이제주 #비오는날제주 #제주여행 #제주감성 #제주비오는날${link}`;
+    copyText(cap, '인스타에 올릴 글을 복사했어. 인스타에서 붙여 넣어 줘');
+    setTimeout(()=>{ window.open('https://www.instagram.com/', '_blank', 'noopener'); }, 600); };
   const ta=$('#toafter',el); if(ta) ta.onclick=()=>{ taste.ans.weather='비 그친 뒤'; resultView(el); el.querySelector('.body').scrollTop=0; };
   const ask=$('#aiask',el); if(ask) ask.onclick=async()=>{
     AI_STATE.status='loading'; resultView(el);
@@ -1330,7 +1772,8 @@ function resultView(el){
    결제는 붙어 있지 않아. 패스는 "시연으로 켜 보기"만 되고, 숫자(지표)는 이 브라우저 안에만 남아. */
 const money = () => Object.assign({ pass:'off', freeAiTries:0, partnerSlot:'off', stormNoAds:true, prices:[] }, window.MONEY_CONFIG||{});
 const lsGet = (k, d) => { try{ const v = JSON.parse(localStorage.getItem(k)||'null'); return v==null ? d : v; }catch(e){ return d; } };
-const lsSet = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const lsSet = (k, v) => { if(AUTH.mode!=='user' && (k===FB_KEY || k===ST_KEY)) return;   /* 로그인 없이 쓰면 의견·지표 기록을 남기지 않아요 */
+  try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 const passSold = () => money().pass==='demo';                       // 패스를 파는 설정인가
 function passInfo(){ const p = lsGet('nalguji-pass', null); return p && p.until > Date.now() ? p : null; }
 const premiumOpen = () => !passSold() || !!passInfo();              // 패스를 안 팔면 모두 무료
@@ -1448,6 +1891,61 @@ function mixRainTiles(places, exps, expSub, expsFirst=false){
   const out = []; for(let i=0; i<Math.max(P.length, X.length); i++){ if(P[i]) out.push(P[i]); if(X[i]) out.push(X[i]); }
   return out.join('');
 }
+/* ───── 처음 한 번 보는 사용법 안내 (사진 + 3장). '건너뛰기'로 바로 나갈 수 있고, 홈 아래 '❓ 사용법'으로 다시 볼 수 있어요 ───── */
+const introSeen = () => { try{ return !!localStorage.getItem('nalguji-intro'); }catch(e){ return true; } };
+const INTRO = [
+  { img:'images/lock-bg.jpg', alt:'비 오는 날의 오름 그림', cap:'AI로 만든 느낌 그림',
+    t:'비 오는 날, 갈 곳은 몽이가 골라 줘', p:'날궂이 제주는 비 때문에 계획이 틀어진 날, 안 젖고 즐길 곳을 골라 주는 앱이야. 비가 그치면 오름까지 이어서 짜 줘.' },
+  { img:'images/oreums/yongnuni-oreum.jpg', alt:'용눈이오름 느낌 그림', cap:'AI로 만든 느낌 그림 · 실제와 달라',
+    t:'1. 오늘 마음을 골라', p:'휴식·재미·관계처럼 오늘 채우고 싶은 마음을 하나 고르거나, 질문 6개에 답하면 나한테 맞는 곳을 보여 줘.' },
+  { img:'images/oreums/saebyeol-oreum.jpg', alt:'새별오름 느낌 그림', cap:'AI로 만든 느낌 그림 · 실제와 달라',
+    t:'2. 담고, 3. 확정하면 끝!', p:'마음에 드는 곳을 ‘오늘 일정에 담기’ 하고 ‘이대로 확정!’을 누르면 오늘 코스가 완성돼. 모르겠으면 오른쪽 아래 💬 몽이에게 “뭐부터 해?”라고 물어봐.' }
+];
+function introView(el){
+  const first = !introSeen(); let i = 0;
+  const done = () => { try{ localStorage.setItem('nalguji-intro','1'); }catch(e){} go(first ? 'push' : 'home'); };
+  const paint = () => {
+    const s = INTRO[i], last = i===INTRO.length-1;
+    el.innerHTML = `<div class="body intro">
+      <div class="itop"><b>${i+1} / ${INTRO.length}</b><button class="btn sm ghost" type="button" id="iskip">건너뛰기 ›</button></div>
+      <figure class="pic"><img src="${s.img}" alt="${esc(s.alt)}"><figcaption>${esc(s.cap)}</figcaption></figure>
+      <h2>${esc(s.t)}</h2>
+      <p>${esc(s.p)}</p>
+      <div class="dots" aria-hidden="true">${INTRO.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
+      <div class="irow">${i>0?'<button class="btn sm ghost" type="button" id="iprev">‹ 이전</button>':''}<button class="btn main" type="button" id="inext">${last?'시작하기':'다음 ›'}</button></div>
+    </div>`;
+    $('#iskip',el).onclick = done;
+    $('#inext',el).onclick = () => { if(last) done(); else { i++; paint(); } };
+    const pv = $('#iprev',el); if(pv) pv.onclick = () => { i--; paint(); };
+  };
+  paint();
+}
+/* ───── 처음 쓰는 사람 안내: 홈 맨 위에 3단계, 닫으면 기억해요(홈 아래 '❓ 사용법'으로 다시 열어요) ───── */
+const guideOn = () => { try{ return !localStorage.getItem('nalguji-guide'); }catch(e){ return true; } };
+const guideHtml = () => `<section class="guide" aria-label="처음 쓰는 방법">
+    <h3>👋 처음이야? 3단계면 돼!</h3>
+    <ol>
+      <li><i>1</i><span><b>오늘 마음 고르기</b> — 아래 6칸 중 하나를 누르거나, 질문 6개에 답하면 나한테 맞는 곳을 골라 줘</span></li>
+      <li><i>2</i><span><b>갈 곳 고르기</b> — 마음에 드는 곳을 눌러서 <b>‘오늘 일정에 담기’</b></span></li>
+      <li><i>3</i><span><b>일정 확정</b> — ‘일정 바꾸기’에서 순서를 보고 <b>‘이대로 확정!’</b></span></li>
+    </ol>
+    <label class="gnomore"><input type="checkbox" id="gno"> 알겠어! 다음부터 이 창은 안 볼래</label>
+    <div class="grow"><button class="btn main" type="button" id="gstart">1단계 시작! 질문 6개 ›</button><button class="btn sm ghost" type="button" id="gclose">닫기</button></div>
+    <small>체크하지 않고 닫으면 다음에 열 때 또 물어볼게. 막히면 💬 몽이에게 “뭐부터 해?”라고 물어봐. 홈 아래 ❓ 사용법에서도 볼 수 있어.</small>
+  </section>`;
+/* 홈에 처음 들어올 때(앱을 켤 때마다 한 번) 띄우고, '다음부터 안 볼래'를 체크한 사람에게는 다시 묻지 않아요 */
+const guideShown = () => { try{ return !!sessionStorage.getItem('nalguji-guide-shown'); }catch(e){ return false; } };
+function guideMaybe(){
+  if(!guideOn() || guideShown()) return;
+  try{ sessionStorage.setItem('nalguji-guide-shown','1'); }catch(e){}
+  const s = $('#guidesheet'); s.innerHTML = guideHtml(); s.classList.add('on');
+  const b = $('#gstart', s); if(b) b.focus();
+}
+function guideClose(toTaste){
+  const ck = $('#gno'); if(ck && ck.checked){ try{ localStorage.setItem('nalguji-guide','1'); }catch(e){} }
+  const s = $('#guidesheet'); s.classList.remove('on'); s.innerHTML = '';
+  if(toTaste) go('taste');
+}
 /* ───── ① 홈 ───── */
 function home(el){
   const rainy = !(WX.live && !(WX.code>=51 && WX.code<=99));
@@ -1457,7 +1955,7 @@ function home(el){
     ${wxStrip(msg)}
     ${say('비 와도 괜찮아, 오늘 코스는 내가 짰어!')}
     <div class="rowh"><b>오늘은 어떤 마음이야?</b><button data-go="taste">취향까지 알려 주기 ›</button></div>
-    <div class="needs" role="group" aria-label="오늘 채우고 싶은 마음">${NEEDS.map(n=>`<button data-go="exp" data-arg="n:${n.k}" title="${esc(n.say)}"><i>${n.i}</i>${n.k}</button>`).join('')}</div>
+    <div class="needs" role="group" aria-label="오늘 채우고 싶은 마음">${NEEDS.map(n=>`<button data-go="exp" data-arg="n:${n.k}" title="${esc(n.say)}"><i class="mi">${NEED_ART[n.k]}</i>${n.k}</button>`).join('')}</div>
     <div class="rowh"><b>비 와서 더 좋은 곳</b><span><button data-go="exp">실내 체험 ${EXPS.length}개 ›</button><button data-go="map">지도 ›</button></span></div>
     <p class="tiny" style="margin:-4px 0 6px">🕳️ 동굴·숲·박물관 같은 곳과 🏠 실내 체험을 섞어 놨어</p>
     ${gpsStatusHtml()}
@@ -1477,8 +1975,15 @@ function home(el){
       </div>
     </div>
   </div>
-  <div class="foot"><button class="btn sm ghost" data-lang>🌐 ${LANG==='zh'?'中文':LANG==='en'?'English':'언어'}</button> <button class="btn sm" style="float:right" data-go="settings">⚙ 설정</button></div>`;
+  <div class="foot"><button class="btn sm ghost" data-lang>🌐 ${LANG==='zh'?'中文':LANG==='en'?'English':'언어'}</button> <button class="btn sm ghost" data-guide-open>❓ 사용법</button> <button class="btn sm" style="float:right" data-go="settings">⚙ 설정</button></div>`;
+  guideMaybe();
 }
+document.addEventListener('click', e => {
+  if(e.target.closest('#gstart')) guideClose(true);
+  else if(e.target.closest('#gclose') || e.target.id==='guidesheet') guideClose(false);
+  else if(e.target.closest('[data-guide-open]')){ go('intro'); }
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape' && $('#guidesheet').classList.contains('on')) guideClose(false); });
 /* ───── 추천 데이터: places.json(비 오는 날 폭포·동굴·숲·계곡) + oreums.json(비 그친 뒤 오름) ───── */
 let ITEMS = [];
 let LINKS = { 카카오:'https://map.kakao.com/link/search/', 네이버:'https://map.naver.com/p/search/' };
@@ -1593,7 +2098,8 @@ const POS = { '만장굴':[246,58], '비자림':[290,76], '천지연폭포':[176
               '군산오름':[96,160], '도두봉':[168,40], '송악산':[70,168], '영주산':[262,130], '비양봉':[58,92], '사라봉':[196,40], '큰노꼬메오름':[130,92],
               '물영아리오름':[264,140], '국립제주박물관':[190,46], '제주도립미술관':[172,86], '왈종미술관':[204,184],
               /* 실내 체험(실제 장소): 읍·면·동만 보고 어림잡은 자리 */
-              '넥슨뮤지엄 (옛 넥슨컴퓨터박물관)':[152,64], '제주항공우주박물관':[88,140] };
+              '넥슨뮤지엄 (옛 넥슨컴퓨터박물관)':[152,64], '아쿠아플라넷 제주':[322,148],
+              '아르떼뮤지엄 제주':[108,70], '빛의 벙커':[306,126], '본태박물관':[100,146], '오설록 티 뮤지엄':[84,138], '테디베어박물관':[112,166] };
 /* 핀 색과 모양: 비 오는 날 장소 = 주황 동그라미, 실내 체험 = 보라 네모, 오름 = 회색 세모 (색을 못 봐도 모양으로 구분) */
 const PIN_COL = o => o.group==='after' ? '#9AA7A3' : o.group==='exp' ? '#9B87F5' : '#E8913A';
 function pinDot(o, x, y){
@@ -1711,7 +2217,7 @@ function place(el, name){
     <button class="btn" data-go="map">다른 곳 볼래</button>
   </div>`;
   const add = el.querySelector('#addplan');
-  if(add) add.onclick=()=>{ state.plan.push(o.name); toast('일정에 담았어! 순서를 맞춰 보자'); go('plan'); };
+  if(add) add.onclick=()=>{ state.plan.push(o.name); recPost('plan', o.name); toast('일정에 담았어! 순서를 맞춰 보자'); go('plan'); };
 }
 
 /* ───── 비 오는 날 실내 체험 (experiences.json) ───── */
@@ -1744,6 +2250,7 @@ function expView(el, arg){
       <div class="meta"><span>⏱ 대략 ${esc(x.대략_분)}분</span><span>📍 ${esc(x.지역)}</span><span>👥 ${esc((x.누구와||[]).join('·'))}</span><span>💳 가격은 곳마다 달라</span></div>
       ${x.예?`<p>💡 ${esc(x.예)}</p>`:''}
       ${x.확인?`<p>⚠ ${esc(x.확인)}</p>`:''}
+      ${x.실제장소?`<a class="mlink ratelink" href="${LINKS.네이버}${encodeURIComponent(x.검색어||x.이름)}" target="_blank" rel="noopener">⭐ 네이버에서 별점·후기 바로 보기</a>`:''}
       <div class="mlinks sm">${mapLinks(q(x))}</div>
     </div>`).join('') || `<div class="empty">${mongi('rain')}<p><b>여기에 맞는 체험이 아직 없어.</b></p></div>`}
     <p class="tiny">${esc(EXP_META.비고||'')}</p>
@@ -1835,25 +2342,501 @@ function settings(el){
   $('#from',el).onchange=e=>{ s.from=e.target.value; };
   el.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{ s.who=b.dataset.who; settings(el); });
   $('#save',el).onclick=()=>{ saveSettings(); toast('저장했어!'); go('home'); };
+  accountCard(el);
 }
 
+/* ───── 가입·로그인 ─────
+   처음 화면에서 '로그인 없이 쓰기' / '로그인하고 쓰기'를 골라요. (이 탭을 닫을 때까지 기억해요)
+   · 로그인 없이: 지금처럼 쓰고, 서버에도 이 기기에도 기록(의견·지표·질문)을 남기지 않아요.
+   · 로그인하고: 아이디·비밀번호만으로 가입해요. 비밀번호는 서버가 해시해서 저장하고, 가입자·기록은 서버의 JSON 파일에만 있어요.
+   브라우저에는 로그인 확인용 임시 열쇠만 두고(창을 닫으면 사라져요), 비밀번호는 어디에도 저장하지 않아요. */
+const AUTH = { mode:null, id:null, token:null, admin:false };
+try{ AUTH.mode = sessionStorage.getItem('nalguji-entry'); const a = JSON.parse(sessionStorage.getItem('nalguji-auth')||'null'); if(a && a.token){ AUTH.id=a.id; AUTH.token=a.token; AUTH.admin=!!a.admin; } if(AUTH.mode==='user' && !AUTH.token) AUTH.mode = null; }catch(e){}
+const authConf = () => window.AUTH_CONFIG || {};
+const authOn = () => !!authConf().endpoint;
+function authSet(mode, id, token, admin){
+  AUTH.mode = mode; AUTH.id = id||null; AUTH.token = token||null; AUTH.admin = !!admin && !!token;
+  try{ if(mode) sessionStorage.setItem('nalguji-entry', mode); else sessionStorage.removeItem('nalguji-entry');
+       if(token) sessionStorage.setItem('nalguji-auth', JSON.stringify({ id, token, admin:!!admin })); else sessionStorage.removeItem('nalguji-auth'); }catch(e){}
+}
+/* ───── Supabase 연결 ─────
+   config.js 의 AUTH_CONFIG.supabase { url, key } 가 있으면, 가입·로그인·기록·관리자 요청을 Supabase 로 보내요. (없으면 아래 옛 방식의 테스트 서버 주소를 써요)
+   key 는 '공개용(publishable)' 키뿐이에요. 관리자용(secret / service_role) 키는 이 파일 어디에도 없고, 넣으면 안 돼요.
+   남의 데이터를 못 보게 하는 건 이 키가 아니라 Supabase 의 접근 규칙(RLS)이에요. 표와 규칙은 docs/supabase-schema.sql 에 있어요.
+   비밀번호는 Supabase 가 해시해서 저장하고, 이 앱은 저장하지 않아요. 아이디는 '아이디@members.nalguji.app' 형태의 내부용 이메일로 바꿔 보내요. */
+const SB = () => (window.AUTH_CONFIG && window.AUTH_CONFIG.supabase && window.AUTH_CONFIG.supabase.url) ? window.AUTH_CONFIG.supabase : null;
+const sbEmail = id => id + '@members.nalguji.app';
+const SB_EDIT = { 'oreums.json':['왕복_분','정상까지_분','난이도','추천계절','비오는날_가능','한줄소개','확인필요'], 'places.json':['주차','머무는_분','아이_등급','비오는날_포인트'] };
+const SB_KEY = { 'oreums.json':'오름', 'places.json':'장소' };
+async function sbRefresh(){
+  const s = SB(), rt = sessionStorage.getItem('nalguji-rt'); if(!rt) return false;
+  try{ const r = await fetch(s.url + '/auth/v1/token?grant_type=refresh_token', { method:'POST', headers:{ apikey:s.key, 'Content-Type':'application/json' }, body:JSON.stringify({ refresh_token:rt }) });
+    if(!r.ok) return false; const d = await r.json(); AUTH.token = d.access_token; sessionStorage.setItem('nalguji-rt', d.refresh_token);
+    const a = JSON.parse(sessionStorage.getItem('nalguji-auth')||'{}'); a.token = d.access_token; sessionStorage.setItem('nalguji-auth', JSON.stringify(a)); return true;
+  }catch(e){ return false; }
+}
+async function sbReq(method, path, body, token){
+  const s = SB();
+  const one = async () => { const h = { apikey:s.key, 'Content-Type':'application/json' }; const t = token===undefined ? AUTH.token : token; if(t) h.Authorization = 'Bearer ' + t;
+    if(method==='POST' && path.startsWith('/rest/v1/') && !path.startsWith('/rest/v1/rpc/')) h.Prefer = 'return=minimal';
+    const r = await fetch(s.url + path, { method, headers:h, body: body===undefined ? undefined : JSON.stringify(body) });
+    let d = null; try{ d = await r.json(); }catch(e){} return { ok:r.ok, status:r.status, data:d }; };
+  try{ let r = await one();
+    if(r.status===401 && !token && AUTH.token && /JWT/i.test((r.data && r.data.message)||'')){ if(await sbRefresh()) r = await one(); }
+    return r;
+  }catch(e){ return { ok:false, status:0, data:null }; }
+}
+const sbFail = (r, msg) => ({ ok:false, status:r.status||0, data:{ 오류: (r.data && r.data.message && /관리자|없는|쓸 수|지울 수|가입 정보/.test(r.data.message)) ? r.data.message : (msg || (r.status===0 ? '서버에 연결할 수 없어. 잠시 뒤에 다시 해 줘' : '요청하지 못했어')) } });
+const sbOk = d => ({ ok:true, status:200, data:d });
+/* 원본 + 관리자가 추가한 것 − 관리자가 삭제한 것, 그 위에 고친 값 덧씌우기 (doc = { edits:{이름:{칸:값}}, added:[…], deleted:[이름…] }) */
+function sbMerge(file, orig, doc){
+  doc = doc || {}; const key = SB_KEY[file], del = doc.deleted || [], add = doc.added || [], ed = doc.edits || {};
+  const list = (orig[key]||[]).concat(add).filter(i => !del.includes(i.이름)).map(i => ed[i.이름] ? Object.assign({}, i, ed[i.이름]) : i);
+  return Object.assign({}, orig, { [key]: list });
+}
+async function sbDocs(){
+  const r = await sbReq('GET', '/rest/v1/data_overrides?select=file,doc'); const o = {};
+  if(r.ok && Array.isArray(r.data)) r.data.forEach(x => { o[x.file] = x.doc || {}; }); return o;
+}
+async function sbOrig(file){ try{ const r = await fetch(file); return r.ok ? await r.json() : null; }catch(e){ return null; } }
+async function sbHistory(){
+  const r = await sbReq('GET', '/rest/v1/data_history?select=t,admin,file,name,field,old,new,revert&order=id.asc&limit=300');
+  return (r.ok && Array.isArray(r.data)) ? r.data.map(h => ({ t:h.t, admin:h.admin, file:h.file, 이름:h.name, field:h.field, old:h.old, new:h.new, 되돌림:h.revert })) : [];
+}
+const sbDiff = ['쉬움','보통','어려움'], sbRain = ['가능','조건부','불가'];
+async function sbApi(path, body, method){
+  method = method || (body ? 'POST' : 'GET');
+  const qi = path.indexOf('?'), p = qi<0 ? path : path.slice(0,qi), q = new URLSearchParams(qi<0 ? '' : path.slice(qi+1));
+  // ── 가입·로그인
+  if(p==='/auth/signup'){
+    const id = String(body.id||'').trim().toLowerCase(), pw = String(body.pw||'');
+    if(!/^[a-z0-9_]{4,20}$/.test(id)) return { ok:false, status:400, data:{ 오류:'아이디는 영어 소문자·숫자·_ 4~20자로 써 줘' } };
+    if(id==='admin') return { ok:false, status:400, data:{ 오류:'쓸 수 없는 아이디야' } };
+    if(pw.length<8 || pw.length>64) return { ok:false, status:400, data:{ 오류:'비밀번호는 8~64자로 써 줘' } };
+    const r = await sbReq('POST', '/auth/v1/signup', { email:sbEmail(id), password:pw, data:{ username:id } });
+    if(r.ok) return sbOk({ 성공:true });
+    const m = JSON.stringify(r.data||{});
+    if(r.status===429) return { ok:false, status:429, data:{ 오류:'잠깐 쉬었다가 다시 해 줘' } };
+    if(/already|registered|exists/i.test(m)) return { ok:false, status:409, data:{ 오류:'이미 있는 아이디야. 다른 걸로 해 줘' } };
+    if(/password/i.test(m)) return { ok:false, status:400, data:{ 오류:'비밀번호가 너무 쉬워. 더 길게 써 줘' } };
+    return sbFail(r, '가입하지 못했어. 아이디를 확인해 줘');
+  }
+  if(p==='/auth/login'){
+    const id = String(body.id||'').trim().toLowerCase();
+    const r = await sbReq('POST', '/auth/v1/token?grant_type=password', { email:sbEmail(id), password:String(body.pw||'') }, '');
+    if(!r.ok || !r.data || !r.data.access_token) return { ok:false, status:r.status||0, data:{ 오류: r.status===0 ? '로그인 서버에 연결할 수 없어. 잠시 뒤에 다시 해 줘' : (r.status===429 ? '잠깐 쉬었다가 다시 해 줘' : '아이디나 비밀번호가 맞지 않아') } };
+    const t = await sbReq('POST', '/rest/v1/rpc/touch_login', {}, r.data.access_token);
+    if(!t.ok || !t.data) return { ok:false, status:403, data:{ 오류:'가입 정보를 찾지 못했어. 다시 가입해 줘' } };
+    try{ sessionStorage.setItem('nalguji-rt', r.data.refresh_token||''); }catch(e){}
+    return sbOk({ id:t.data.id, token:r.data.access_token, admin:!!t.data.admin });
+  }
+  if(p==='/auth/logout'){ const r = await sbReq('POST', '/auth/v1/logout', {}); try{ sessionStorage.removeItem('nalguji-rt'); }catch(e){} return sbOk({ 성공:true }); }
+  if(p==='/auth/me'){ const r = await sbReq('GET', '/auth/v1/user'); return r.ok ? sbOk({}) : { ok:false, status:r.status, data:{} }; }
+  // ── 내 질문·일정·의견 기록
+  if(p==='/records'){
+    if(method==='POST'){ const r = await sbReq('POST', '/rest/v1/activity', { type:body.type, text:String(body.text||'').slice(0,300) }); return r.ok ? sbOk({ 성공:true }) : sbFail(r, '기록하지 못했어'); }
+    const r = await sbReq('GET', '/rest/v1/activity?select=type,text,t&order=t.desc&limit=15'); return r.ok ? sbOk({ 기록:(r.data||[]).reverse() }) : sbFail(r, '기록을 불러오지 못했어');
+  }
+  if(p==='/records/clear'){ const r = await sbReq('DELETE', '/rest/v1/activity?id=gt.0'); return r.ok ? sbOk({ 성공:true }) : sbFail(r, '지우지 못했어'); }
+  // ── 내 추천 기록
+  if(p==='/recs'){
+    if(method==='POST'){ const d = Object.assign({}, body, { 결과: (body.추천||[]).length ? '코스' : '없음' }); const r = await sbReq('POST', '/rest/v1/recommendations', { data:d }); return r.ok ? sbOk({ 성공:true }) : sbFail(r, '저장하지 못했어'); }
+    const r = await sbReq('GET', '/rest/v1/recommendations?select=id,created_at,data&order=created_at.asc&limit=200');
+    return r.ok ? sbOk({ 기록:(r.data||[]).map(x => Object.assign({}, x.data, { id:x.id, 일시:x.created_at })) }) : sbFail(r, '기록을 불러오지 못했어');
+  }
+  if(p==='/recs/delete'){ const r = await sbReq('DELETE', '/rest/v1/recommendations?id=eq.' + encodeURIComponent(body.id)); return r.ok ? sbOk({ 성공:true }) : sbFail(r, '지우지 못했어'); }
+  if(p==='/recs/clear'){ const r = await sbReq('DELETE', '/rest/v1/recommendations?id=not.is.null'); return r.ok ? sbOk({ 성공:true }) : sbFail(r, '지우지 못했어'); }
+  // ── 관리자 (함수·표 안에서 요청마다 관리자인지 다시 확인해요)
+  if(p==='/admin/members'){ const r = await sbReq('POST', '/rest/v1/rpc/admin_members', {}); return r.ok ? sbOk(r.data) : sbFail(r, '불러오지 못했어'); }
+  if(p==='/admin/member'){ const r = await sbReq('POST', '/rest/v1/rpc/admin_member', { p_username:q.get('id') }); return r.ok ? sbOk(r.data) : sbFail(r, '불러오지 못했어'); }
+  if(p==='/admin/unlock') return sbOk({ 성공:true });
+  if(p==='/admin/delete-member'){ const r = await sbReq('POST', '/rest/v1/rpc/admin_delete_member', { p_username:body.id }); return r.ok ? sbOk({ 성공:true }) : sbFail(r, '지우지 못했어'); }
+  if(p==='/admin/stats'){ const r = await sbReq('POST', '/rest/v1/rpc/admin_stats', { p_names: ITEMS.map(i => i.name) }); return r.ok ? sbOk(r.data) : sbFail(r, '불러오지 못했어'); }
+  if(p==='/admin/log'){ const r = await sbReq('GET', '/rest/v1/admin_log?select=t,admin,what&order=id.desc&limit=40'); return r.ok ? sbOk({ 로그:(r.data||[]).reverse() }) : sbFail(r, '불러오지 못했어'); }
+  if(p==='/admin/data' && method==='GET'){
+    const docs = await sbDocs(), o = {}, del = {};
+    for(const f of Object.keys(SB_EDIT)){ const orig = await sbOrig(f); if(!orig) return { ok:false, status:500, data:{ 오류:'원본 자료를 못 읽었어' } }; o[f] = sbMerge(f, orig, docs[f])[SB_KEY[f]]; del[f] = (docs[f] && docs[f].deleted) || []; }
+    return sbOk({ 삭제됨:del, 편집칸:SB_EDIT, 데이터:o, 이력:await sbHistory() });
+  }
+  if(p.startsWith('/admin/data/')){
+    const f = String(body.file || ''), docs = await sbDocs();
+    const save = async (file, doc, log, hist) => { const r = await sbReq('POST', '/rest/v1/rpc/admin_save_data', { p_file:file, p_doc:doc, p_log:log, p_hist:hist||null }); return r.ok ? sbOk({ 성공:true }) : sbFail(r, '저장하지 못했어'); };
+    const cloneDoc = file => { const d = JSON.parse(JSON.stringify(docs[file] || {})); d.edits = d.edits || {}; d.added = d.added || []; d.deleted = d.deleted || []; return d; };
+    const curOf = async (file, n) => { const orig = await sbOrig(file); return orig ? sbMerge(file, orig, docs[file])[SB_KEY[file]].find(i => i.이름===n) : null; };
+    if(p==='/admin/data/update' || p==='/admin/data/revert'){
+      let n, field, val, old, rev = false, file = f;
+      if(p==='/admin/data/update'){
+        n = String(body.이름||''); field = String(body.field||''); val = body.value;
+        if(!SB_EDIT[file] || !SB_EDIT[file].includes(field)) return { ok:false, status:400, data:{ 오류:'고칠 수 없는 칸이야' } };
+        const cur = await curOf(file, n); if(!cur) return { ok:false, status:404, data:{ 오류:'없는 항목이야' } };
+        if(field==='난이도' && !sbDiff.includes(val)) return { ok:false, status:400, data:{ 오류:'난이도는 쉬움·보통·어려움 중에서 골라 줘' } };
+        if(field==='비오는날_가능' && !sbRain.includes(val)) return { ok:false, status:400, data:{ 오류:'가능·조건부·불가 중에서 골라 줘' } };
+        if(field==='확인필요') val = (Array.isArray(val) ? val : []).slice(0,20).map(String); else if(typeof val==='string') val = val.slice(0,300);
+        old = cur[field] == null ? null : cur[field];
+      } else {
+        const hl = await sbHistory(), ix = +body.index; if(!(ix>=0 && ix<hl.length)) return { ok:false, status:404, data:{ 오류:'없는 이력이야' } };
+        const h = hl[ix]; file = h.file; n = h.이름; field = h.field; val = h.old; rev = true;
+        const cur = await curOf(file, n); old = cur && cur[field] != null ? cur[field] : null;
+      }
+      const d = cloneDoc(file); d.edits[n] = d.edits[n] || {}; d.edits[n][field] = val;
+      return save(file, d, (rev ? '데이터 되돌리기: ' : '데이터 수정: ') + file + ' / ' + n + ' / ' + field, { 이름:n, field, old, new:val, 되돌림:rev });
+    }
+    if(!SB_KEY[f]) return { ok:false, status:400, data:{ 오류:'없는 자료야' } };
+    const orig = await sbOrig(f), names = new Set((orig ? sbMerge(f, orig, docs[f])[SB_KEY[f]] : []).map(i => i.이름)), d = cloneDoc(f);
+    if(p==='/admin/data/add'){
+      const it = body.item || {}, n = String(it.이름||'').trim();
+      if(n.length<1 || n.length>30) return { ok:false, status:400, data:{ 오류:'이름은 1~30자로 써 줘' } };
+      if(names.has(n)) return { ok:false, status:409, data:{ 오류:'같은 이름이 이미 있어' } };
+      const allow = f==='oreums.json' ? ['지역','위치','정상까지_분','왕복_분','난이도','추천계절','비오는날_가능','한줄소개','어울리는_동행','분위기'] : ['종류','위치','주소','주차','머무는_분','아이_등급','비오는날_포인트'];
+      const nw = { 이름:n }; let bad = '';
+      for(const k of allow){ const v = it[k]; if(v==null || String(v).trim()==='') continue;
+        if(k==='어울리는_동행' || k==='분위기') nw[k] = String(v).split(/[,，、]/).map(s=>s.trim()).filter(Boolean).slice(0,8);
+        else if(k==='정상까지_분' || k==='머무는_분'){ if(/^\d+$/.test(String(v).trim())) nw[k] = +String(v).trim(); else bad = k + ' 는 숫자로 써 줘'; }
+        else nw[k] = String(v).trim().slice(0,300); }
+      if(bad) return { ok:false, status:400, data:{ 오류:bad } };
+      if(nw.난이도 && !sbDiff.includes(nw.난이도)) return { ok:false, status:400, data:{ 오류:'난이도는 쉬움·보통·어려움 중에서 골라 줘' } };
+      if(nw.비오는날_가능 && !sbRain.includes(nw.비오는날_가능)) return { ok:false, status:400, data:{ 오류:'비 오는 날은 가능·조건부·불가 중에서 골라 줘' } };
+      if(f==='oreums.json'){ nw.확인필요 = ['관리자가 직접 추가한 항목이라 값이 아직 확인되지 않았어']; nw.자료상태 = '관리자 추가'; }
+      d.added.push(nw); return save(f, d, '데이터 추가: ' + f + ' / ' + n);
+    }
+    const n = String(body.이름||'');
+    if(p==='/admin/data/delete'){ if(!names.has(n)) return { ok:false, status:404, data:{ 오류:'없는 항목이야' } }; d.deleted.push(n); return save(f, d, '데이터 삭제: ' + f + ' / ' + n); }
+    if(p==='/admin/data/restore'){ d.deleted = d.deleted.filter(x => x!==n); return save(f, d, '데이터 복원: ' + f + ' / ' + n); }
+  }
+  return { ok:false, status:404, data:{ 오류:'없는 주소야' } };
+}
+async function authCall(path, body, method){
+  if(SB()) return sbApi('/auth' + path, body, method);
+  const c = authConf(), h = { 'Content-Type':'application/json' }; if(AUTH.token) h.Authorization = 'Bearer ' + AUTH.token;
+  try{
+    const r = await fetch(c.endpoint + path, { method: method||'POST', headers:h, body: body ? JSON.stringify(body) : undefined });
+    let d = {}; try{ d = await r.json(); }catch(e){}
+    return { ok:r.ok, status:r.status, data:d };
+  }catch(e){ return { ok:false, status:0, data:{ 오류:'로그인 서버에 연결할 수 없어. 잠시 뒤에 다시 해 줘' } }; }
+}
+/* 로그인한 사람만, 몽이에게 한 질문·일정에 담은 곳·👍👎를 서버 기록에 남겨요 (로그인 없이 쓰면 아무것도 보내지 않아요) */
+function recPost(type, text){
+  const u = authConf().recordsEndpoint; if(AUTH.mode!=='user' || !AUTH.token || !u) return;
+  if(SB()){ sbApi('/records', { type, text }, 'POST'); return; }
+  fetch(u, { method:'POST', headers:{ 'Content-Type':'application/json', Authorization:'Bearer '+AUTH.token }, body:JSON.stringify({ type, text:String(text).slice(0,300) }) }).catch(()=>{});
+}
+function gateView(el){
+  el.innerHTML = `<div class="body" style="display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;padding:30px 24px">
+    <div style="width:120px;margin:0 auto" aria-hidden="true">${mongi('sun')}</div>
+    <h2 style="margin:4px 0 0">몽이랑 어떻게 쓸래?</h2>
+    <button class="btn main" type="button" id="gGuest" style="width:100%">로그인 없이 쓰기<br><small style="font-weight:500">지금처럼 바로 써. 기록은 남기지 않아</small></button>
+    <button class="btn mint" type="button" id="gUser" style="width:100%">로그인하고 쓰기<br><small style="font-weight:500">몽이한테 한 질문과 담은 일정이 내 기록으로 남아</small></button>
+    <p class="tiny">가입은 아이디와 비밀번호만 받아. 이름·전화번호·이메일은 묻지 않아.</p></div>`;
+  $('#gGuest',el).onclick = () => { authSet('guest'); go('push'); };
+  $('#gUser',el).onclick = () => go('auth');
+}
+function authView(el){
+  let tab = 'login';
+  const paint = () => {
+    const on = authOn(), signup = tab==='signup';
+    el.innerHTML = `${bar('로그인하고 쓰기','gate')}
+    <div class="body" style="padding:16px 22px">
+      <div class="chips" role="tablist"><button class="chip ${!signup?'on':''}" type="button" data-tab="login">로그인</button><button class="chip ${signup?'on':''}" type="button" data-tab="signup">가입</button></div>
+      ${on ? '' : '<p class="tiny" role="alert">지금은 로그인 서버가 연결돼 있지 않아서 로그인할 수 없어. ‘로그인 없이 쓰기’로 들어가 줘.</p>'}
+      <form id="af" autocomplete="on" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+        <label>아이디<br><input id="aid" name="username" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false" placeholder="영어 소문자·숫자·_ 4~20자" style="width:100%;min-height:44px;font-size:16px;border:3px solid var(--ink);border-radius:12px;padding:0 12px"></label>
+        <label>비밀번호<br><input id="apw" name="password" type="password" autocomplete="${signup?'new-password':'current-password'}" maxlength="64" placeholder="8자 이상" style="width:100%;min-height:44px;font-size:16px;border:3px solid var(--ink);border-radius:12px;padding:0 12px"></label>
+        ${signup ? `<label>비밀번호 한 번 더<br><input id="apw2" type="password" autocomplete="new-password" maxlength="64" style="width:100%;min-height:44px;font-size:16px;border:3px solid var(--ink);border-radius:12px;padding:0 12px"></label>` : ''}
+        <p id="aerr" role="alert" class="tiny" style="color:#B3261E;min-height:18px"></p>
+        <button class="btn main" type="submit" id="asub" ${on?'':'disabled'}>${signup?'가입하고 시작하기':'로그인'}</button>
+      </form>
+      <p class="tiny">${signup?'이름·전화번호·이메일은 받지 않아. 비밀번호는 서버가 되돌릴 수 없게 바꿔서 저장해서, 나도 볼 수 없어.':'비밀번호를 잊으면 찾을 방법이 없어. 새 아이디로 가입해 줘.'}</p>
+    </div>`;
+    el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; paint(); });
+    $('#af',el).onsubmit = async ev => {
+      ev.preventDefault();
+      const id = $('#aid',el).value.trim().toLowerCase(), pw = $('#apw',el).value, err = $('#aerr',el), btn = $('#asub',el);
+      if(!id || !pw){ err.textContent = '아이디와 비밀번호를 써 줘'; return; }
+      if(signup && pw !== $('#apw2',el).value){ err.textContent = '비밀번호 두 개가 달라. 다시 확인해 줘'; return; }
+      btn.disabled = true; err.textContent = '';
+      if(signup){ const s = await authCall('/signup', { id, pw }); if(!s.ok){ err.textContent = s.data.오류 || '가입하지 못했어'; btn.disabled = false; return; } }
+      const r = await authCall('/login', { id, pw });
+      if(!r.ok){ err.textContent = r.data.오류 || '로그인하지 못했어'; btn.disabled = false; return; }
+      authSet('user', r.data.id, r.data.token, r.data.admin); toast(`${r.data.id}님, 반가워!`); go('push');
+    };
+  };
+  paint();
+}
+/* 설정 화면 맨 위: 지금 어떻게 쓰는 중인지, 로그인·로그아웃, 내 기록 */
+function accountCard(el){
+  const box = document.createElement('div'); box.className = 'setrow'; box.style.cssText = 'flex-wrap:wrap;gap:8px';
+  const user = AUTH.mode==='user';
+  box.innerHTML = user
+    ? `<div>${esc(AUTH.id)}님으로 쓰는 중<small>질문·담은 일정·의견이 내 기록으로 남아</small></div><div style="display:flex;gap:6px"><button class="btn sm" type="button" id="acRecs">내 추천 기록</button>${AUTH.admin ? '<button class="btn sm" type="button" id="acAdm">관리자</button>' : ''}<button class="btn sm" type="button" id="acRec">질문 기록</button><button class="btn sm" type="button" id="acOut">로그아웃</button></div><div id="acList" class="tiny" style="flex-basis:100%"></div>`
+    : `<div>로그인 없이 쓰는 중<small>기록을 남기지 않아</small></div><button class="btn sm" type="button" id="acIn">로그인하기</button>`;
+  const body = el.querySelector('.body'); const first = body.querySelector('.say, .bubble, p'); body.insertBefore(box, first ? first.nextSibling : body.firstChild);
+  if(!user){ $('#acIn',box).onclick = () => { authSet(null); go('gate'); }; return; }
+  $('#acRecs',box).onclick = () => go('myrecs'); const adm = $('#acAdm',box); if(adm) adm.onclick = () => go('admin');
+  $('#acOut',box).onclick = async () => { await authCall('/logout', {}); authSet(null); go('gate'); };
+  $('#acRec',box).onclick = async () => {
+    const l = $('#acList',box);
+    const rr = SB() ? (await sbApi('/records', null, 'GET')).data : await fetch(authConf().recordsEndpoint, { headers:{ Authorization:'Bearer '+AUTH.token } }).then(x=>x.json()).catch(()=>null);
+    const rows = (rr && rr.기록) || [];
+    l.innerHTML = rows.length ? rows.slice(-15).reverse().map(x => `${esc(x.t.slice(5,16).replace('T',' '))} · ${({chat:'몽이 질문',plan:'일정에 담음',vote:'의견'})[x.type]||esc(x.type)}: ${esc(x.text)}`).join('<br>') + `<br><button class="btn sm" type="button" id="acClr" style="margin-top:6px">기록 모두 지우기</button>` : '아직 기록이 없어';
+    const c = $('#acClr',l); if(c) c.onclick = async () => { if(SB()) await sbApi('/records/clear', {}, 'POST'); else await fetch(authConf().recordsEndpoint + '/clear', { method:'POST', headers:{ Authorization:'Bearer '+AUTH.token } }).catch(()=>{}); l.textContent = '기록을 지웠어'; };
+  };
+}
+/* ───── 내 추천 기록 (로그인한 사람만) ─────
+   몽이가 코스를 추천할 때마다 서버(recommendations.json)에 자동으로 남고, 내 아이디 것만 보여요. 로그인 없이 쓰면 아무것도 저장하지 않아요. */
+async function apiCall(path, body, method){
+  if(SB() && /^\/(recs|admin)/.test(path)) return sbApi(path, body, method);
+  const h = { 'Content-Type':'application/json' }; if(AUTH.token) h.Authorization = 'Bearer ' + AUTH.token;
+  try{ const r = await fetch(path, { method: method || (body ? 'POST' : 'GET'), headers:h, body: body ? JSON.stringify(body) : undefined });
+       let d = {}; try{ d = await r.json(); }catch(e){} return { ok:r.ok, status:r.status, data:d };
+  }catch(e){ return { ok:false, status:0, data:{ 오류:'서버에 연결할 수 없어' } }; }
+}
+const recsUrl = p => (authConf().recsEndpoint || '') + (p||'');
+function recSave(c, m){
+  if(AUTH.mode!=='user' || !AUTH.token || !authConf().recsEndpoint || !m) return;
+  const ok = m.kind==='course';
+  const 추천 = ok ? m.stops.map((o,i) => ({ 순서:i+1, 오름:o.이름, 이유:String((m.reasons && m.reasons[o.이름]) || ccReason(o,c)) })) : [];
+  const 안내 = ok ? m.notes.filter(n => n!==CC_NOTE_DATA).slice(0,3) : (m.text ? [m.text] : []);
+  apiCall(recsUrl(), { 조건:{ 이동수단:c.how, 가능한_시간:c.time, 동행:c.who, ...(c.rain ? { 날씨:'비 오는 날' } : {}) }, 방식: ok && m.src==='ai' ? 'AI' : '규칙', 추천, 안내 }).catch(()=>{});
+}
+const ccFinish0 = ccFinish;
+ccFinish = async function(c){ const m = await ccFinish0(c); try{ recSave(c, m); }catch(e){} return m; };
+const fmtT = s => String(s||'').slice(0,16).replace('T',' ');
+const condText = c => [c.이동수단, c.가능한_시간, c.동행, c.날씨].filter(Boolean).join(' · ');
+async function myRecsView(el){
+  if(AUTH.mode!=='user'){ go('gate'); return; }
+  el.innerHTML = `${bar('내 추천 기록','settings')}<div class="body"><p class="tiny">불러오는 중…</p></div>`;
+  const r = await apiCall(recsUrl(), null, 'GET'), rows = ((r.data && r.data.기록) || []).slice().reverse();
+  el.innerHTML = `${bar('내 추천 기록','settings')}<div class="body">
+    <p class="tiny">몽이가 코스를 추천해 줄 때마다 자동으로 남아. 나만 볼 수 있어.</p>
+    ${r.ok ? '' : `<p class="tiny" role="alert">${esc(r.data.오류||'기록을 불러오지 못했어')}</p>`}
+    ${rows.length ? rows.map(x => `<button class="setrow" type="button" data-go="myrec" data-arg="${esc(x.id)}" style="width:100%;text-align:left;cursor:pointer;background:#fff;border:3px solid var(--ink);border-radius:14px;margin:8px 0">
+      <div><b>${esc(fmtT(x.일시))}</b> · ${esc(condText(x.조건||{}))}<small>${x.결과==='코스' ? esc((x.추천||[]).map(o=>o.오름).join(' → ')) : '맞는 오름이 없었어'}</small></div><span aria-hidden="true">›</span></button>`).join('') : '<p>아직 기록이 없어. 몽이에게 “코스 짜 줘”라고 해 봐!</p>'}
+    ${rows.length ? '<button class="btn sm" type="button" id="mrClear" style="margin-top:10px">전체 지우기</button>' : ''}</div>`;
+  const clr = $('#mrClear',el);
+  if(clr) clr.onclick = async () => { if(clr.dataset.sure!=='1'){ clr.dataset.sure='1'; clr.textContent='정말 전부 지울까? 한 번 더 눌러'; return; } await apiCall(recsUrl('/clear'), {}); toast('기록을 모두 지웠어'); myRecsView(el); };
+}
+async function myRecView(el, id){
+  if(AUTH.mode!=='user'){ go('gate'); return; }
+  const r = await apiCall(recsUrl(), null, 'GET'), x = ((r.data && r.data.기록) || []).find(y => y.id===id);
+  if(!x){ el.innerHTML = `${bar('추천 기록','myrecs')}<div class="body"><p>이 기록을 찾을 수 없어. 이미 지웠을 수 있어.</p></div>`; return; }
+  const c = x.조건 || {};
+  el.innerHTML = `${bar('추천 기록','myrecs')}<div class="body">
+    <p class="tiny">${esc(fmtT(x.일시))} · ${x.방식==='AI' ? 'AI 응답' : '규칙 추천'}</p>
+    <div class="setrow"><div>내가 말한 조건<small>${esc(c.이동수단||'-')} · ${esc(c.가능한_시간||'-')} · ${esc(c.동행||'-')}${c.날씨 ? ' · '+esc(c.날씨) : ''}</small></div></div>
+    <h3 style="margin:14px 0 4px">${x.결과==='코스' ? '추천된 오름' : '결과'}</h3>
+    ${(x.추천||[]).length ? x.추천.map(o => `<div class="setrow" style="border:3px solid var(--ink);border-radius:14px;margin:8px 0"><div><b>${esc(o.순서)}. ${esc(o.오름)}</b><small>${esc(o.이유)}</small></div></div>`).join('') : '<p>조건에 맞는 오름이 없었어.</p>'}
+    ${(x.안내||[]).length ? `<h3 style="margin:14px 0 4px">안내</h3>${x.안내.map(n=>`<p class="tiny">${esc(n)}</p>`).join('')}` : ''}
+    <button class="btn sm" type="button" id="mrDel" style="margin-top:12px">이 기록 지우기</button></div>`;
+  const d = $('#mrDel',el);
+  d.onclick = async () => { if(d.dataset.sure!=='1'){ d.dataset.sure='1'; d.textContent='정말 지울까? 한 번 더 눌러'; return; } await apiCall(recsUrl('/delete'), { id }); toast('지웠어'); go('myrecs'); };
+}
+/* ───── 관리자 메뉴 ─────
+   관리자 아이디(서버가 정해 둬요)로 로그인해야 보여요. 메뉴가 보이는지와 상관없이 서버가 요청마다 관리자인지 다시 확인해요.
+   비밀번호·해시·로그인 열쇠, 한 사람의 질문·추천 내용은 서버가 아예 보내지 않아요. */
+const admUrl = p => (authConf().adminEndpoint || '/admin') + p;
+let ADM_TAB = 'members', ADM_FILE = 'oreums.json', ADM_ITEM = '', ADM_MEMBER = '', ADM_ADD = false;
+async function adminView(el){
+  if(!AUTH.admin){ el.innerHTML = `${bar('관리자','settings')}<div class="body"><p>관리자만 볼 수 있어.</p></div>`; return; }
+  const tabs = [['members','회원'],['stats','통계'],['data','데이터'],['log','기록']];
+  const paint = body => { el.innerHTML = `${bar('관리자','settings')}<div class="body">
+    <div class="chips" role="tablist">${tabs.map(([k,l]) => `<button class="chip ${ADM_TAB===k?'on':''}" type="button" data-atab="${k}">${l}</button>`).join('')}</div>${body}</div>`;
+    el.querySelectorAll('[data-atab]').forEach(b => b.onclick = () => { ADM_TAB = b.dataset.atab; ADM_MEMBER = ''; adminView(el); }); };
+  paint('<p class="tiny">불러오는 중…</p>');
+  const sure = (btn, label, fn) => { btn.onclick = async () => { if(btn.dataset.sure!=='1'){ btn.dataset.sure='1'; btn.textContent = label; return; } await fn(); }; };
+  if(ADM_TAB==='members' && ADM_MEMBER){        // 회원 한 명의 이용 기록 (비밀번호·해시는 서버가 안 보내요. 열람은 관리자 기록에 남아요)
+    const r = await apiCall(admUrl('/member?id=' + encodeURIComponent(ADM_MEMBER)), null, 'GET'), d = r.data || {};
+    const back = `<button class="btn sm" type="button" id="admBack">‹ 회원 목록</button>`;
+    if(!r.ok){ paint(`${back}<p role="alert">${esc(d.오류||'불러오지 못했어')}</p>`); $('#admBack',el).onclick = () => { ADM_MEMBER = ''; adminView(el); }; return; }
+    const act = (d.활동||[]).slice(-30).reverse(), rc = (d.추천||[]).slice().reverse();
+    paint(`${back}<h3 style="margin:10px 0 2px">${esc(d.id)} <small>(${esc(d.역할||'일반')})</small></h3>
+      <p class="tiny">가입 ${esc(fmtT(d.가입))} · 최근 로그인 ${esc(fmtT(d.최근로그인)||'없음')}<br>이 화면을 연 것은 관리자 기록에 남아.</p>
+      <h3 style="margin:10px 0 4px">추천 기록 ${rc.length}건</h3>
+      ${rc.length ? rc.map(x => `<div class="setrow" style="display:block"><b>${esc(fmtT(x.일시))}</b> · ${esc(condText(x.조건||{}))}<small>${x.결과==='코스' ? esc((x.추천||[]).map(o=>o.오름).join(' → ')) : '맞는 오름 없음'} · ${esc(x.방식)}</small></div>`).join('') : '<p class="tiny">없어</p>'}
+      <h3 style="margin:10px 0 4px">활동 기록 (최근 30건)</h3>
+      ${act.length ? act.map(x => `<div class="setrow" style="display:block"><small>${esc(fmtT(x.t))} · ${({chat:'몽이 질문',plan:'일정에 담음',vote:'의견'})[x.type]||esc(x.type)}</small>${esc(x.text)}</div>`).join('') : '<p class="tiny">없어</p>'}`);
+    $('#admBack',el).onclick = () => { ADM_MEMBER = ''; adminView(el); };
+  } else if(ADM_TAB==='members'){
+    const r = await apiCall(admUrl('/members'), null, 'GET'); if(!r.ok){ paint(`<p role="alert">${esc(r.data.오류||'불러오지 못했어')}</p>`); return; }
+    const rows = r.data.회원;
+    paint(`<p class="tiny">회원 ${rows.filter(m=>!m.관리자).length}명 (관리자 제외). 비밀번호는 서버도 몰라서 여기에 없어.</p>` + rows.map(m => `<div class="setrow" style="flex-wrap:wrap;gap:6px"><div><b>${esc(m.id)}</b>${m.관리자?' (관리자)':''}${m.잠김?' 🔒':''}<small>가입 ${esc(fmtT(m.가입))} · 최근 ${esc(fmtT(m.최근로그인)||'없음')}</small></div>
+      <div style="display:flex;gap:6px"><button class="btn sm" type="button" data-mrec="${esc(m.id)}">이용 기록</button></div>
+      ${m.관리자 ? '' : `<div style="display:flex;gap:6px">${m.잠김?`<button class="btn sm" type="button" data-unlock="${esc(m.id)}">잠금 풀기</button>`:''}<button class="btn sm" type="button" data-del="${esc(m.id)}">삭제</button></div>`}</div>`).join(''));
+    el.querySelectorAll('[data-mrec]').forEach(b => b.onclick = () => { ADM_MEMBER = b.dataset.mrec; adminView(el); });
+    el.querySelectorAll('[data-unlock]').forEach(b => b.onclick = async () => { await apiCall(admUrl('/unlock'), { id:b.dataset.unlock }); toast('잠금을 풀었어'); adminView(el); });
+    el.querySelectorAll('[data-del]').forEach(b => sure(b, '기록도 함께 지워져. 한 번 더', async () => { await apiCall(admUrl('/delete-member'), { id:b.dataset.del }); toast('삭제했어'); adminView(el); }));
+  } else if(ADM_TAB==='stats'){
+    const r = await apiCall(admUrl('/stats'), null, 'GET'); if(!r.ok){ paint(`<p role="alert">${esc(r.data.오류||'불러오지 못했어')}</p>`); return; }
+    const s = r.data, list = (t, a) => `<div class="setrow" style="display:block"><b>${t}</b><small>${(a||[]).length ? a.map(x=>`${esc(x.이름)} ${x.횟수}`).join(' · ') : '아직 없어'}</small></div>`;
+    const num = (l, v) => `<div style="flex:1 1 40%;border:3px solid var(--ink);border-radius:14px;padding:8px;text-align:center;background:#fff"><b style="font-size:22px">${v}</b><br><small>${l}</small></div>`;
+    paint(`<p class="tiny">전체 합계만 보여. 한 사람의 질문·추천 내용은 볼 수 없어.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${num('회원',s.회원수)}${num('오늘 가입',s.오늘가입)}${num('이번 주 가입',s.이번주가입)}${num('몽이 질문',s.몽이질문)}${num('코스 추천',s.추천횟수)}${num('맞는 오름 없음',s.추천없음)}${num('일정에 담기',s.일정담기)}${num('👍 / 👎',s.좋아요+' / '+s.별로예요)}</div>
+      ${list('많이 추천된 오름', s.많이추천된오름)}${list('많이 물어본 곳', s.많이물어본곳)}${list('이동수단', s.이동수단)}${list('가능한 시간', s.시간)}${list('동행', s.동행)}`);
+  } else if(ADM_TAB==='data'){
+    const r = await apiCall(admUrl('/data'), null, 'GET'); if(!r.ok){ paint(`<p role="alert">${esc(r.data.오류||'불러오지 못했어')}</p>`); return; }
+    const files = Object.keys(r.data.데이터), items = r.data.데이터[ADM_FILE] || [];
+    if(!items.some(i => i.이름===ADM_ITEM)) ADM_ITEM = items[0] ? items[0].이름 : '';
+    const it = items.find(i => i.이름===ADM_ITEM) || {}, fields = r.data.편집칸[ADM_FILE] || [];
+    const hist = (r.data.이력||[]).map((h,i)=>({h,i})).reverse().slice(0,8);
+    paint(`<p class="tiny">고친 값은 앱이 바로 읽어 가. 원본 파일은 그대로 두고, 되돌릴 수 있어.</p>
+      <select id="admF" aria-label="자료 종류">${files.map(f=>`<option value="${esc(f)}" ${f===ADM_FILE?'selected':''}>${f==='oreums.json'?'오름':'장소'}</option>`).join('')}</select>
+      <select id="admI" aria-label="항목">${items.map(i=>`<option ${i.이름===ADM_ITEM?'selected':''}>${esc(i.이름)}</option>`).join('')}</select>
+      ${fields.map(f => f==='확인필요'
+        ? `<div class="setrow" style="display:block"><b>확인필요</b>${(it[f]||[]).length ? (it[f]||[]).map((t,k)=>`<small style="display:flex;gap:6px;align-items:center">${esc(t)} <button class="btn sm" type="button" data-resolve="${k}">확인했어</button></small>`).join('') : '<small>없어</small>'}</div>`
+        : `<div class="setrow" style="display:block"><label><b>${esc(f)}</b><br><input data-field="${esc(f)}" value="${esc(it[f]==null?'':it[f])}" style="width:68%;min-height:40px;font-size:15px;border:3px solid var(--ink);border-radius:10px;padding:0 8px"></label> <button class="btn sm" type="button" data-save="${esc(f)}">저장</button></div>`).join('')}
+      ${ADM_ITEM ? '<button class="btn sm" type="button" id="admDelItem" style="margin-top:8px">이 항목 삭제</button>' : ''}
+      <p id="admMsg" class="tiny" role="alert"></p>
+      <button class="btn sm" type="button" id="admAddToggle">${ADM_ADD ? '새 항목 추가 닫기' : '＋ 새 항목 추가'}</button>
+      ${ADM_ADD ? `<div class="setrow" style="display:block;border:3px dashed var(--ink);border-radius:14px;margin-top:8px"><p class="tiny">이름은 꼭 써 줘. 나머지는 비워도 돼. ${ADM_FILE==='oreums.json' ? '추가한 오름은 ‘확인필요’로 표시돼서 몽이가 시간·난이도를 말하지 않아.' : ''}</p>
+        ${(ADM_FILE==='oreums.json' ? [['이름','이름'],['지역','지역(예: 동)'],['위치','위치'],['정상까지_분','정상까지 분(숫자)'],['왕복_분','왕복 분(예: 40~50)'],['난이도','쉬움/보통/어려움'],['추천계절','추천 계절'],['비오는날_가능','가능/조건부/불가'],['어울리는_동행','어울리는 동행(쉼표로)'],['분위기','분위기(쉼표로)'],['한줄소개','한 줄 소개']] : [['이름','이름'],['종류','종류(예: 동굴)'],['위치','위치'],['주소','주소'],['주차','주차'],['머무는_분','머무는 분(숫자)'],['아이_등급','아이 등급'],['비오는날_포인트','비 오는 날 포인트']]).map(([k,l]) => `<input data-new="${k}" placeholder="${esc(l)}" aria-label="${esc(l)}" style="width:100%;min-height:40px;font-size:15px;border:3px solid var(--ink);border-radius:10px;padding:0 8px;margin:3px 0">`).join('')}
+        <button class="btn main sm" type="button" id="admAddGo" style="margin-top:6px">추가하기</button></div>` : ''}
+      ${((r.data.삭제됨||{})[ADM_FILE]||[]).length ? `<h3 style="margin:12px 0 4px">삭제한 항목</h3>${r.data.삭제됨[ADM_FILE].map(n => `<div class="setrow"><div>${esc(n)}</div><button class="btn sm" type="button" data-restore="${esc(n)}">복원</button></div>`).join('')}` : ''}
+      <h3 style="margin:12px 0 4px">최근 수정 (되돌리기)</h3>
+      ${hist.length ? hist.map(({h,i}) => `<div class="setrow" style="display:block"><small>${esc(fmtT(h.t))} · ${esc(h.이름)} · ${esc(h.field)}: ${esc(JSON.stringify(h.old))} → ${esc(JSON.stringify(h.new))}${h.되돌림?' (되돌림)':''}</small><button class="btn sm" type="button" data-revert="${i}">이 수정 되돌리기</button></div>`).join('') : '<p class="tiny">아직 수정한 게 없어</p>'}`);
+    const upd = async (field, value) => { const u = await apiCall(admUrl('/data/update'), { file:ADM_FILE, 이름:ADM_ITEM, field, value }); if(!u.ok){ $('#admMsg',el).textContent = u.data.오류 || '저장하지 못했어'; return; } toast('저장했어'); adminView(el); };
+    $('#admF',el).onchange = e => { ADM_FILE = e.target.value; ADM_ITEM = ''; adminView(el); };
+    $('#admI',el).onchange = e => { ADM_ITEM = e.target.value; adminView(el); };
+    const numField = f => f==='정상까지_분' || f==='머무는_분';
+    el.querySelectorAll('[data-save]').forEach(b => sure(b, '정말 바꿀까? 한 번 더', async () => { const f = b.dataset.save, v = el.querySelector(`[data-field="${f}"]`).value; await upd(f, numField(f) ? (v.trim()!=='' && !isNaN(+v) ? +v : v) : v); }));
+    el.querySelectorAll('[data-resolve]').forEach(b => sure(b, '확인했다고 표시할까? 한 번 더', async () => { await upd('확인필요', (it.확인필요||[]).filter((_,k) => k !== +b.dataset.resolve)); }));
+    el.querySelectorAll('[data-revert]').forEach(b => sure(b, '정말 되돌릴까? 한 번 더', async () => { await apiCall(admUrl('/data/revert'), { index:+b.dataset.revert }); toast('되돌렸어'); adminView(el); }));
+    const del = $('#admDelItem',el); if(del) sure(del, `‘${ADM_ITEM}’을(를) 정말 삭제할까? 한 번 더`, async () => { const u = await apiCall(admUrl('/data/delete'), { file:ADM_FILE, 이름:ADM_ITEM }); if(!u.ok){ $('#admMsg',el).textContent = u.data.오류 || '삭제하지 못했어'; return; } ADM_ITEM = ''; toast('삭제했어 (아래에서 복원할 수 있어)'); adminView(el); });
+    el.querySelectorAll('[data-restore]').forEach(b => sure(b, '복원할까? 한 번 더', async () => { await apiCall(admUrl('/data/restore'), { file:ADM_FILE, 이름:b.dataset.restore }); toast('복원했어'); adminView(el); }));
+    const tg = $('#admAddToggle',el); if(tg) tg.onclick = () => { ADM_ADD = !ADM_ADD; adminView(el); };
+    const addB = $('#admAddGo',el);
+    if(addB) sure(addB, '이 내용으로 추가할까? 한 번 더', async () => {
+      const item = {}; el.querySelectorAll('[data-new]').forEach(i => { item[i.dataset.new] = i.value; });
+      const u = await apiCall(admUrl('/data/add'), { file:ADM_FILE, item }); if(!u.ok){ $('#admMsg',el).textContent = u.data.오류 || '추가하지 못했어'; addB.dataset.sure = ''; addB.textContent = '추가하기'; return; }
+      ADM_ADD = false; ADM_ITEM = item.이름.trim(); toast('추가했어'); adminView(el);
+    });
+  } else {
+    const r = await apiCall(admUrl('/log'), null, 'GET'); if(!r.ok){ paint(`<p role="alert">${esc(r.data.오류||'불러오지 못했어')}</p>`); return; }
+    paint(`<p class="tiny">관리자가 한 일이야. 여기서는 지울 수 없어.</p>` + ((r.data.로그||[]).slice(-40).reverse().map(l => `<div class="setrow"><div><small>${esc(fmtT(l.t))} · ${esc(l.admin)}</small>${esc(l.what)}</div></div>`).join('') || '<p class="tiny">아직 없어</p>'));
+  }
+}
 /* ───── 시작 ───── */
 async function start(){
   const load = async (f, fb) => { try { const r = await fetch(f); if(!r.ok) throw 0; return await r.json(); } catch(e){ return fb; } };
   { const ld=$('#s-push'); ld.classList.add('on'); ld.innerHTML = `<div class="lockscr"><div class="empty" style="margin-top:90px">${mongi('rain')}<p><b>몽이가 짐 싸는 중…</b></p></div></div>`; }
-  const [P, O, A, PH, X] = await Promise.all([load('places.json', FALLBACK_P), load('oreums.json', FALLBACK_O), load('partners.json', FALLBACK_A),
+  let [P, O, A, PH, X] = await Promise.all([load('places.json', FALLBACK_P), load('oreums.json', FALLBACK_O), load('partners.json', FALLBACK_A),
     load('photos.json', FALLBACK_PH), load('experiences.json', FALLBACK_X)]);
+  if(SB()){ try{ const ov = await sbDocs(); if(ov['places.json']) P = sbMerge('places.json', P, ov['places.json']); if(ov['oreums.json']) O = sbMerge('oreums.json', O, ov['oreums.json']); }catch(e){} }   // 관리자가 고친 서비스 데이터 덧씌우기
   PARTNERS = A || { 제휴:[] };
   PHOTOS = (PH && PH.사진) || {};
   EXPS = (X && X.체험) || []; EXP_META = { 비고: (X && X.비고) || '' };
   META = { 비고: (P.비고||'') };
+  PLACES_RAW = P.장소 || [];
   buildItems(P, O);
   if(!ITEMS.length){ const ld=$('#s-push'); ld.innerHTML = lostHtml('정보를 못 불러왔어','인터넷을 확인하고 다시 불러와 볼래?','다시 불러오기','reload'); return; }
   loadWx();
   loadCrowd();   // server 모드일 때만: 다른 여행자들의 👍👎 모음 받아 오기
+  if(AUTH.mode==='user'){ const me = authOn() ? await authCall('/me', null, 'GET') : { ok:false }; if(!me.ok) authSet(null); }   // 지난 로그인이 아직 살아 있는지 확인
   if(!location.hash) location.hash = '#/push';
   route();
 }
+/* ───── 이모지 → 몽이 그림체 아이콘 (모양은 이모지 그대로, 굵은 검은 선 + 파스텔색) ─────
+   화면에 나온 글자 속 이모지를 찾아 같은 모양의 작은 그림으로 바꿔요. 글자 자체는 건드리지 않아서 복사·번역은 그대로예요. */
+const K5=`stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`, K3=`stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
+const P64 = b => `<svg viewBox="0 0 64 64" aria-hidden="true">${b}</svg>`;
+const cloudP = (f, y=0) => `<path d="M16 ${46-y} C6 ${46-y} 4 ${30-y} 17 ${28-y} C17 ${14-y} 38 ${10-y} 44 ${21-y} C56 ${19-y} 62 ${33-y} 52 ${42-y} C50 ${45-y} 46 ${46-y} 43 ${46-y}Z" fill="${f}" ${K5}/>`;
+const faceP = (f, inner) => `<circle cx="32" cy="32" r="26" fill="${f}" ${K5}/>${inner}`;
+const dots2 = (y=28) => `<circle cx="23" cy="${y}" r="3.2" fill="${INK}"/><circle cx="41" cy="${y}" r="3.2" fill="${INK}"/>`;
+const thumb = `<rect x="4" y="27" width="13" height="28" rx="3.5" fill="#6FB3AA" ${K5}/><path d="M21 29 L31 7 Q40 7 38 19 L36 27 L54 27 Q60 28 58 36 L55 51 Q54 56 49 56 L21 56Z" fill="#FFD9B8" ${K5}/>`;
+const heart = f => P64(`<path d="M32 57 C32 57 5 40 5 22 C5 10 22 8 32 20 C42 8 59 10 59 22 C59 40 32 57 32 57Z" fill="${f}" ${K5}/>`);
+const rainCloud = (f, extra) => P64(`${cloudP(f, 6)}${extra}`);
+const EI = {
+  '😌':NEED_ART['휴식'], '🎉':NEED_ART['재미'], '🤝':NEED_ART['관계'], '🧗':NEED_ART['도전'], '📖':NEED_ART['자기성장'], '📸':NEED_ART['공유'], '📷':NEED_ART['공유'],
+  '👍':P64(thumb), '👎':P64(`<g transform="rotate(180 32 32)">${thumb}</g>`),
+  '👶':P64(`<circle cx="32" cy="34" r="23" fill="#FFE5CC" ${K5}/><path d="M26 13 Q32 4 38 13" fill="none" ${K5}/>${dots2(34)}<path d="M27 43 Q32 48 37 43" fill="none" ${K3}/><circle cx="18" cy="42" r="3.5" fill="#FFB5C8"/><circle cx="46" cy="42" r="3.5" fill="#FFB5C8"/>`),
+  '🎟':P64(`<path d="M5 16 H59 V27 A5 5 0 0 0 59 37 V48 H5 V37 A5 5 0 0 0 5 27Z" fill="#FFD66B" ${K5}/><path d="M42 19 V45" stroke="${INK}" stroke-width="3.5" stroke-dasharray="4 4"/><path d="M23 24 L25.5 30 L32 30.5 L27 34.5 L28.5 41 L23 37.5 L17.5 41 L19 34.5 L14 30.5 L20.5 30Z" fill="#fff" ${K3}/>`),
+  '📍':P64(`<path d="M32 60 C32 60 11 40 11 26 A21 21 0 0 1 53 26 C53 40 32 60 32 60Z" fill="#FF8FA8" ${K5}/><circle cx="32" cy="26" r="7.5" fill="#fff" ${K3}/>`),
+  '🤖':P64(`<line x1="32" y1="8" x2="32" y2="17" ${K5}/><circle cx="32" cy="6" r="3.5" fill="#FF8FA8" ${K3}/><rect x="9" y="16" width="46" height="36" rx="10" fill="#CFE8FF" ${K5}/><circle cx="23" cy="32" r="5" fill="#fff" ${K3}/><circle cx="41" cy="32" r="5" fill="#fff" ${K3}/><circle cx="23" cy="32" r="2" fill="${INK}"/><circle cx="41" cy="32" r="2" fill="${INK}"/><path d="M24 43 H40" ${K3}/><rect x="2" y="28" width="6" height="12" rx="2" fill="#B9A5FF" ${K3}/><rect x="56" y="28" width="6" height="12" rx="2" fill="#B9A5FF" ${K3}/>`),
+  '🏠':P64(`<rect x="12" y="29" width="40" height="28" rx="2" fill="#FFE9A8" ${K5}/><path d="M5 32 L32 8 L59 32Z" fill="#FF8FA8" ${K5}/><rect x="26" y="40" width="12" height="17" rx="2" fill="#B9A5FF" ${K3}/>`),
+  '🔒':P64(`<path d="M19 29 V21 A13 13 0 0 1 45 21 V29" fill="none" ${K5}/><rect x="10" y="28" width="44" height="30" rx="7" fill="#FFD66B" ${K5}/><circle cx="32" cy="41" r="4.5" fill="${INK}"/><path d="M32 44 V51" ${K3}/>`),
+  '🕳':P64(`<ellipse cx="32" cy="38" rx="27" ry="17" fill="#B9A5FF" ${K5}/><ellipse cx="32" cy="40" rx="17" ry="9" fill="#3A3047" ${K3}/>`),
+  '🚗':P64(`<path d="M5 42 L11 27 Q13 22 19 22 H45 Q51 22 53 27 L59 42 V50 H5Z" fill="#FF8FA8" ${K5}/><path d="M16 27 H29 V36 H12Z M33 27 H46 L51 36 H33Z" fill="#CFE8FF" ${K3}/><circle cx="17" cy="51" r="6.5" fill="#6B7580" ${K5}/><circle cx="47" cy="51" r="6.5" fill="#6B7580" ${K5}/>`),
+  '🌤':P64(`<circle cx="22" cy="22" r="11" fill="#FFD66B" ${K5}/><path d="M18 54 C8 54 6 40 18 38 C18 26 38 23 43 33 C55 31 60 44 51 51 C49 54 46 54 43 54Z" fill="#fff" ${K5}/>`),
+  '🌦':P64(`<circle cx="22" cy="20" r="10" fill="#FFD66B" ${K5}/><path d="M18 46 C8 46 6 32 18 30 C18 18 38 15 43 25 C55 23 60 36 51 43 C49 46 46 46 43 46Z" fill="#fff" ${K5}/><path d="M22 53 L20 60 M34 53 L32 60 M46 53 L44 60" stroke="#6FB3AA" stroke-width="4.5" stroke-linecap="round"/>`),
+  '☔':P64(`<path d="M5 32 A27 27 0 0 1 59 32Z" fill="#B9A5FF" ${K5}/><path d="M32 32 V52 Q32 58 26 58" fill="none" ${K5}/><path d="M12 45 L10 50 M52 45 L50 50" stroke="#6FB3AA" stroke-width="4.5" stroke-linecap="round"/>`),
+  '✅':P64(`<rect x="7" y="7" width="50" height="50" rx="12" fill="#8FD3A8" ${K5}/><path d="M18 33 L28 43 L46 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`),
+  '⛰':P64(`<path d="M3 56 L24 16 L37 40 L45 28 L61 56Z" fill="#8FD3A8" ${K5}/><path d="M24 16 L31 29 L26 27 L22 31 L18 26Z" fill="#fff" ${K3}/>`),
+  '✏':P64(`<path d="M10 54 L13 40 L41 12 L52 23 L24 51Z" fill="#FFD66B" ${K5}/><path d="M10 54 L13 40 L24 51Z" fill="#FFD9B8" ${K3}/><path d="M36 17 L47 28" ${K3}/>`),
+  '☀':P64(`<circle cx="32" cy="32" r="13" fill="#FFD66B" ${K5}/><path d="M32 5 V11 M32 53 V59 M5 32 H11 M53 32 H59 M13 13 L17 17 M47 47 L51 51 M51 13 L47 17 M17 47 L13 51" ${K5}/>`),
+  '🎯':P64(`<circle cx="32" cy="32" r="26" fill="#fff" ${K5}/><circle cx="32" cy="32" r="16" fill="#FF8FA8" ${K5}/><circle cx="32" cy="32" r="6" fill="#fff" ${K3}/>`),
+  '⏱':P64(`<circle cx="32" cy="36" r="23" fill="#fff" ${K5}/><path d="M32 36 V22 M32 36 L41 41" ${K5}/><path d="M26 7 H38 M32 7 V13" ${K5}/><path d="M50 14 L54 10" ${K5}/>`),
+  '📴':P64(`<rect x="17" y="6" width="30" height="52" rx="7" fill="#CFE8FF" ${K5}/><path d="M7 7 L57 57" stroke="#FF8FA8" stroke-width="7" stroke-linecap="round"/>`),
+  '🌧':rainCloud('#DDD5FF', `<path d="M18 52 L15 60 M32 52 L29 60 M46 52 L43 60" stroke="#6FB3AA" stroke-width="5" stroke-linecap="round"/>`),
+  '🌨':rainCloud('#DDD5FF', `<circle cx="18" cy="54" r="3.5" fill="#fff" ${K3}/><circle cx="32" cy="58" r="3.5" fill="#fff" ${K3}/><circle cx="46" cy="54" r="3.5" fill="#fff" ${K3}/>`),
+  '⛈':rainCloud('#B8B0D8', `<path d="M35 42 L25 55 H34 L29 63 L44 49 H35 L41 42Z" fill="#FFD66B" ${K3}/>`),
+  '🌫':P64(`${cloudP('#EDE9F5', 10)}<path d="M10 42 H54 M18 53 H46" ${K5}/>`),
+  '☁':P64(cloudP('#fff')),
+  '🌊':P64(`<path d="M3 40 Q11 28 20 38 Q29 48 38 36 Q47 24 61 38 V58 H3Z" fill="#CFE8FF" ${K5}/><path d="M3 22 Q11 12 20 20 Q29 28 38 18" fill="none" ${K3}/>`),
+  '🗺':P64(`<path d="M5 14 L22 8 L42 14 L59 8 V50 L42 56 L22 50 L5 56Z" fill="#FFE9A8" ${K5}/><path d="M22 8 V50 M42 14 V56" ${K3}/>`),
+  '⚠':P64(`<path d="M32 6 L60 56 H4Z" fill="#FFD66B" ${K5}/><path d="M32 23 V39" ${K5}/><circle cx="32" cy="47" r="3" fill="${INK}"/>`),
+  '💓':heart('#FF8FA8'), '❤':heart('#FF8FA8'), '💛':heart('#FFD66B'),
+  '💳':P64(`<rect x="5" y="12" width="54" height="40" rx="8" fill="#CFE8FF" ${K5}/><rect x="5" y="22" width="54" height="9" fill="${INK}"/><path d="M12 43 H26" ${K3}/>`),
+  '🍯':P64(`<path d="M14 24 Q10 36 14 50 Q32 60 50 50 Q54 36 50 24Z" fill="#FFB84D" ${K5}/><rect x="12" y="13" width="40" height="12" rx="4" fill="#FFE9A8" ${K5}/>`),
+  '🔎':P64(`<circle cx="26" cy="26" r="18" fill="#CFE8FF" ${K5}/><path d="M39 39 L57 57" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M17 22 Q20 16 27 16" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`),
+  '🏛':P64(`<path d="M4 24 L32 7 L60 24Z" fill="#FFD9B8" ${K5}/><path d="M14 29 V47 M26 29 V47 M38 29 V47 M50 29 V47" ${K5}/><rect x="5" y="50" width="54" height="8" rx="2" fill="#FFE9A8" ${K5}/>`),
+  '📋':P64(`<rect x="10" y="9" width="44" height="50" rx="7" fill="#FFE9A8" ${K5}/><rect x="22" y="3" width="20" height="12" rx="4" fill="#B9A5FF" ${K5}/><path d="M20 30 H44 M20 40 H44 M20 50 H34" ${K3}/>`),
+  '✋':P64(`<path d="M16 34 V16 Q16 11 21 11 Q26 11 26 16 V8 Q26 3 31 3 Q36 3 36 8 V12 Q36 7 41 7 Q46 7 46 12 V22 Q46 17 51 17 Q56 17 56 22 V38 Q56 58 38 58 Q26 58 20 48 L10 36 Q8 32 12 30 Q15 29 16 34Z" fill="#FFD9B8" ${K5}/>`),
+  '🖼':P64(`<rect x="5" y="9" width="54" height="46" rx="6" fill="#FFB84D" ${K5}/><rect x="13" y="17" width="38" height="30" rx="2" fill="#CFE8FF" ${K3}/><path d="M13 47 L26 31 L35 41 L41 34 L51 47Z" fill="#8FD3A8" ${K3}/><circle cx="42" cy="25" r="4" fill="#FFD66B" ${K3}/>`),
+  '🎁':P64(`<rect x="8" y="26" width="48" height="31" rx="4" fill="#FF8FA8" ${K5}/><rect x="5" y="16" width="54" height="13" rx="4" fill="#FFB5C8" ${K5}/><path d="M32 16 V57" ${K5}/><path d="M32 16 Q22 2 18 10 Q16 16 32 16 Q48 16 46 10 Q42 2 32 16Z" fill="#FFD66B" ${K3}/>`),
+  '🌳':P64(`<rect x="27" y="40" width="10" height="19" rx="3" fill="#C89B6D" ${K5}/><circle cx="32" cy="26" r="21" fill="#8FD3A8" ${K5}/>`),
+  '🌲':P64(`<path d="M32 4 L48 24 H38 L52 42 H12 L26 24 H16Z" fill="#8FD3A8" ${K5}/><rect x="27" y="42" width="10" height="16" rx="2" fill="#C89B6D" ${K5}/>`),
+  '🌾':P64(`<path d="M32 58 V22 M20 58 V32 M44 58 V32" fill="none" ${K5}/><path d="M32 30 Q22 28 20 14 Q30 16 32 30Z M32 30 Q42 28 44 14 Q34 16 32 30Z" fill="#FFD66B" ${K3}/>`),
+  '🔄':P64(`<path d="M52 24 A21 21 0 0 0 14 22" fill="none" ${K5}/><path d="M12 40 A21 21 0 0 0 50 42" fill="none" ${K5}/><path d="M54 8 V25 H37Z" fill="#6FB3AA" ${K3}/><path d="M10 56 V39 H27Z" fill="#6FB3AA" ${K3}/>`),
+  '👥':P64(`<circle cx="22" cy="20" r="9" fill="#FFD9B8" ${K5}/><circle cx="43" cy="22" r="8" fill="#FFE5CC" ${K5}/><path d="M5 57 Q5 36 22 36 Q39 36 39 57Z" fill="#B9A5FF" ${K5}/><path d="M44 38 Q60 38 60 57 H46" fill="#CFE8FF" ${K5}/>`),
+  '💦':P64(`<path d="M20 8 Q32 26 32 34 A12 12 0 0 1 8 34 Q8 26 20 8Z" fill="#CFE8FF" ${K5}/><path d="M46 26 Q55 38 55 44 A9 9 0 0 1 37 44 Q37 38 46 26Z" fill="#CFE8FF" ${K5}/>`),
+  '⚙':P64(`<circle cx="32" cy="32" r="22" fill="none" stroke="${INK}" stroke-width="9" stroke-dasharray="7 6.1"/><circle cx="32" cy="32" r="17" fill="#DDD5FF" ${K5}/><circle cx="32" cy="32" r="6" fill="#fff" ${K3}/>`),
+  '👀':P64(`<ellipse cx="19" cy="32" rx="14" ry="18" fill="#fff" ${K5}/><ellipse cx="45" cy="32" rx="14" ry="18" fill="#fff" ${K5}/><circle cx="23" cy="36" r="6" fill="${INK}"/><circle cx="41" cy="36" r="6" fill="${INK}"/>`),
+  '🟢':P64(`<circle cx="32" cy="32" r="22" fill="#8FD3A8" ${K5}/>`), '🟡':P64(`<circle cx="32" cy="32" r="22" fill="#FFD66B" ${K5}/>`),
+  '💬':P64(`<path d="M8 12 H56 Q60 12 60 16 V40 Q60 44 56 44 H30 L16 56 V44 H8 Q4 44 4 40 V16 Q4 12 8 12Z" fill="#DDD5FF" ${K5}/><circle cx="20" cy="28" r="3" fill="${INK}"/><circle cx="32" cy="28" r="3" fill="${INK}"/><circle cx="44" cy="28" r="3" fill="${INK}"/>`),
+  '🌐':P64(`<circle cx="32" cy="32" r="25" fill="#CFE8FF" ${K5}/><ellipse cx="32" cy="32" rx="11" ry="25" fill="none" ${K3}/><path d="M8 32 H56 M12 19 H52 M12 45 H52" ${K3}/>`),
+  '🗓':P64(`<rect x="6" y="12" width="52" height="46" rx="8" fill="#fff" ${K5}/><path d="M6 20 Q6 12 14 12 H50 Q58 12 58 20 V28 H6Z" fill="#FF8FA8" ${K5}/><path d="M19 6 V17 M45 6 V17" ${K5}/><path d="M18 40 H24 M30 40 H36 M42 40 H48 M18 50 H24 M30 50 H36" ${K3}/>`),
+  '🧑':P64(`<circle cx="32" cy="20" r="12" fill="#FFD9B8" ${K5}/><path d="M8 58 Q8 36 32 36 Q56 36 56 58Z" fill="#B9A5FF" ${K5}/>`),
+  '🧭':P64(`<circle cx="32" cy="32" r="26" fill="#fff" ${K5}/><path d="M32 12 L40 32 L32 52 L24 32Z" fill="#FF8FA8" ${K3}/><circle cx="32" cy="32" r="3" fill="${INK}"/>`),
+  '🙂':P64(faceP('#FFE9A8', `${dots2(27)}<path d="M21 38 Q32 50 43 38" fill="none" ${K5}/>`)),
+  '😴':P64(faceP('#FFE9A8', `<path d="M17 30 Q23 35 29 30 M35 30 Q41 35 47 30" fill="none" ${K5}/><path d="M26 45 H38" ${K5}/>`)),
+  '😎':P64(faceP('#FFE9A8', `<rect x="10" y="22" width="20" height="12" rx="5" fill="${INK}"/><rect x="34" y="22" width="20" height="12" rx="5" fill="${INK}"/><path d="M30 27 H34" ${K3}/><path d="M22 42 Q32 50 42 42" fill="none" ${K5}/>`)),
+  '🥵':P64(faceP('#FF9C8A', `<path d="M16 26 L28 30 M48 26 L36 30" ${K5}/><path d="M22 42 H42 V50 Q32 58 22 50Z" fill="#fff" ${K3}/><path d="M52 8 Q58 18 52 20 Q46 18 52 8Z" fill="#CFE8FF" ${K3}/>`)),
+  '🥶':P64(faceP('#CFE8FF', `${dots2(27)}<path d="M20 43 Q26 38 32 43 Q38 48 44 43" fill="none" ${K5}/><path d="M10 46 L18 46 M46 46 L54 46" ${K3}/>`)),
+  '🌇':P64(`<path d="M14 44 A18 18 0 0 1 50 44Z" fill="#FFB84D" ${K5}/><path d="M3 44 H61 M10 54 H54" ${K5}/>`),
+  '✨':P64(`<path d="M26 8 L31 24 L47 29 L31 34 L26 50 L21 34 L5 29 L21 24Z" fill="#FFD66B" ${K5}/><path d="M50 36 L52.5 44 L60 46.5 L52.5 49 L50 57 L47.5 49 L40 46.5 L47.5 44Z" fill="#FFB5C8" ${K3}/>`),
+  '💑':P64(`<circle cx="20" cy="26" r="15" fill="#FFD9B8" ${K5}/><circle cx="44" cy="26" r="15" fill="#FFE5CC" ${K5}/><circle cx="16" cy="24" r="2.2" fill="${INK}"/><circle cx="24" cy="24" r="2.2" fill="${INK}"/><circle cx="40" cy="24" r="2.2" fill="${INK}"/><circle cx="48" cy="24" r="2.2" fill="${INK}"/><path d="M32 60 C32 60 17 50 17 42 C17 36 28 36 32 42 C36 36 47 36 47 42 C47 50 32 60 32 60Z" fill="#FF8FA8" ${K3}/>`),
+  '🚶':P64(`<circle cx="34" cy="10" r="7" fill="#FFD9B8" ${K5}/><path d="M34 20 L30 37 L18 58 M30 37 L42 48 L44 58 M32 25 L20 33 M32 25 L46 33" fill="none" ${K5}/>`),
+  '🔔':P64(`<path d="M32 6 Q16 8 16 30 V40 L8 50 H56 L48 40 V30 Q48 8 32 6Z" fill="#FFD66B" ${K5}/><path d="M26 54 Q32 62 38 54" fill="#FFB84D" ${K3}/>`),
+  '💡':P64(`<path d="M32 4 A20 20 0 0 1 44 40 V46 H20 V40 A20 20 0 0 1 32 4Z" fill="#FFE9A8" ${K5}/><path d="M22 54 H42 M26 61 H38" ${K5}/>`),
+  '💪':P64(`<path d="M6 44 Q8 22 26 20 Q30 8 42 12 Q54 16 50 28 L58 38 Q60 50 48 54 L20 56 Q8 56 6 44Z" fill="#FFD9B8" ${K5}/><path d="M30 28 Q40 30 42 40" fill="none" ${K3}/>`),
+  '❄':P64(`<path d="M32 4 V60 M8 18 L56 46 M8 46 L56 18" ${K5}/><circle cx="32" cy="32" r="8" fill="#CFE8FF" ${K5}/>`),
+  '🧥':P64(`<path d="M20 6 L8 16 V58 H24 V30 L32 40 L40 30 V58 H56 V16 L44 6 Q32 18 20 6Z" fill="#6FB3AA" ${K5}/>`),
+  '🧑‍🤝‍🧑':P64(`<circle cx="22" cy="20" r="9" fill="#FFD9B8" ${K5}/><circle cx="43" cy="22" r="8" fill="#FFE5CC" ${K5}/><path d="M5 57 Q5 36 22 36 Q39 36 39 57Z" fill="#B9A5FF" ${K5}/><path d="M44 38 Q60 38 60 57 H46" fill="#CFE8FF" ${K5}/>`)
+};
+const EI_RE = '\\p{Extended_Pictographic}\\uFE0F?(?:\\u200D\\p{Extended_Pictographic}\\uFE0F?)*';
+function emojiSvgs(root){
+  if(!root) return;
+  const skip = /^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE|NOSCRIPT)$/;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+    const p = n.parentNode; if(!p || skip.test(p.nodeName) || (p.closest && p.closest('svg,.ei'))) return NodeFilter.FILTER_REJECT;
+    return new RegExp(EI_RE,'u').test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+  const list = []; let n; while((n = w.nextNode())) list.push(n);
+  list.forEach(t => {
+    const s = t.nodeValue, frag = document.createDocumentFragment(); let last = 0, hit = false;
+    s.replace(new RegExp(EI_RE,'gu'), (m, off) => {
+      const ic = EI[m.replace(/\uFE0F/g,'')]; if(!ic) return m;
+      if(off > last) frag.append(s.slice(last, off));
+      const sp = document.createElement('span'); sp.className = 'ei'; sp.innerHTML = ic; frag.append(sp); last = off + m.length; hit = true; return m; });
+    if(!hit) return;
+    if(last < s.length) frag.append(s.slice(last));
+    t.replaceWith(frag);
+  });
+}
+let eiBusy = false, eiT = 0;
+function eiRun(){
+  eiT = 0; if(eiBusy) return; eiBusy = true;
+  try{ if(LANG!=='ko'){ const ph = $('#phone'); if(ph) zhApply(ph); } emojiSvgs(document.body); } finally { eiBusy = false; }
+}
+new MutationObserver(() => { if(!eiBusy && !eiT) eiT = setTimeout(eiRun, 40); }).observe(document.body, { childList:true, subtree:true, characterData:true });
+chatInit(); eiRun();
 start();
 </script>
 </body>

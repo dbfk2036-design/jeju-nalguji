@@ -51,3 +51,35 @@ window.MONEY_CONFIG = {
     { id: 'trip', name: '여행 패스 (4일)', days: 4, price: '3,900원', note: '가장 많이 고를 것 같은 상품', best: true }
   ]
 };
+
+/* 오름 도우미(챗봇) 설정 — 대화창은 홈의 '오름 도우미'에서 열어요. 설명은 docs/AI연결구조.md의 '오름 도우미'.
+   mode     'mock'  : 이 기기 안에서 oreums.json을 찾아 답해요. 밖으로 아무것도 보내지 않아요 (GitHub 웹에서 바로 됨)
+            'proxy' : endpoint 서버로 {system, question}을 보내고, 서버가 oreums.json만 보고 쓴 답(글)을 받아 보여 줘요
+   systemPromptUrl 챗봇에게 매번 똑같이 보낼 고정 지시 (역할: 질문에 답만 하기, 자료에 없으면 '저장된 정보에는 없어요.') */
+window.CHAT_CONFIG = {
+  mode: 'mock',
+  endpoint: '',                                  // 예: '/chat'  (mode가 'proxy'일 때만 써요)
+  timeoutMs: 15000,
+  systemPromptUrl: 'prompts/chatbot-prompt.md'
+};
+
+/* 가입·로그인 설정 — 처음 화면에서 '로그인 없이 쓰기' / '로그인하고 쓰기'를 골라요.
+   endpoint          가입·로그인을 받는 서버 주소 (예: tools/ai-test-server.ps1 의 '/auth'). 비워 두면 로그인은 못 하고 '로그인 없이 쓰기'만 돼요.
+   recordsEndpoint   로그인한 사람의 기록(몽이에게 한 질문·일정에 담은 곳·👍👎)을 저장하는 주소.
+   가입자 정보(아이디와 비밀번호 해시)와 기록은 서버의 JSON 파일에만 저장돼요. 이 앱(브라우저)에는 로그인 확인용 임시 열쇠만 있고, 창을 닫으면 사라져요.
+   비밀번호는 서버에서 PBKDF2-SHA256으로 해시해 저장해요. 실제로 서비스할 땐 반드시 https 주소를 쓰세요. */
+window.AUTH_CONFIG = {
+  /* Supabase 연결 — 가입자·기록·관리자 데이터를 Supabase(서울 지역)에 저장해요. 표와 접근 규칙: docs/supabase-schema.sql
+     url   프로젝트 주소(공개되어도 돼요)
+     key   '공개용(publishable)' 키. 브라우저에 있어도 안전하도록 만들어진 키예요. 남의 데이터를 못 보게 막는 건 Supabase 접근 규칙(RLS)이에요.
+     ⚠ 관리자용 키(secret / service_role)는 절대 여기나 GitHub에 넣지 마세요. */
+  supabase: {
+    url: 'https://eksqdcljnuboasrwphhv.supabase.co',
+    key: 'sb_publishable_H2aKXLEU9NTP1CwdcSqrUw_WdwRpcjE'
+  },
+  // 아래 네 개는 '연결됨' 표시용 이름이에요. Supabase 를 쓰면 실제 주소가 아니라 앱 안에서 Supabase 요청으로 바뀌어요.
+  endpoint: '/auth',
+  recordsEndpoint: '/records',
+  recsEndpoint: '/recs',
+  adminEndpoint: '/admin'
+};
